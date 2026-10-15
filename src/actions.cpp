@@ -496,7 +496,7 @@ void action_input_done(lv_event_t *e)
     }
     settings.end();
 
-    lv_label_set_text(ob, txt);
+    lv_label_set_text_fmt(ob, "%u мин.", atol(txt));
     lv_textarea_set_text(objects.input_area, "");
 
     if (dw_time[zone_num] == 0)
