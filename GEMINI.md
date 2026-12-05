@@ -43,7 +43,7 @@ Controller2 is an automated irrigation system controller based on the ESP32-S3 (
 
 ### PlatformIO Commands
 - **Build:** `~/.platformio/penv/bin/pio run`
-- **Upload:** `pio run --target upload`
+- **Upload:** `~/.platformio/penv/bin/pio run --target upload`
 - **Serial Monitor:** `pio device monitor`
 - **Clean:** `pio run --target clean`
 
