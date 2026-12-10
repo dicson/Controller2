@@ -7,6 +7,7 @@
 #include "auto_pumps.h"
 #include "elegantota.h"
 #include "constants.h"
+#include "display.h"
 #include "enow.h"
 #include <freertos/task.h>
 #include <lgfx_user/LGFX_Sunton_ESP32-8048S070.h>
@@ -160,7 +161,8 @@ void action_esp_lora_clicked(lv_event_t *e)
 void action_bl_changed(lv_event_t *e)
 {
     GFX_BL_VALUE = lv_slider_get_value(objects.bl);
-    lcd.setBrightness(GFX_BL_VALUE);
+    // Через общий контроллер, иначе он потеряет фактическое значение яркости
+    display_set_brightness(GFX_BL_VALUE);
 }
 
 void action_bl_released(lv_event_t *e)

@@ -4,6 +4,7 @@
 #include "ui/actions.h"
 #include "enow.h"
 #include "constants.h"
+#include "display.h"
 #include <freertos/queue.h>
 #include "lora.h"
 #include "auto_pumps.h"
@@ -404,7 +405,7 @@ void handle_messages()
                 if (!system_error_state)
                 {
                     system_error_state = true;
-                    lcd.setBrightness(70); // Снижаем яркость подсветки
+                    display_set_brightness(70); // Снижаем яркость подсветки
 
                     // Пытаемся найти метку внутри контейнера message_box и обновить текст
                     lv_obj_t *label = lv_obj_get_child(objects.message_box, 0);

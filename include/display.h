@@ -17,4 +17,8 @@ extern int ROTATION;
 void setup_display();
 void loop_display();
 void revert_display();
+
+// Плавное управление яркостью подсветки (0..255)
+void display_set_brightness(uint8_t value);
+uint8_t display_get_brightness(void);
 #endif

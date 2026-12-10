@@ -14,6 +14,43 @@ uint32_t millis_cb(void)
     return millis();
 }
 
+// --- Плавная подсветка ------------------------------------------------
+// Яркость меняется шагами BL_STEP раз в BL_PERIOD_MS миллисекунд, поэтому
+// ни setup(), ни loop_display() не блокируются на время перехода.
+static int16_t bl_now = 0;      // фактическая яркость 0..255
+static int16_t bl_want = 0;     // целевая яркость 0..255
+static uint32_t bl_last_ms = 0;
+
+static constexpr uint8_t BL_STEP = 8;
+static constexpr uint8_t BL_PERIOD_MS = 8;
+
+void display_set_brightness(uint8_t value)
+{
+    bl_want = value;
+}
+
+uint8_t display_get_brightness(void)
+{
+    return (uint8_t)bl_now;
+}
+
+// Один шаг перехода к целевой яркости (вызывается из setup_display и loop_display).
+static void bl_update()
+{
+    if (bl_now == bl_want)
+        return;
+
+    uint32_t now = millis();
+    if (now - bl_last_ms < BL_PERIOD_MS)
+        return;
+    bl_last_ms = now;
+
+    int16_t diff = bl_want - bl_now;
+    bl_now += (diff > 0) ? (diff < BL_STEP ? diff : BL_STEP)
+                         : (diff > -BL_STEP ? diff : -BL_STEP);
+    lcd.setBrightness((uint8_t)bl_now);
+}
+
 void my_disp_flush(lv_display_t *disp, const lv_area_t *area, uint8_t *px_map)
 {
     uint32_t w = lv_area_get_width(area);
@@ -34,9 +71,12 @@ void my_touchpad_read(lv_indev_t *indev, lv_indev_data_t *data)
         data->point.x = x;
         data->point.y = y;
 
-        if (lcd.getBrightness() == 0)
+        // Экран погашен по таймауту. Проверяем целевую яркость, а не текущую:
+        // при плавном появлении lcd.getBrightness() ещё не равно нулю,
+        // иначе первый же шаг перехода снова включал бы подсветку.
+        if (bl_want == 0)
         {
-            lcd.setBrightness(GFX_BL_VALUE);
+            display_set_brightness(GFX_BL_VALUE);
             lv_indev_wait_release(indev);
         }
     }
@@ -91,11 +131,15 @@ void setup_display()
 
     ui_init();
     lv_timer_handler(); // Принудительная отрисовка первого кадра
-    // Плавное включение подсветки
-    for (int duty = 0; duty <= GFX_BL_VALUE; duty++)
+
+    // Плавное включение подсветки тем же контроллером, что и в loop_display().
+    // Ограничение по времени — страховка от бесконечного цикла при сбое.
+    display_set_brightness(GFX_BL_VALUE);
+    uint32_t fade_start = millis();
+    while (bl_now != bl_want && millis() - fade_start < 400)
     {
-        lcd.setBrightness(duty);
-        delay(3);
+        bl_update();
+        delay(2);
     }
 }
 void revert_display()
@@ -115,8 +159,10 @@ void revert_display()
 void loop_display()
 {
     uint32_t time_till_next = lv_timer_handler();
+    bl_update(); // шаг плавного изменения яркости
     delay(time_till_next > 5 ? 5 : time_till_next); // Не блокируем процессоры длинными delay
 
+    // Плавное гашение: контроллер сам доведёт яркость до нуля
     if (lv_display_get_inactive_time(disp) > GFX_BL_TIME * 1000)
-        lcd.setBrightness(0);
+        display_set_brightness(0);
 }
