@@ -17,8 +17,8 @@ uint32_t millis_cb(void)
 // --- Плавная подсветка ------------------------------------------------
 // Яркость меняется шагами BL_STEP раз в BL_PERIOD_MS миллисекунд, поэтому
 // ни setup(), ни loop_display() не блокируются на время перехода.
-static int16_t bl_now = 0;      // фактическая яркость 0..255
-static int16_t bl_want = 0;     // целевая яркость 0..255
+static int16_t bl_now = 0;  // фактическая яркость 0..255
+static int16_t bl_want = 0; // целевая яркость 0..255
 static uint32_t bl_last_ms = 0;
 
 static constexpr uint8_t BL_STEP = 8;
@@ -159,7 +159,7 @@ void revert_display()
 void loop_display()
 {
     uint32_t time_till_next = lv_timer_handler();
-    bl_update(); // шаг плавного изменения яркости
+    bl_update();                                    // шаг плавного изменения яркости
     delay(time_till_next > 5 ? 5 : time_till_next); // Не блокируем процессоры длинными delay
 
     // Плавное гашение: контроллер сам доведёт яркость до нуля
