@@ -264,7 +264,10 @@ void action_stop(lv_event_t *e)
     handle_messages();
     // Защита от невалидного current_zone (по умолчанию 255) до назначения зоны в periodTick()
     if (current_zone < PUMP_AMOUNT && !pump_finished[current_zone])
+    {
         zone_off(current_zone);
+        log_addf(LOG_WARN, "Зона %d: остановлена", current_zone + 1);
+    }
 
     for (byte i = 0; i < PUMP_AMOUNT; i++)
     {

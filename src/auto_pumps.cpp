@@ -173,6 +173,7 @@ void periodTick()
             pump_timers[i] = millis();    // сброс счетчика полива зоны
             now_pumping = true;           // идет полив
             zone_on(i);
+            log_addf(LOG_INFO, "Зона %d: старт", i + 1);
         }
     }
 }
@@ -194,6 +195,7 @@ void flowTick()
             now_pumping = false;                    // полив остановлен
             zoneTimer = millis();                   // обнуляем таймер паузы между зонами
             pump_finished[i] = true;                // зона помечается политой
+            log_addf(LOG_INFO, "Зона %d: финиш", i + 1);
 
             // -----------------------------------------проверка на конец заданий--------------------------------------------
             for (byte n = 0; n < PUMP_AMOUNT; n++)
