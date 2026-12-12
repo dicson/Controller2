@@ -8,6 +8,7 @@
 #include "elegantota.h"
 #include "constants.h"
 #include "display.h"
+#include "log.h"
 #include "enow.h"
 #include <freertos/task.h>
 #include <lgfx_user/LGFX_Sunton_ESP32-8048S070.h>
@@ -255,6 +256,7 @@ void action_start(lv_event_t *e)
     lv_bar_set_range(objects.prog_bar, 0, programm_time);
     set_ui_pumping_state(true);
     lv_bar_set_value(objects.prog_bar, 0, LV_ANIM_OFF);
+    log_add(LOG_INFO, "Старт программы");
 }
 
 void action_stop(lv_event_t *e)
@@ -289,6 +291,29 @@ void action_stop(lv_event_t *e)
         lv_obj_remove_local_style_prop(objects.prog_bar, LV_STYLE_BG_COLOR, LV_PART_INDICATOR);
         is_paused = !is_paused;
     }
+    log_add(LOG_INFO, "Программа остановлена");
+}
+
+void action_log_open(lv_event_t *e)
+{
+    // Экран создаётся один раз: при повторном открытии используем готовый.
+    if (objects.log == nullptr)
+        create_screen_log();
+    loadScreen(SCREEN_ID_LOG);
+    log_screen_refresh();
+}
+
+void action_log_clear(lv_event_t *e)
+{
+    log_clear();
+    log_add(LOG_INFO, "Журнал очищен");
+}
+
+void action_log_back(lv_event_t *e)
+{
+    // auto_del = false: экран журнала остаётся в памяти, иначе objects.log
+    // станет висячим указателем и повторное открытие упадёт.
+    lv_screen_load_anim(objects.main, LV_SCREEN_LOAD_ANIM_OUT_RIGHT, SCREEN_ANIM_DURATION_MS, 0, false);
 }
 
 void action_pause_btn(lv_event_t *e)

@@ -1,4 +1,5 @@
 #include "display.h"
+#include "log.h"
 #include <Arduino.h>
 
 #include <LovyanGFX.hpp>
@@ -160,6 +161,7 @@ void loop_display()
 {
     uint32_t time_till_next = lv_timer_handler();
     bl_update();                                    // шаг плавного изменения яркости
+    log_screen_tick();                              // обновление открытого экрана журнала
     delay(time_till_next > 5 ? 5 : time_till_next); // Не блокируем процессоры длинными delay
 
     // Плавное гашение: контроллер сам доведёт яркость до нуля

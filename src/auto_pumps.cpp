@@ -5,6 +5,7 @@
 #include "enow.h"
 #include "constants.h"
 #include "display.h"
+#include "log.h"
 #include <freertos/queue.h>
 #include "lora.h"
 #include "auto_pumps.h"
@@ -72,12 +73,12 @@ void set_tank_empty_animation(bool enable)
 }
 
 /**
- * @brief Выводит текстовое сообщение в последовательный порт.
+ * @brief Выводит текстовое сообщение в журнал событий (и в последовательный порт).
  * @param Message Текст сообщения для логирования.
  */
 void MessageToLog(String Message)
 {
-    Serial.println(Message);
+    log_add(LOG_INFO, Message.c_str());
 }
 
 /**
@@ -417,7 +418,7 @@ void handle_messages()
 
                     lv_obj_set_hidden(objects.message_box, false);
                     lv_obj_set_hidden(objects.stop, true);
-                    MessageToLog("Ошибка связи с " + String(is_relay1 ? "relay1" : "relay2"));
+                    log_addf(LOG_ERROR, "Ошибка связи с %s", is_relay1 ? "relay1" : "relay2");
                 }
             }
         }
@@ -568,6 +569,7 @@ void handle_tank_pause(bool tank_is_empty)
             program_pause();
             lv_obj_set_hidden(objects.tank, false);
             lv_bar_set_range(objects.pause_bar, 0, (uint64_t)water_pause * MS_PER_SECOND * minutes);
+            log_add(LOG_WARN, "Бак пуст — полив приостановлен");
         }
     }
     if (is_paused && !hand_paused)
@@ -580,6 +582,7 @@ void handle_tank_pause(bool tank_is_empty)
             is_paused = false;
             program_resume();
             lv_obj_set_hidden(objects.tank, true);
+            log_add(LOG_INFO, "Бак наполнен — полив продолжен");
         }
         else
             update_tank_pause_ui(pause_ms, pause_pass);

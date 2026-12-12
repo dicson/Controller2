@@ -39,6 +39,9 @@ extern void action_plant_food(lv_event_t * e);
 extern void action_pause_btn(lv_event_t * e);
 extern void action_pump_pct_dec(lv_event_t * e);
 extern void action_pump_pct_inc(lv_event_t * e);
+extern void action_log_open(lv_event_t * e);
+extern void action_log_clear(lv_event_t * e);
+extern void action_log_back(lv_event_t * e);
 
 #ifdef __cplusplus
 }

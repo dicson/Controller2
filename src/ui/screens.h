@@ -15,7 +15,8 @@ enum ScreensEnum {
     SCREEN_ID_UPDATE_DISPLAY = 2,
     SCREEN_ID_UPDATE_SELECTOR = 3,
     SCREEN_ID_UPDATE_RELAY = 4,
-    _SCREEN_ID_LAST = 4
+    SCREEN_ID_LOG = 5,
+    _SCREEN_ID_LAST = 5
 };
 
 typedef struct _objects_t {
@@ -23,6 +24,7 @@ typedef struct _objects_t {
     lv_obj_t *update_display;
     lv_obj_t *update_selector;
     lv_obj_t *update_relay;
+    lv_obj_t *log;
     lv_obj_t *tabview;
     lv_obj_t *tab_main;
     lv_obj_t *prog_bar;
@@ -77,8 +79,9 @@ typedef struct _objects_t {
     lv_obj_t *version;
     lv_obj_t *obj7;
     lv_obj_t *debug;
-    lv_obj_t *settings_kb;
+    lv_obj_t *log_btn;
     lv_obj_t *obj8;
+    lv_obj_t *settings_kb;
     lv_obj_t *obj9;
     lv_obj_t *obj10;
     lv_obj_t *obj11;
@@ -98,8 +101,16 @@ typedef struct _objects_t {
     lv_obj_t *obj25;
     lv_obj_t *obj26;
     lv_obj_t *obj27;
-    lv_obj_t *update_relay_back;
     lv_obj_t *obj28;
+    lv_obj_t *update_relay_back;
+    lv_obj_t *obj29;
+    lv_obj_t *log_list;
+    lv_obj_t *log_empty;
+    lv_obj_t *log_title;
+    lv_obj_t *log_clear_btn;
+    lv_obj_t *obj30;
+    lv_obj_t *log_back_btn;
+    lv_obj_t *obj31;
 } objects_t;
 
 extern objects_t objects;
@@ -119,6 +130,10 @@ void tick_screen_update_selector();
 void create_screen_update_relay();
 void delete_screen_update_relay();
 void tick_screen_update_relay();
+
+void create_screen_log();
+void delete_screen_log();
+void tick_screen_log();
 
 void create_screen_by_id(enum ScreensEnum screenId);
 void delete_screen_by_id(enum ScreensEnum screenId);
