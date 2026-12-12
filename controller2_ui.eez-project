@@ -5078,7 +5078,7 @@
                             {
                               "objID": "ccdaba30-2e1f-4f16-ea13-a1068b78b122",
                               "type": "LVGLContainerWidget",
-                              "left": 237,
+                              "left": 68,
                               "top": 184,
                               "width": 157,
                               "height": 40,
@@ -5262,8 +5262,8 @@
                             {
                               "objID": "f4f1ff20-7f5c-418c-99a1-b467976a3702",
                               "type": "LVGLButtonWidget",
-                              "left": 237,
-                              "top": 246,
+                              "left": 452,
+                              "top": 177,
                               "width": 157,
                               "height": 50,
                               "customInputs": [],
@@ -5295,7 +5295,7 @@
                                   "type": "LVGLLabelWidget",
                                   "left": 9,
                                   "top": 0,
-                                  "width": 50,
+                                  "width": 60,
                                   "height": 22,
                                   "customInputs": [],
                                   "customOutputs": [],
@@ -7462,6 +7462,7 @@
               },
               "timeline": [],
               "eventHandlers": [],
+              "identifier": "log_list",
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -7472,7 +7473,7 @@
                   "type": "LVGLLabelWidget",
                   "left": 10,
                   "top": 10,
-                  "width": 440,
+                  "width": 110,
                   "height": 22,
                   "customInputs": [],
                   "customOutputs": [],
@@ -7484,6 +7485,7 @@
                   },
                   "timeline": [],
                   "eventHandlers": [],
+                  "identifier": "log_empty",
                   "leftUnit": "px",
                   "topUnit": "px",
                   "widthUnit": "content",
@@ -7508,8 +7510,7 @@
                   "textType": "literal",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "useStaticText": true,
-                  "identifier": "log_empty"
+                  "useStaticText": true
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -7527,15 +7528,14 @@
                 "objID": "b18adb37-8d32-44ae-91b9-e53f9aabed2d"
               },
               "group": "",
-              "groupIndex": 0,
-              "identifier": "log_list"
+              "groupIndex": 0
             },
             {
               "objID": "45bb7553-9536-401a-8e0f-eaa97672b484",
               "type": "LVGLLabelWidget",
               "left": 20,
               "top": 18,
-              "width": 440,
+              "width": 60,
               "height": 22,
               "customInputs": [],
               "customOutputs": [],
@@ -7547,6 +7547,7 @@
               },
               "timeline": [],
               "eventHandlers": [],
+              "identifier": "log_title",
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "content",
@@ -7571,8 +7572,7 @@
               "textType": "literal",
               "longMode": "WRAP",
               "recolor": false,
-              "useStaticText": true,
-              "identifier": "log_title"
+              "useStaticText": true
             },
             {
               "objID": "291bfa77-9f91-4599-8ed9-d0667553597c",
@@ -7610,7 +7610,7 @@
                   "type": "LVGLLabelWidget",
                   "left": 9,
                   "top": 0,
-                  "width": 50,
+                  "width": 80,
                   "height": 22,
                   "customInputs": [],
                   "customOutputs": [],
