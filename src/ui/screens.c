@@ -1111,7 +1111,7 @@ void create_screen_main() {
                                         lv_obj_t *parent_obj = obj;
                                         {
                                             lv_obj_t *obj = lv_obj_create(parent_obj);
-                                            lv_obj_set_pos(obj, 237, 184);
+                                            lv_obj_set_pos(obj, 68, 184);
                                             lv_obj_set_size(obj, 157, 40);
                                             lv_obj_set_style_pad_left(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
                                             lv_obj_set_style_pad_top(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -1151,7 +1151,7 @@ void create_screen_main() {
                                             // log_btn
                                             lv_obj_t *obj = lv_button_create(parent_obj);
                                             objects.log_btn = obj;
-                                            lv_obj_set_pos(obj, 237, 246);
+                                            lv_obj_set_pos(obj, 452, 177);
                                             lv_obj_set_size(obj, 157, 50);
                                             lv_obj_add_event_cb(obj, action_log_open, LV_EVENT_RELEASED, (void *)0);
                                             add_style_button(obj);
