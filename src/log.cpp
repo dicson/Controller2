@@ -72,8 +72,8 @@ void render_entry(int index)
 
     lv_obj_t *label = lv_label_create(objects.log_list);
     lv_obj_set_width(label, lv_pct(100));
-    lv_obj_set_style_text_font(label, &ui_font_ubuntu_20, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_text_color(label, color_for(entry.level), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(label, &ui_font_ubuntu_20, LV_PART_MAIN);
+    lv_obj_set_style_text_color(label, color_for(entry.level), LV_PART_MAIN);
     lv_label_set_text(label, line);
 }
 } // namespace
@@ -167,13 +167,13 @@ void log_screen_refresh()
                           LV_FLEX_ALIGN_START);
     lv_obj_set_style_pad_all(objects.log_list, 6, LV_PART_MAIN);
     lv_obj_set_style_pad_row(objects.log_list, 2, LV_PART_MAIN);
-    lv_obj_add_flag(objects.log_list, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_scrollable(objects.log_list, true);
 
     if (log_count() == 0)
     {
         lv_obj_t *label = lv_label_create(objects.log_list);
-        lv_obj_set_style_text_font(label, &ui_font_ubuntu_20, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_text_color(label, lv_color_hex(0x808080), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_text_font(label, &ui_font_ubuntu_20, LV_PART_MAIN);
+        lv_obj_set_style_text_color(label, lv_color_hex(0x808080), LV_PART_MAIN);
         lv_label_set_text_static(label, "Журнал пуст");
     }
     else
