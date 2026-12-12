@@ -88,7 +88,7 @@ void MessageToLog(String Message)
 void zone_off(int i)
 {
     send_command(i, false);
-    Serial.printf("выключить зону %d\n", i + 1);
+    Serial.printf("выключена зона %d\n", i + 1);
 }
 
 /**
@@ -98,7 +98,7 @@ void zone_off(int i)
 void zone_on(int i)
 {
     send_command(i, true);
-    Serial.printf("включить зону %d\n", i + 1);
+    Serial.printf("включена зона %d\n", i + 1);
 }
 
 /**
@@ -108,7 +108,7 @@ void pump_on()
 {
     pump_water_state = true;
     send_root_command(PUMP_RELAY, true);
-    MessageToLog("включить  насос ");
+    MessageToLog("подкормка старт");
     lv_obj_set_hidden(objects.pump, false);
 }
 
@@ -119,7 +119,7 @@ void pump_off()
 {
     pump_water_state = false;
     send_root_command(PUMP_RELAY, false);
-    MessageToLog("выключить насос ");
+    MessageToLog("подкормка стоп");
     lv_obj_set_hidden(objects.pump, true);
 }
 
@@ -571,7 +571,7 @@ void handle_tank_pause(bool tank_is_empty)
             program_pause();
             lv_obj_set_hidden(objects.tank, false);
             lv_bar_set_range(objects.pause_bar, 0, (uint64_t)water_pause * MS_PER_SECOND * minutes);
-            log_add(LOG_WARN, "Бак пуст — полив на паузе");
+            log_add(LOG_WARN, "Бак пуст - полив на паузе");
         }
     }
     if (is_paused && !hand_paused)
@@ -584,7 +584,7 @@ void handle_tank_pause(bool tank_is_empty)
             is_paused = false;
             program_resume();
             lv_obj_set_hidden(objects.tank, true);
-            log_add(LOG_INFO, "Бак наполнен — полив идёт");
+            log_add(LOG_INFO, "Бак наполнен - полив идёт");
         }
         else
             update_tank_pause_ui(pause_ms, pause_pass);
