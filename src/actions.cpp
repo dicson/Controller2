@@ -79,6 +79,20 @@ void set_k_buttons_visible(bool visible)
     lv_obj_set_hidden(objects.button_reset, !visible);
 }
 
+// Синхронизирует кнопки верхней панели вкладок с видимостью их страниц:
+// у скрытой страницы не должно оставаться кнопки, ведущей на пустой экран.
+static void sync_main_tab_buttons()
+{
+    static const int tab_indices[] = {1, 2, 3}; // tab_1, tab_2, tab_settings
+    lv_obj_t *pages[] = {objects.tab_1, objects.tab_2, objects.tab_settings};
+    for (size_t i = 0; i < sizeof(tab_indices) / sizeof(tab_indices[0]); i++)
+    {
+        lv_obj_t *btn = lv_tabview_get_tab_button(objects.tabview, tab_indices[i]);
+        if (btn)
+            lv_obj_set_hidden(btn, lv_obj_is_hidden(pages[i]));
+    }
+}
+
 void set_ui_pumping_state(bool running)
 {
     lv_obj_set_hidden(objects.prog_bar, !running);
@@ -92,6 +106,7 @@ void set_ui_pumping_state(bool running)
     set_k_buttons_visible(!running);
     lv_obj_set_disabled(objects.start, running);
     lv_obj_set_disabled(objects.stop, !running);
+    sync_main_tab_buttons();
 }
 
 void update_zone_list()
@@ -254,6 +269,9 @@ void action_start(lv_event_t *e)
         return;
 
     lv_bar_set_range(objects.prog_bar, 0, programm_time);
+    // Программа могла быть запущена с пульта при открытой другой вкладке:
+    // переходим на «Программу», чтобы не остаться на скрытой странице
+    lv_tabview_set_active(objects.tabview, 0, LV_ANIM_OFF);
     set_ui_pumping_state(true);
     lv_bar_set_value(objects.prog_bar, 0, LV_ANIM_OFF);
     log_add(LOG_INFO, "Старт программы");
@@ -467,6 +485,7 @@ void action_zone_selected(lv_event_t *e)
         start_time = millis();
         set_ui_pumping_state(true);
         lv_obj_set_hidden(objects.tab_1, false);
+        sync_main_tab_buttons();
 
         for (byte i = 0; i < PUMP_AMOUNT; i++)
         {
