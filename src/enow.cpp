@@ -21,58 +21,59 @@ void OnDataRecv(const esp_now_recv_info_t *info, const uint8_t *incomingData, in
     if (info == NULL || info->src_addr == NULL || incomingData == NULL)
         return;
 
-    // Проверяем, что данные пришли именно от пульта и пульт разрешен в настройках
-    if (memcmp(info->src_addr, pultAddress, 6) == 0 && !use_pult)
+    // Команды управления принимаем только от пульта
+    if (memcmp(info->src_addr, pultAddress, 6) == 0)
+    {
+        if (!use_pult || len != sizeof(struct_message))
+            return;
+
+        struct_message fromPult;
+        memcpy(&fromPult, incomingData, sizeof(fromPult));
+
+        QueuePultMessage qMsg;
+        qMsg.type = EnowMessage::NONE;
+        qMsg.value = 0;
+
+        // Команда установки коэффициента K (используется спец. номер реле 255)
+        if (fromPult.relay == 255)
+        {
+            qMsg.type = EnowMessage::SET_K;
+            qMsg.value = fromPult.k_value;
+            xQueueSendFromISR(esp_now_queue_from_pult, &qMsg, NULL);
+            return;
+        }
+
+        // Обработка команд СТАРТ и СТОП
+        if (fromPult.relay == 0 && fromPult.state == false)
+            qMsg.type = EnowMessage::STOP;
+        else if (fromPult.relay == 1 && fromPult.state == true)
+            qMsg.type = EnowMessage::START;
+
+        if (qMsg.type != EnowMessage::NONE)
+            xQueueSendFromISR(esp_now_queue_from_pult, &qMsg, NULL);
         return;
+    }
 
     // Обработка сообщений от датчика насоса
     if (memcmp(info->src_addr, pumpsensorAddress, 6) == 0)
     {
         // Игнорируем, если датчик тока запрещен в настройках
-        if (!use_pump_sensor)
+        if (!use_pump_sensor || len != sizeof(struct_message_sensor))
             return;
 
         struct_message_sensor fromSensor;
-        if (len != sizeof(fromSensor))
-            return;
         memcpy(&fromSensor, incomingData, sizeof(fromSensor));
-        QueueSensorMessage qMsg;
-        // Команда от датчика насоса (используется спец. номер реле 254)
-        if (fromSensor.relay == 254)
-        {
-            qMsg.type = EnowMessage::PUMP_I;
-            qMsg.value = fromSensor.k_value;
-            xQueueSendFromISR(esp_now_queue_from_sensor, &qMsg, NULL);
+        if (fromSensor.relay != 254)
             return;
-        }
-    }
-    struct_message fromPult;
-    if (len != sizeof(fromPult))
-        return;
 
-    memcpy(&fromPult, incomingData, sizeof(fromPult));
-
-    QueuePultMessage qMsg;
-    qMsg.type = EnowMessage::NONE;
-    qMsg.value = 0;
-
-    // Команда установки коэффициента K (используется спец. номер реле 255)
-    if (fromPult.relay == 255)
-    {
-        qMsg.type = EnowMessage::SET_K;
-        qMsg.value = fromPult.k_value;
-        xQueueSendFromISR(esp_now_queue_from_pult, &qMsg, NULL);
+        QueueSensorMessage qMsg;
+        qMsg.type = EnowMessage::PUMP_I;
+        qMsg.value = fromSensor.k_value;
+        xQueueSendFromISR(esp_now_queue_from_sensor, &qMsg, NULL);
         return;
     }
 
-    // Обработка команд СТАРТ и СТОП
-    if (fromPult.relay == 0 && fromPult.state == false)
-        qMsg.type = EnowMessage::STOP;
-    else if (fromPult.relay == 1 && fromPult.state == true)
-        qMsg.type = EnowMessage::START;
-
-    if (qMsg.type != EnowMessage::NONE)
-        xQueueSendFromISR(esp_now_queue_from_pult, &qMsg, NULL);
+    // Пакеты от остальных узлов не обрабатываются
 }
 
 void OnDataSent(const esp_now_send_info_t *tx_info, esp_now_send_status_t status)
