@@ -4,3 +4,4 @@ void onOTAEnd(bool success);
 void ota_setup(void);
 void ota_loop(void);
 extern bool ota_mode;
+extern bool ota_active;

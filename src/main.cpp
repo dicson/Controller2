@@ -21,11 +21,11 @@ void setup()
 
 void loop()
 {
-  // if (ota_mode)
-  // {
-    ota_loop();
-  //   return;
-  // }
+  ota_loop();
+  // После lv_deinit() обращаться к LVGL нельзя: на время обновления
+  // пропускаем отрисовку и логику полива. OTA-сервер обслуживается выше.
+  if (ota_active)
+    return;
   loop_display();
   pump_loop();
   //lora_loop();

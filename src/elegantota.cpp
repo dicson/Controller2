@@ -10,6 +10,7 @@ const char *password = "80100000";
 static bool is_ota_initialized = false;
 bool update = false;
 bool ota_mode = false;
+bool ota_active = false;
 
 WebServer server(80);
 
@@ -18,7 +19,10 @@ unsigned long ota_progress_millis = 0;
 void onOTAStart()
 {
     Serial.println("OTA update started!");
-    // Останавливаем обработку LVGL
+    if (ota_active)
+        return;
+    ota_active = true;
+    // После освобождения LVGL main loop не должен к нему обращаться до перезагрузки
     lv_deinit();
 }
 

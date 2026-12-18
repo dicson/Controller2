@@ -451,6 +451,13 @@ void action_update(lv_event_t *e)
 
 void action_update_display(lv_event_t *e)
 {
+    // Во время OTA pump_loop() не выполняется, поэтому полив и насос
+    // должны быть остановлены до запуска сервера обновления.
+    if (now_pumping || is_paused)
+        action_stop(NULL);
+    if (pump_water_state)
+        pump_off();
+
     ota_mode = true;
     if (pultTaskHandle != NULL)
         vTaskSuspend(pultTaskHandle);
