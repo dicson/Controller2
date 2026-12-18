@@ -484,6 +484,14 @@ void action_update_relay_2(lv_event_t *e)
 
 void action_zone_selected(lv_event_t *e)
 {
+    if (tank_empty)
+    {
+        // Чекбокс уже успел переключиться на LV_EVENT_RELEASED; возвращаем его,
+        // чтобы интерфейс не показывал запуск зоны, которого не было.
+        lv_obj_set_checked(lv_event_get_target_obj(e), false);
+        return;
+    }
+
     lv_obj_t *zone_button = lv_event_get_current_target_obj(e);
     int32_t zone_num = lv_obj_get_index(zone_button);
     lv_obj_set_clickable(lv_event_get_target_obj(e), false);

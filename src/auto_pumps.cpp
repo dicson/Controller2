@@ -548,13 +548,15 @@ void update_tank_pause_ui(uint32_t pause_ms, uint32_t pause_pass)
         return;
     last_label_update = millis();
 
-    uint32_t allSeconds = (pause_ms - pause_pass) / 1000;
+    // После окончания паузы показываем 0:00:00, пока ждём наполнения бака.
+    uint32_t remaining_ms = pause_pass < pause_ms ? pause_ms - pause_pass : 0;
+    uint32_t allSeconds = remaining_ms / 1000;
     int8_t H = (allSeconds / 3600) % 24;
     int8_t M = (allSeconds / 60) % 60;
     int8_t S = allSeconds % 60;
     lv_label_set_text_fmt(objects.tank_time, "%d:%02d:%02d",
                           H, M, S);
-    lv_bar_set_value(objects.pause_bar, pause_pass, LV_ANIM_OFF);
+    lv_bar_set_value(objects.pause_bar, pause_ms - remaining_ms, LV_ANIM_OFF);
 }
 
 /**
@@ -579,7 +581,7 @@ void handle_tank_pause(bool tank_is_empty)
         uint32_t pause_ms = (uint64_t)water_pause * MS_PER_SECOND * minutes;
         uint32_t pause_pass = millis() - program_pause_timer;
 
-        if (pause_pass >= pause_ms)
+        if (pause_pass >= pause_ms && !tank_is_empty)
         {
             is_paused = false;
             program_resume();
