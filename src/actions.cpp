@@ -301,6 +301,9 @@ void action_stop(lv_event_t *e)
             pump_state[i] = !SWITCH_LEVEL;
     }
     now_pumping = false;
+    // Остановка завершает и ручную паузу, иначе hand_paused останется
+    // взведённым и автоматическая пауза при пустом баке перестанет работать.
+    hand_paused = false;
     set_ui_pumping_state(false);
     lv_obj_set_hidden(objects.tank, true);
     update_zone_list();
