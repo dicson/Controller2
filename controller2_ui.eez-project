@@ -434,6 +434,26 @@
       "userProperties": [],
       "name": "log_back",
       "implementationType": "native"
+    },
+    {
+      "objID": "fa956388-b3be-4ba9-8379-76ad24e4f581",
+      "components": [],
+      "connectionLines": [],
+      "localVariables": [],
+      "componentGroups": [],
+      "userProperties": [],
+      "name": "input_cancel",
+      "implementationType": "native"
+    },
+    {
+      "objID": "c7ad0661-e955-482e-a2a3-43ae8137d500",
+      "components": [],
+      "connectionLines": [],
+      "localVariables": [],
+      "componentGroups": [],
+      "userProperties": [],
+      "name": "settings_cancel",
+      "implementationType": "native"
     }
   ],
   "userPages": [
@@ -3000,6 +3020,13 @@
                           "handlerType": "action",
                           "action": "input_done",
                           "userData": 0
+                        },
+                        {
+                          "objID": "621579e4-cc60-405e-9755-8a92ea8bfe57",
+                          "eventName": "CANCEL",
+                          "handlerType": "action",
+                          "action": "input_cancel",
+                          "userData": 0
                         }
                       ],
                       "identifier": "keyboard",
@@ -5427,7 +5454,15 @@
                       },
                       "hiddenInEditor": false,
                       "timeline": [],
-                      "eventHandlers": [],
+                      "eventHandlers": [
+                        {
+                          "objID": "5a7f133b-9cdf-4391-884a-11a11d815bbc",
+                          "eventName": "CANCEL",
+                          "handlerType": "action",
+                          "action": "settings_cancel",
+                          "userData": 0
+                        }
+                      ],
                       "identifier": "settings_kb",
                       "leftUnit": "px",
                       "topUnit": "px",

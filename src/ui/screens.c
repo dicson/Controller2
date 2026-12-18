@@ -642,6 +642,7 @@ void create_screen_main() {
                             lv_obj_set_size(obj, 292, 193);
                             lv_keyboard_set_mode(obj, LV_KEYBOARD_MODE_NUMBER);
                             lv_obj_add_event_cb(obj, action_input_done, LV_EVENT_READY, (void *)0);
+                            lv_obj_add_event_cb(obj, action_input_cancel, LV_EVENT_CANCEL, (void *)0);
                             lv_obj_add_flag(obj, LV_OBJ_FLAG_HIDDEN);
                             lv_obj_set_style_align(obj, LV_ALIGN_DEFAULT, LV_PART_MAIN | LV_STATE_DEFAULT);
                             lv_obj_set_style_radius(obj, 6, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -1179,6 +1180,7 @@ void create_screen_main() {
                             lv_obj_set_pos(obj, 464, 174);
                             lv_obj_set_size(obj, 300, 204);
                             lv_keyboard_set_mode(obj, LV_KEYBOARD_MODE_NUMBER);
+                            lv_obj_add_event_cb(obj, action_settings_cancel, LV_EVENT_CANCEL, (void *)0);
                             lv_obj_add_flag(obj, LV_OBJ_FLAG_HIDDEN);
                             lv_obj_set_style_align(obj, LV_ALIGN_DEFAULT, LV_PART_MAIN | LV_STATE_DEFAULT);
                             lv_obj_set_style_radius(obj, 6, LV_PART_MAIN | LV_STATE_DEFAULT);

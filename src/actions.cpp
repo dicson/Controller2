@@ -187,6 +187,24 @@ void action_bl_released(lv_event_t *e)
     save_setting("GFX_BL_VALUE", GFX_BL_VALUE);
 }
 
+void action_settings_cancel(lv_event_t *e)
+{
+    lv_obj_t *ta = lv_keyboard_get_textarea(objects.settings_kb);
+    char buf[16];
+    if (ta == objects.pause)
+    {
+        snprintf(buf, sizeof(buf), "%lu", water_pause);
+        lv_textarea_set_text(objects.pause, buf);
+    }
+    else if (ta == objects.bl_idle)
+    {
+        snprintf(buf, sizeof(buf), "%lu", GFX_BL_TIME);
+        lv_textarea_set_text(objects.bl_idle, buf);
+    }
+    lv_obj_set_hidden(objects.settings_kb, true);
+    set_tab_clickable(objects.settings_tv, true);
+}
+
 void action_idle_time_focused(lv_event_t *e)
 {
     lv_keyboard_set_textarea(objects.settings_kb, objects.bl_idle);
@@ -526,6 +544,13 @@ void action_zone_selected(lv_event_t *e)
     }
 
     lv_bar_set_range(objects.prog_bar, 0, programm_time);
+}
+
+void action_input_cancel(lv_event_t *e)
+{
+    lv_obj_set_hidden(objects.keyboard, true);
+    lv_obj_set_hidden(objects.input_area, true);
+    lv_textarea_set_text(objects.input_area, "");
 }
 
 void action_zone_time_clicked(lv_event_t *e)
