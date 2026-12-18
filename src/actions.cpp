@@ -479,9 +479,17 @@ void action_update_display(lv_event_t *e)
     ota_mode = true;
     if (pultTaskHandle != NULL)
         vTaskSuspend(pultTaskHandle);
+    if (!ota_setup())
+    {
+        ota_mode = false;
+        if (pultTaskHandle != NULL)
+            vTaskResume(pultTaskHandle);
+        log_add(LOG_ERROR, "OTA: точка доступа не запущена");
+        return;
+    }
+
     create_screen_update_display();
     loadScreen(SCREEN_ID_UPDATE_DISPLAY);
-    ota_setup();
 }
 
 void action_update_relay(lv_event_t *e)

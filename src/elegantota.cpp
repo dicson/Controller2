@@ -47,23 +47,27 @@ void onOTAEnd(bool success)
     }
 }
 
-void ota_setup(void)
+bool ota_setup(void)
 {
     if (is_ota_initialized)
     {
         Serial.println("OTA already initialized.");
-        return;
+        return true;
     }
 
-    esp_now_deinit();
     Serial.println("Starting OTA setup...");
 
-    // Пытаемся запустить AP
+    // Сначала поднимаем точку доступа. При ошибке ESP-NOW ещё не разобран,
+    // поэтому устройство может продолжить работу без перезагрузки.
     if (!WiFi.softAP(ssid, password))
     {
         Serial.println("Failed to start SoftAP!");
-        return;
+        WiFi.mode(WIFI_STA);
+        WiFi.enableAP(false);
+        return false;
     }
+
+    esp_now_deinit();
 
     IPAddress myIP = WiFi.softAPIP();
     Serial.print("AP IP address: ");
@@ -81,6 +85,7 @@ void ota_setup(void)
     Serial.println("HTTP server started");
     update = true;
     is_ota_initialized = true;
+    return true;
 }
 
 void ota_loop(void)

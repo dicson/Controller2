@@ -27,6 +27,10 @@ void loop()
   if (ota_active)
     return;
   loop_display();
+  // После запуска точки доступа ESP-NOW уже освобождён, поэтому до начала
+  // обновления нельзя выполнять логику полива, обращающуюся к сети.
+  if (ota_mode)
+    return;
   pump_loop();
   //lora_loop();
 }
