@@ -114,5 +114,5 @@ void fill_widgets()
     lv_obj_set_hidden(tab_content, false);
 
     lv_label_set_text(objects.version, VERSION);
-    lv_label_set_text_fmt(objects.pump_pct, "%d%%", pump_active_pct);
+    lv_label_set_text_fmt(objects.pump_pct, "%lu%%", pump_active_pct);
 }

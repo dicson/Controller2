@@ -36,7 +36,7 @@ extern TaskHandle_t pultTaskHandle;
 extern uint32_t dw_time[PUMP_AMOUNT], pump_timers[PUMP_AMOUNT];
 extern uint32_t water_pause, programm_time, start_time, zoneTimer, k_dw_time, pump_active_pct;
 extern bool pump_state[PUMP_AMOUNT], pump_finished[PUMP_AMOUNT], now_pumping, dryState;
-extern int8_t thisH, thisM, thisS;
+extern int thisH, thisM, thisS;
 extern bool show_log;
 extern int minutes;
 

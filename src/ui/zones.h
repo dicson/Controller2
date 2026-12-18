@@ -110,7 +110,7 @@ void create_zone_times_buttons()
                 lv_obj_set_style_pad_right(obj, 3, LV_PART_MAIN | LV_STATE_DEFAULT);
                 // lv_obj_set_style_outline_width(obj, 3, LV_PART_MAIN | LV_STATE_DEFAULT);
                 // lv_obj_set_style_outline_pad(obj, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
-                lv_label_set_text_fmt(obj, "%u мин.", dw_time[i]);
+                lv_label_set_text_fmt(obj, "%lu мин.", dw_time[i]);
                 lv_obj_set_ext_click_area(obj, EXT_CLICK_AREA_SMALL);
                 if (dw_time[i] != 0)
                     lv_obj_set_style_bg_opa(parent_obj, FULL_OPACITY, LV_PART_MAIN);

@@ -27,7 +27,7 @@ extern void revert_display();
 extern void program_pause();
 extern void program_resume();
 uint32_t water_num, start_time, programm_time;
-int8_t thisH, thisM, thisS;
+int thisH, thisM, thisS;
 // Кнопка выбранной зоны (используется между action_zone_time_clicked и action_input_done)
 lv_obj_t *g_selected_zone_btn;
 
@@ -65,9 +65,9 @@ void save_setting(const char *key, T value)
 void millis_to_HMS(unsigned long ms)
 {
     unsigned long allSeconds = ms / 1000;
-    thisH = (allSeconds / 3600) % 24; // Часы
-    thisM = (allSeconds / 60) % 60;   // Минуты
-    thisS = allSeconds % 60;          // Секунды
+    thisH = (int)(allSeconds / 3600);       // Часы
+    thisM = (int)((allSeconds / 60) % 60);  // Минуты
+    thisS = (int)(allSeconds % 60);         // Секунды
 }
 
 void set_k_buttons_visible(bool visible)
@@ -137,7 +137,7 @@ void action_revert_display(lv_event_t *e)
         lv_obj_t *button = lv_obj_get_child(objects.tab_2, i);
 
         lv_obj_t *dw = lv_obj_get_child(button, 1);
-        lv_label_set_text_fmt(dw, "%d", dw_time[i]);
+        lv_label_set_text_fmt(dw, "%lu", dw_time[i]);
         lv_obj_set_ext_click_area(dw, EXT_CLICK_AREA_SMALL);
 
         bool active = dw_time[i] != 0;
@@ -352,7 +352,7 @@ void action_pause_btn(lv_event_t *e)
 
 void save_k_dw_time()
 {
-    lv_label_set_text_fmt(objects.k_dw_time, "%d", k_dw_time);
+    lv_label_set_text_fmt(objects.k_dw_time, "%lu", k_dw_time);
     save_setting("k_dw_time", k_dw_time);
 }
 
@@ -418,7 +418,7 @@ void action_pump_pct_dec(lv_event_t *e)
     if (pump_active_pct > MIN_PUMP_ACTIVE_PCT)
     {
         --pump_active_pct;
-        lv_label_set_text_fmt(objects.pump_pct, "%d%%", pump_active_pct);
+        lv_label_set_text_fmt(objects.pump_pct, "%lu%%", pump_active_pct);
         save_setting("pump_active_pct", pump_active_pct);
     }
 }
@@ -428,7 +428,7 @@ void action_pump_pct_inc(lv_event_t *e)
     if (pump_active_pct < MAX_PUMP_ACTIVE_PCT)
     {
         ++pump_active_pct;
-        lv_label_set_text_fmt(objects.pump_pct, "%d%%", pump_active_pct);
+        lv_label_set_text_fmt(objects.pump_pct, "%lu%%", pump_active_pct);
         save_setting("pump_active_pct", pump_active_pct);
     }
 }
@@ -563,7 +563,7 @@ void action_input_done(lv_event_t *e)
     }
     settings.end();
 
-    lv_label_set_text_fmt(ob, "%u мин.", atol(txt));
+    lv_label_set_text_fmt(ob, "%ld мин.", atol(txt));
     lv_textarea_set_text(objects.input_area, "");
 
     if (dw_time[zone_num] == 0)
