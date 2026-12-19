@@ -35,7 +35,8 @@ static constexpr uint16_t K_DW_STEP = 10;
 static constexpr uint16_t MIN_GFX_BL_TIME = 10;
 static constexpr uint16_t SCREEN_ANIM_DURATION_MS = 1000;
 
-constexpr uint32_t ZONE_BAR_COLOR_DW = 0x0000CB; // тёмно-синий (грязная вода)
+constexpr uint32_t ZONE_BAR_COLOR_IDLE = 0x2196F3; // синий (покой насоса)
+constexpr uint32_t ZONE_BAR_COLOR_DW = 0x0000CB;   // тёмно-синий (работа насоса)
 constexpr int TIME_INPUT_INDEX{1};
 constexpr int LIMIT_SWITCH_PIN{18};              // Пин, куда подключен OUT модуля датчика бака
 constexpr unsigned long TANK_DEBOUNCE_DELAY{50}; // Время фильтрации (мс)

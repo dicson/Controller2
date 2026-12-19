@@ -7,6 +7,85 @@
 
 extern uint32_t dw_time[PUMP_AMOUNT]; // время полива грязной водой
 
+// Строка легенды цветов полосы зоны: цветовой образец и подпись.
+// Высота строки подстраивается под многострочную подпись.
+static lv_obj_t *create_zone_legend_entry(lv_obj_t *parent, uint32_t color, const char *text)
+{
+    lv_obj_t *row = lv_obj_create(parent);
+    lv_obj_set_size(row, 190, LV_SIZE_CONTENT);
+    lv_obj_set_style_bg_opa(row, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_width(row, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_radius(row, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_width(row, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_left(row, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_right(row, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_top(row, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_bottom(row, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_layout(row, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_flow(row, LV_FLEX_FLOW_ROW, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_main_place(row, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_cross_place(row, LV_FLEX_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_column(row, 6, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_clickable(row, false);
+    lv_obj_set_scrollable(row, false);
+
+    lv_obj_t *swatch = lv_obj_create(row);
+    lv_obj_set_size(swatch, 18, 16);
+    lv_obj_set_style_bg_color(swatch, lv_color_hex(color), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(swatch, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_color(swatch, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_width(swatch, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_opa(swatch, 100, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_radius(swatch, 3, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_width(swatch, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_clickable(swatch, false);
+    lv_obj_set_scrollable(swatch, false);
+
+    lv_obj_t *label = lv_label_create(row);
+    lv_obj_set_size(label, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+    lv_obj_set_style_text_color(label, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_label_set_text_static(label, text);
+    lv_obj_set_clickable(label, false);
+    lv_obj_set_scrollable(label, false);
+
+    return row;
+}
+
+// Легенда размещается в свободной правой части панели,
+// чтобы не участвовать в flex-раскладке полос (индексы 0..30).
+static void create_zone_legend()
+{
+    lv_obj_t *legend = lv_obj_create(objects.bars_panel);
+    lv_obj_set_pos(legend, 370, 0);
+    lv_obj_set_size(legend, 190, LV_SIZE_CONTENT);
+    lv_obj_set_floating(legend, true);
+    lv_obj_set_style_bg_opa(legend, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_width(legend, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_radius(legend, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_width(legend, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_left(legend, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_right(legend, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_top(legend, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_bottom(legend, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_row(legend, 10, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_layout(legend, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_flow(legend, LV_FLEX_FLOW_COLUMN, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_main_place(legend, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_cross_place(legend, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_clickable(legend, false);
+    lv_obj_set_scrollable(legend, false);
+
+    lv_obj_t *title = lv_label_create(legend);
+    lv_obj_set_size(title, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+    lv_obj_set_style_text_color(title, lv_color_hex(0x9e9e9e), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_label_set_text_static(title, "Цвета полос");
+    lv_obj_set_clickable(title, false);
+    lv_obj_set_scrollable(title, false);
+
+    create_zone_legend_entry(legend, ZONE_BAR_COLOR_IDLE, "Полив");
+    create_zone_legend_entry(legend, ZONE_BAR_COLOR_DW, "Полив\nс подкормкой");
+}
+
 void create_zone_bars()
 {
     lv_obj_t *parent_obj = objects.bars_panel;
@@ -36,6 +115,7 @@ void create_zone_bars()
             lv_label_set_text_fmt(obj, "ЗОНА  %d", i + 1);
         }
     }
+    create_zone_legend();
 }
 
 void create_zone_selection()

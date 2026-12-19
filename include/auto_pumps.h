@@ -20,6 +20,7 @@ void zone_off(int i);
 // Обработка сообщений и обновление UI
 void handle_messages();
 void update_bars(bool resetFlag = false);
+void update_progress_status(bool force = false);
 void send_status_to_pult(struct_message_pult msg = {SYNC_WORD, 0, 0, 0, 0, 0, 0, 0, 0, 0});
 
 // Вспомогательные функции

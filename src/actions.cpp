@@ -63,9 +63,9 @@ void save_setting(const char *key, T value)
 void millis_to_HMS(unsigned long ms)
 {
     unsigned long allSeconds = ms / 1000;
-    thisH = (int)(allSeconds / 3600);       // Часы
-    thisM = (int)((allSeconds / 60) % 60);  // Минуты
-    thisS = (int)(allSeconds % 60);         // Секунды
+    thisH = (int)(allSeconds / 3600);      // Часы
+    thisM = (int)((allSeconds / 60) % 60); // Минуты
+    thisS = (int)(allSeconds % 60);        // Секунды
 }
 
 void set_k_buttons_visible(bool visible)
@@ -290,6 +290,7 @@ void action_start(lv_event_t *e)
     set_ui_pumping_state(true);
     lv_bar_set_value(objects.prog_bar, 0, LV_ANIM_OFF);
     log_add(LOG_INFO, "Старт программы");
+    update_progress_status(true);
 }
 
 void action_stop(lv_event_t *e)
@@ -358,6 +359,7 @@ void action_pause_btn(lv_event_t *e)
     is_paused = !is_paused;
     hand_paused = is_paused;
     is_paused ? program_pause() : program_resume();
+    update_progress_status(true);
 }
 
 void save_k_dw_time()
@@ -544,6 +546,7 @@ void action_zone_selected(lv_event_t *e)
     }
 
     lv_bar_set_range(objects.prog_bar, 0, programm_time);
+    update_progress_status(true);
 }
 
 void action_input_cancel(lv_event_t *e)

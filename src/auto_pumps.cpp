@@ -174,6 +174,7 @@ void periodTick()
             now_pumping = true;           // идет полив
             zone_on(i);
             log_addf(LOG_INFO, "Зона %d: старт", i + 1);
+            update_progress_status(true);
         }
     }
 }
@@ -205,8 +206,6 @@ void flowTick()
                 if (n == PUMP_AMOUNT - 1)                // если нет не политых
                 {
                     lv_bar_set_value(objects.prog_bar, programm_time, LV_ANIM_OFF);
-                    lv_label_set_text_fmt(objects.bar_label, "%d:%02d:%02d / %d:%02d:%02d",
-                                          thisH, thisM, thisS, thisH, thisM, thisS);
                     update_bars();
                     action_stop(NULL);
                 }
@@ -285,10 +284,10 @@ void update_zone_bar_style(lv_obj_t *bar, int zone)
     uint8_t end_active = idle_len + active_len;
 
     // 1-й сегмент: Покой (Blue)
-    grad->stops[0].color = lv_color_hex(0x2196F3);
+    grad->stops[0].color = lv_color_hex(ZONE_BAR_COLOR_IDLE);
     grad->stops[0].frac = 0;
     grad->stops[0].opa = LV_OPA_COVER;
-    grad->stops[1].color = lv_color_hex(0x2196F3);
+    grad->stops[1].color = lv_color_hex(ZONE_BAR_COLOR_IDLE);
     grad->stops[1].frac = start_active;
     grad->stops[1].opa = LV_OPA_COVER;
 
@@ -301,10 +300,10 @@ void update_zone_bar_style(lv_obj_t *bar, int zone)
     grad->stops[3].opa = LV_OPA_COVER;
 
     // 3-й сегмент: Покой (Blue)
-    grad->stops[4].color = lv_color_hex(0x2196F3);
+    grad->stops[4].color = lv_color_hex(ZONE_BAR_COLOR_IDLE);
     grad->stops[4].frac = end_active;
     grad->stops[4].opa = LV_OPA_COVER;
-    grad->stops[5].color = lv_color_hex(0x2196F3);
+    grad->stops[5].color = lv_color_hex(ZONE_BAR_COLOR_IDLE);
     grad->stops[5].frac = 255;
     grad->stops[5].opa = LV_OPA_COVER;
     // Применение нового стиля
@@ -313,22 +312,106 @@ void update_zone_bar_style(lv_obj_t *bar, int zone)
 }
 
 /**
- * @brief Форматирует и обновляет текстовую метку общего прогресса.
+ * @brief Проверяет наличие зон, которые ещё должны быть политы.
  */
-void update_progress_time_label(uint32_t prog_pass_ms)
+static bool has_unfinished_zones()
 {
-    static uint32_t last_label_update = 0;
-    if (millis() - last_label_update < 1000)
+    for (byte i = 0; i < PUMP_AMOUNT; i++)
+    {
+        if (dw_time[i] > 0 && !pump_finished[i])
+            return true;
+    }
+    return false;
+}
+
+/**
+ * @brief Рассчитывает оставшееся время всей программы с учётом паузы.
+ */
+static uint32_t get_program_remaining_ms()
+{
+    uint64_t total = 0;
+    for (byte i = 0; i < PUMP_AMOUNT; i++)
+    {
+        if (dw_time[i] > 0 && !pump_finished[i])
+            total += getDirtyWaterDurationMs(i);
+    }
+
+    if (now_pumping && current_zone >= 0 && current_zone < PUMP_AMOUNT && !pump_finished[current_zone])
+    {
+        uint32_t zone_total = getDirtyWaterDurationMs(current_zone);
+        uint32_t now_ms = is_paused ? program_pause_timer : millis();
+        uint32_t elapsed = now_ms - pump_timers[current_zone];
+        if (elapsed > zone_total)
+            elapsed = zone_total;
+        total = elapsed >= total ? 0 : total - elapsed;
+    }
+
+    if (total > UINT32_MAX)
+        total = UINT32_MAX;
+    return (uint32_t)total;
+}
+
+static void format_duration_ms(uint32_t duration_ms, char *buffer, size_t buffer_size)
+{
+    uint32_t total_seconds = duration_ms / 1000;
+    uint32_t hours = total_seconds / 3600;
+    uint32_t minutes = (total_seconds / 60) % 60;
+    uint32_t seconds = total_seconds % 60;
+    snprintf(buffer, buffer_size, "%lu:%02lu:%02lu",
+             (unsigned long)hours, (unsigned long)minutes, (unsigned long)seconds);
+}
+
+/**
+ * @brief Формирует и обновляет явный статус выполнения программы.
+ */
+void update_progress_status(bool force)
+{
+    static uint32_t last_status_update = 0;
+    static char last_status[64] = "";
+
+    if (lv_obj_is_hidden(objects.stop))
         return;
-    last_label_update = millis();
 
-    uint32_t allSeconds = prog_pass_ms / 1000;
-    int H = (int)(allSeconds / 3600);
-    int M = (int)((allSeconds / 60) % 60);
-    int S = (int)(allSeconds % 60);
+    if (!force && millis() - last_status_update < 1000)
+        return;
+    last_status_update = millis();
 
-    lv_label_set_text_fmt(objects.bar_label, "%d:%02d:%02d / %d:%02d:%02d",
-                          H, M, S, thisH, thisM, thisS);
+    bool waiting_for_water = is_paused && !hand_paused;
+    bool manually_paused = is_paused && hand_paused;
+    bool has_active_zone = now_pumping && current_zone >= 0 && current_zone < PUMP_AMOUNT &&
+                           !pump_finished[current_zone];
+    char status[64];
+
+    if (waiting_for_water || manually_paused)
+    {
+        char remaining[16];
+        format_duration_ms(get_program_remaining_ms(), remaining, sizeof(remaining));
+        if (has_active_zone)
+            snprintf(status, sizeof(status), "%s | зона %d | осталось %s",
+                     waiting_for_water ? "Ждём воду" : "Пауза", current_zone + 1, remaining);
+        else
+            snprintf(status, sizeof(status), "%s | осталось %s",
+                     waiting_for_water ? "Ждём воду" : "Пауза", remaining);
+    }
+    else if (!has_unfinished_zones())
+    {
+        strlcpy(status, "Готово", sizeof(status));
+    }
+    else if (has_active_zone)
+    {
+        char remaining[16];
+        format_duration_ms(get_program_remaining_ms(), remaining, sizeof(remaining));
+        snprintf(status, sizeof(status), "Зона %d | осталось %s", current_zone + 1, remaining);
+    }
+    else
+    {
+        strlcpy(status, "Запуск...", sizeof(status));
+    }
+
+    if (strcmp(status, last_status) == 0)
+        return;
+    strlcpy(last_status, status, sizeof(last_status));
+    lv_label_set_text(objects.bar_label, status);
 }
 
 /**
@@ -382,7 +465,7 @@ void update_bars(bool resetFlag)
     lv_bar_set_value(objects.prog_bar, prog_pass, LV_ANIM_OFF);
 
     // 3. Текстовая информация и синхронизация
-    update_progress_time_label(prog_pass);
+    update_progress_status();
 
     struct_message_pult message1 = {SYNC_WORD, 1, (uint8_t)pump_water_state, (uint8_t)!dryState, (int32_t)current_zone,
                                     time_pass, time, prog_pass, programm_time, k_dw_time};
@@ -496,6 +579,7 @@ void program_pause()
     program_pause_timer = millis();
     zone_off(current_zone);
     pump_off();
+    update_progress_status(true);
 }
 
 /**
@@ -511,6 +595,7 @@ void program_resume()
     pump_timers[current_zone] = pump_timers[current_zone] + (millis() - program_pause_timer);
     start_time += (millis() - program_pause_timer);
     zone_on(current_zone);
+    update_progress_status(true);
 }
 
 /**
