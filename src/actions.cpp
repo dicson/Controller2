@@ -560,11 +560,29 @@ void action_input_cancel(lv_event_t *e)
     lv_obj_set_user_data(objects.input_area, NULL);
 }
 
+static void highlight_zone(lv_obj_t *selected)
+{
+    uint32_t child_count = lv_obj_get_child_count(objects.zone_times);
+    for (uint32_t i = 0; i < child_count; i++)
+    {
+        lv_obj_t *zone_btn = lv_obj_get_child(objects.zone_times, i);
+        lv_obj_remove_local_style_prop(zone_btn, LV_STYLE_BORDER_COLOR, LV_PART_MAIN);
+        lv_obj_remove_local_style_prop(zone_btn, LV_STYLE_BORDER_WIDTH, LV_PART_MAIN);
+        lv_obj_remove_local_style_prop(zone_btn, LV_STYLE_BORDER_OPA, LV_PART_MAIN);
+    }
+
+    lv_obj_set_style_border_color(selected, lv_color_hex(0xffc107), LV_PART_MAIN);
+    lv_obj_set_style_border_width(selected, 3, LV_PART_MAIN);
+    lv_obj_set_style_border_opa(selected, FULL_OPACITY, LV_PART_MAIN);
+}
+
 void action_zone_time_clicked(lv_event_t *e)
 {
     // Клавиатура не знает, какая зона была выбрана, поэтому сохраняем
     // ссылку на подпись времени в контексте поля ввода.
     lv_obj_t *zone_btn = lv_event_get_current_target_obj(e);
+    highlight_zone(zone_btn);
+
     lv_obj_t *time_label = lv_obj_get_child(zone_btn, TIME_INPUT_INDEX);
     lv_obj_set_user_data(objects.input_area, time_label);
 
