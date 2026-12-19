@@ -26,10 +26,8 @@ extern bool is_paused, tank_empty, hand_paused;
 extern void revert_display();
 extern void program_pause();
 extern void program_resume();
-uint32_t water_num, start_time, programm_time;
+uint32_t start_time, programm_time;
 int thisH, thisM, thisS;
-// Кнопка выбранной зоны (используется между action_zone_time_clicked и action_input_done)
-lv_obj_t *g_selected_zone_btn;
 
 void set_tab_clickable(lv_obj_t *tabview, bool clickable)
 {
@@ -559,12 +557,17 @@ void action_input_cancel(lv_event_t *e)
     lv_obj_set_hidden(objects.keyboard, true);
     lv_obj_set_hidden(objects.input_area, true);
     lv_textarea_set_text(objects.input_area, "");
+    lv_obj_set_user_data(objects.input_area, NULL);
 }
 
 void action_zone_time_clicked(lv_event_t *e)
 {
-    g_selected_zone_btn = lv_event_get_current_target_obj(e); // зона
-    water_num = lv_obj_get_index(lv_event_get_target_obj(e));
+    // Клавиатура не знает, какая зона была выбрана, поэтому сохраняем
+    // ссылку на подпись времени в контексте поля ввода.
+    lv_obj_t *zone_btn = lv_event_get_current_target_obj(e);
+    lv_obj_t *time_label = lv_obj_get_child(zone_btn, TIME_INPUT_INDEX);
+    lv_obj_set_user_data(objects.input_area, time_label);
+
     if (lv_obj_is_hidden(objects.keyboard))
     {
         lv_obj_set_hidden(objects.keyboard, false);
@@ -575,8 +578,12 @@ void action_zone_time_clicked(lv_event_t *e)
 
 void action_input_done(lv_event_t *e)
 {
+    lv_obj_t *time_label = (lv_obj_t *)lv_obj_get_user_data(objects.input_area);
+    if (time_label == NULL)
+        return;
+
+    lv_obj_t *zone_btn = lv_obj_get_parent(time_label);
     const char *txt = lv_textarea_get_text(objects.input_area);
-    lv_obj_t *ob = lv_obj_get_child(g_selected_zone_btn, water_num);
 
     if (txt[0] == '\0' || strcmp(txt, "0") == 0 || strcmp(txt, "00") == 0)
     {
@@ -587,22 +594,20 @@ void action_input_done(lv_event_t *e)
     lv_obj_set_hidden(objects.input_area, true);
 
     settings.begin("Settings", RW_MODE);
-    int zone_num = (int)lv_obj_get_index(g_selected_zone_btn);
+    int zone_num = (int)lv_obj_get_index(zone_btn);
 
-    if (water_num == TIME_INPUT_INDEX)
-    {
-        dw_time[zone_num] = atol(txt);
-        settings.putBytes("dw_time", dw_time, sizeof(dw_time));
-    }
+    dw_time[zone_num] = atol(txt);
+    settings.putBytes("dw_time", dw_time, sizeof(dw_time));
     settings.end();
 
-    lv_label_set_text_fmt(ob, "%ld мин.", atol(txt));
+    lv_label_set_text_fmt(time_label, "%ld мин.", atol(txt));
     lv_textarea_set_text(objects.input_area, "");
 
     if (dw_time[zone_num] == 0)
-        lv_obj_set_style_bg_opa(g_selected_zone_btn, LOW_OPACITY, LV_PART_MAIN);
+        lv_obj_set_style_bg_opa(zone_btn, LOW_OPACITY, LV_PART_MAIN);
     else
-        lv_obj_set_style_bg_opa(g_selected_zone_btn, FULL_OPACITY, LV_PART_MAIN);
+        lv_obj_set_style_bg_opa(zone_btn, FULL_OPACITY, LV_PART_MAIN);
 
+    lv_obj_set_user_data(objects.input_area, NULL);
     update_zone_list();
 }
