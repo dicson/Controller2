@@ -602,11 +602,7 @@ void action_input_done(lv_event_t *e)
 
     lv_obj_t *zone_btn = lv_obj_get_parent(time_label);
     const char *txt = lv_textarea_get_text(objects.input_area);
-
-    if (txt[0] == '\0' || strcmp(txt, "0") == 0 || strcmp(txt, "00") == 0)
-    {
-        txt = "0";
-    }
+    long minutes = (txt == NULL || txt[0] == '\0') ? 0 : atol(txt);
 
     lv_obj_set_hidden(objects.keyboard, true);
     lv_obj_set_hidden(objects.input_area, true);
@@ -614,11 +610,11 @@ void action_input_done(lv_event_t *e)
     settings.begin("Settings", RW_MODE);
     int zone_num = (int)lv_obj_get_index(zone_btn);
 
-    dw_time[zone_num] = atol(txt);
+    dw_time[zone_num] = minutes;
     settings.putBytes("dw_time", dw_time, sizeof(dw_time));
     settings.end();
 
-    lv_label_set_text_fmt(time_label, "%ld мин.", atol(txt));
+    lv_label_set_text_fmt(time_label, "%ld мин.", minutes);
     lv_textarea_set_text(objects.input_area, "");
 
     if (dw_time[zone_num] == 0)
