@@ -741,7 +741,7 @@ void create_screen_main() {
                                             lv_obj_t *obj = lv_label_create(parent_obj);
                                             lv_obj_set_pos(obj, -14, 373);
                                             lv_obj_set_size(obj, LV_PCT(100), LV_PCT(10));
-                                            lv_label_set_text_static(obj, "Пауза  для наполнения бака. Устанавливается в минутах. Выключаются все клапана зон.");
+                                            lv_label_set_text_static(obj, "Пауза для наполнения бака. Устанавливается в минутах. Выключаются все клапаны зон.");
                                         }
                                     }
                                 }
@@ -957,7 +957,7 @@ void create_screen_main() {
                                             lv_obj_t *obj = lv_label_create(parent_obj);
                                             lv_obj_set_pos(obj, -5, 328);
                                             lv_obj_set_size(obj, LV_PCT(100), LV_SIZE_CONTENT);
-                                            lv_label_set_text_static(obj, "Пульт может работать по Lora или ESP-NOW.\nESP-NOW работает на частоте WiFi на небольшие растояния,\nLoRa работет на частоте 868MHz(разрешенный диапазон) на расстояние до нескольких километров.");
+                                            lv_label_set_text_static(obj, "Пульт может работать по LoRa или ESP-NOW.\nESP-NOW работает на частоте WiFi на небольшие расстояния,\nLoRa работает на частоте 868 МГц (разрешенный диапазон) на расстояние до нескольких километров.");
                                         }
                                     }
                                 }
