@@ -123,25 +123,10 @@ void action_revert_display(lv_event_t *e)
 {
     revert_display();
     save_setting("ROTATION", ROTATION);
-    // Полная очистка UI перед сменой ориентации
-    lv_obj_clean(lv_screen_active());
-
-    // Обнуляем структуру объектов, так как старые указатели больше не валидны
-    memset(&objects, 0, sizeof(objects));
-
-    ui_init();
-    for (int i = 0; i < PUMP_AMOUNT; i++)
-    {
-        lv_obj_t *button = lv_obj_get_child(objects.tab_2, i);
-
-        lv_obj_t *dw = lv_obj_get_child(button, 1);
-        lv_label_set_text_fmt(dw, "%lu", dw_time[i]);
-        lv_obj_set_ext_click_area(dw, EXT_CLICK_AREA_SMALL);
-
-        bool active = dw_time[i] != 0;
-        lv_obj_set_style_bg_opa(button, active ? FULL_OPACITY : LOW_OPACITY, LV_PART_MAIN);
-    }
-    update_zone_list();
+    // Поворот меняет только ориентацию матрицы (0 ↔ 2), размеры экрана
+    // остаются прежними. Пересоздавать LVGL-интерфейс не нужно: достаточно
+    // перерисовать активный экран, сохранив все виджеты и введённые значения.
+    lv_obj_invalidate(lv_screen_active());
 }
 
 void action_debug(lv_event_t *e)
