@@ -119,6 +119,20 @@ void update_zone_list()
     }
 }
 
+// Строка быстрого запуска одновременно показывает, участвует ли зона
+// в текущей программе. Подпись хранится в user_data строки.
+static void set_zone_button_in_program(lv_obj_t *zone_button, bool in_program)
+{
+    if (zone_button == nullptr)
+        return;
+
+    lv_obj_set_clickable(zone_button, !in_program);
+    lv_obj_set_style_bg_opa(zone_button, in_program ? LOW_OPACITY : FULL_OPACITY, LV_PART_MAIN);
+    lv_obj_t *label = (lv_obj_t *)lv_obj_get_user_data(zone_button);
+    if (label != nullptr)
+        lv_label_set_text_static(label, in_program ? "В программе" : "Полить");
+}
+
 void action_revert_display(lv_event_t *e)
 {
     revert_display();
@@ -291,12 +305,7 @@ void action_stop(lv_event_t *e)
     for (byte i = 0; i < PUMP_AMOUNT; i++)
     {
         lv_obj_t *zone_button = lv_obj_get_child(objects.tab_1, i);
-        if (!lv_obj_is_checkable(zone_button))
-        {
-            lv_obj_t *check_box = lv_obj_get_child(zone_button, 1);
-            lv_obj_set_clickable(check_box, true);
-            lv_obj_set_checked(check_box, false);
-        }
+        set_zone_button_in_program(zone_button, false);
         pump_finished[i] = true;
         if (pump_state[i] == SWITCH_LEVEL)
             pump_state[i] = !SWITCH_LEVEL;
@@ -493,17 +502,17 @@ void action_update_relay_2(lv_event_t *e)
 
 void action_zone_selected(lv_event_t *e)
 {
-    if (tank_empty)
+    if (tank_empty || system_error_state)
     {
-        // Чекбокс уже успел переключиться на LV_EVENT_RELEASED; возвращаем его,
-        // чтобы интерфейс не показывал запуск зоны, которого не было.
-        lv_obj_set_checked(lv_event_get_target_obj(e), false);
+        // Показываем вкладку «Программа» с существующим предупреждением
+        // о пустом баке или сообщением об ошибке связи.
+        lv_tabview_set_active(objects.tabview, 0, LV_ANIM_OFF);
         return;
     }
 
     lv_obj_t *zone_button = lv_event_get_current_target_obj(e);
     int32_t zone_num = lv_obj_get_index(zone_button);
-    lv_obj_set_clickable(lv_event_get_target_obj(e), false);
+    set_zone_button_in_program(zone_button, true);
 
     pump_finished[zone_num] = false;
 

@@ -576,7 +576,7 @@ void create_screen_main() {
                 }
                 {
                     // tab_1
-                    lv_obj_t *obj = lv_tabview_add_tab(parent_obj, "Выбрать и полить");
+                    lv_obj_t *obj = lv_tabview_add_tab(parent_obj, "Быстрый запуск");
                     objects.tab_1 = obj;
                     lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
                     lv_obj_set_style_layout(obj, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
