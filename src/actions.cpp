@@ -154,6 +154,7 @@ void action_plant_food(lv_event_t *e)
 {
     plant_food = lv_obj_is_checked(objects.plant_food);
     save_setting("plant_food", plant_food);
+    update_zone_bar_styles();
 }
 
 void action_use_pult(lv_event_t *e)

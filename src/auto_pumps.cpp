@@ -312,6 +312,30 @@ void update_zone_bar_style(lv_obj_t *bar, int zone)
 }
 
 /**
+ * @brief Убирает градиент подкормки и возвращает индикатору обычный цвет.
+ */
+static void reset_zone_bar_style(lv_obj_t *bar)
+{
+    lv_obj_remove_local_style_prop(bar, LV_STYLE_BG_GRAD, LV_PART_INDICATOR);
+    lv_obj_set_style_bg_color(bar, lv_color_hex(ZONE_BAR_COLOR_IDLE), LV_PART_INDICATOR);
+}
+
+/**
+ * @brief Применяет оформление индикаторов всех зон по текущей настройке подкормки.
+ */
+void update_zone_bar_styles()
+{
+    for (int i = 0; i < PUMP_AMOUNT; i++)
+    {
+        lv_obj_t *bar = lv_obj_get_child(objects.bars_panel, i);
+        if (plant_food)
+            update_zone_bar_style(bar, i);
+        else
+            reset_zone_bar_style(bar);
+    }
+}
+
+/**
  * @brief Проверяет наличие зон, которые ещё должны быть политы.
  */
 static bool has_unfinished_zones()
