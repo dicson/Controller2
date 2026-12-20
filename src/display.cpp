@@ -143,6 +143,7 @@ void setup_display()
         delay(2);
     }
 }
+
 void revert_display()
 {
     if (ROTATION == 0)
