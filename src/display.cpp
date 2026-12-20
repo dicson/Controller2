@@ -57,8 +57,11 @@ void my_disp_flush(lv_display_t *disp, const lv_area_t *area, uint8_t *px_map)
     uint32_t w = lv_area_get_width(area);
     uint32_t h = lv_area_get_height(area);
 
-    // Быстрая пересылка кадра через LovyanGFX
+    // Быстрая пересылка кадра через LovyanGFX.
+    // pushImageDMA() читает буфер асинхронно, поэтому дожидаемся завершения
+    // передачи: иначе LVGL успеет перерисовать кадр во время работы DMA.
     lcd.pushImageDMA(area->x1, area->y1, w, h, (uint16_t *)px_map);
+    lcd.waitDMA();
 
     lv_display_flush_ready(disp);
 }
