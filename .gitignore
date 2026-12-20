@@ -9,3 +9,5 @@ controller2_ui.eez-project-ui-state
 .dsh/
 .history-memo
 QWEN.md
+simulator/build/
+simulator/out/
