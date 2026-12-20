@@ -248,7 +248,7 @@ void create_screen_main() {
                                             lv_obj_t *obj = lv_label_create(parent_obj);
                                             lv_obj_set_pos(obj, 0, 0);
                                             lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-                                            lv_label_set_text_static(obj, "Наполняем бочку");
+                                            lv_label_set_text_static(obj, "Наполняем бак");
                                         }
                                         {
                                             // tank_time
@@ -328,19 +328,22 @@ void create_screen_main() {
                                 {
                                     lv_obj_t *obj = lv_obj_create(parent_obj);
                                     objects.obj1 = obj;
-                                    lv_obj_set_pos(obj, 49, 6);
-                                    lv_obj_set_size(obj, 68, 69);
+                                    lv_obj_set_pos(obj, 51, 53);
+                                    lv_obj_set_size(obj, 68, 50);
                                     lv_obj_set_style_bg_opa(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
                                     lv_obj_set_style_border_width(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
                                     lv_obj_set_style_radius(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
                                     lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
                                     lv_obj_set_style_layout(obj, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
-                                    lv_obj_set_style_flex_flow(obj, LV_FLEX_FLOW_COLUMN_REVERSE, LV_PART_MAIN | LV_STATE_DEFAULT);
-                                    lv_obj_set_style_flex_main_place(obj, LV_FLEX_ALIGN_SPACE_BETWEEN, LV_PART_MAIN | LV_STATE_DEFAULT);
-                                    lv_obj_set_style_pad_top(obj, 5, LV_PART_MAIN | LV_STATE_DEFAULT);
-                                    lv_obj_set_style_pad_bottom(obj, 5, LV_PART_MAIN | LV_STATE_DEFAULT);
-                                    lv_obj_set_style_pad_left(obj, 5, LV_PART_MAIN | LV_STATE_DEFAULT);
-                                    lv_obj_set_style_pad_right(obj, 5, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                    lv_obj_set_style_flex_flow(obj, LV_FLEX_FLOW_ROW, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                    lv_obj_set_style_flex_main_place(obj, LV_FLEX_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                    lv_obj_set_style_flex_track_place(obj, LV_FLEX_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                    lv_obj_set_style_pad_top(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                    lv_obj_set_style_pad_bottom(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                    lv_obj_set_style_pad_left(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                    lv_obj_set_style_pad_right(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                    lv_obj_set_style_pad_row(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                    lv_obj_set_style_pad_column(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
                                     lv_obj_set_style_border_color(obj, lv_color_hex(0xffffff), LV_PART_KNOB | LV_STATE_DEFAULT);
                                     lv_obj_set_style_border_width(obj, 2, LV_PART_KNOB | LV_STATE_DEFAULT);
                                     {
@@ -379,13 +382,13 @@ void create_screen_main() {
                                                 }
                                             }
                                         }
-                                        {
-                                            lv_obj_t *obj = lv_label_create(parent_obj);
-                                            lv_obj_set_pos(obj, 0, 0);
-                                            lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-                                            lv_label_set_text_static(obj, "Коэфф.");
-                                        }
                                     }
+                                }
+                                {
+                                    lv_obj_t *obj = lv_label_create(parent_obj);
+                                    lv_obj_set_pos(obj, 0, 0);
+                                    lv_obj_set_size(obj, 171, 44);
+                                    lv_label_set_text_static(obj, "Коэффициент\nвремени полива");
                                 }
                             }
                         }
@@ -393,13 +396,13 @@ void create_screen_main() {
                             // button_10
                             lv_obj_t *obj = lv_button_create(parent_obj);
                             objects.button_10 = obj;
-                            lv_obj_set_pos(obj, 586, 128);
+                            lv_obj_set_pos(obj, 586, 168);
                             lv_obj_set_size(obj, 45, 50);
                             lv_obj_add_event_cb(obj, action_decrement_10, LV_EVENT_SHORT_CLICKED, (void *)0);
                             lv_obj_add_event_cb(obj, action_decrement_10, LV_EVENT_LONG_PRESSED_REPEAT, (void *)0);
                             add_style_button(obj);
                             lv_obj_set_style_radius(obj, 8, LV_PART_MAIN | LV_STATE_DEFAULT);
-                            lv_obj_set_style_bg_color(obj, lv_color_hex(0x64777e), LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_bg_color(obj, lv_color_darken(lv_color_hex(0x1976d2), 64), LV_PART_MAIN | LV_STATE_DEFAULT);
                             {
                                 lv_obj_t *parent_obj = obj;
                                 {
@@ -421,7 +424,7 @@ void create_screen_main() {
                             lv_obj_add_event_cb(obj, action_spinbox_decrement_event_cb, LV_EVENT_LONG_PRESSED_REPEAT, (void *)0);
                             add_style_button(obj);
                             lv_obj_set_style_radius(obj, 8, LV_PART_MAIN | LV_STATE_DEFAULT);
-                            lv_obj_set_style_bg_color(obj, lv_color_hex(0x64777e), LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_bg_color(obj, lv_color_darken(lv_color_hex(0x1976d2), 64), LV_PART_MAIN | LV_STATE_DEFAULT);
                             {
                                 lv_obj_t *parent_obj = obj;
                                 {
@@ -437,21 +440,27 @@ void create_screen_main() {
                             // button_reset
                             lv_obj_t *obj = lv_button_create(parent_obj);
                             objects.button_reset = obj;
-                            lv_obj_set_pos(obj, 644, 235);
-                            lv_obj_set_size(obj, 62, 40);
+                            lv_obj_set_pos(obj, 636, 225);
+                            lv_obj_set_size(obj, 80, 50);
                             lv_obj_add_event_cb(obj, action_k_reset, LV_EVENT_RELEASED, (void *)0);
                             add_style_button(obj);
                             lv_obj_set_style_radius(obj, 8, LV_PART_MAIN | LV_STATE_DEFAULT);
                             lv_obj_set_style_bg_color(obj, lv_color_hex(0x3e454d), LV_PART_MAIN | LV_STATE_DEFAULT);
                             lv_obj_set_style_layout(obj, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
-                            lv_obj_set_style_pad_left(obj, 5, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_left(obj, 4, LV_PART_MAIN | LV_STATE_DEFAULT);
                             lv_obj_set_style_flex_track_place(obj, LV_FLEX_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_flex_flow(obj, LV_FLEX_FLOW_ROW, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_flex_main_place(obj, LV_FLEX_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_top(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_bottom(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_right(obj, 4, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_column(obj, 4, LV_PART_MAIN | LV_STATE_DEFAULT);
                             {
                                 lv_obj_t *parent_obj = obj;
                                 {
                                     lv_obj_t *obj = lv_image_create(parent_obj);
                                     objects.obj2 = obj;
-                                    lv_obj_set_pos(obj, -10, 0);
+                                    lv_obj_set_pos(obj, 0, 0);
                                     lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
                                     lv_image_set_src(obj, &img_revers);
                                     lv_image_set_inner_align(obj, LV_IMAGE_ALIGN_DEFAULT);
@@ -462,10 +471,9 @@ void create_screen_main() {
                                     // k_reset
                                     lv_obj_t *obj = lv_label_create(parent_obj);
                                     objects.k_reset = obj;
-                                    lv_obj_set_pos(obj, 7, 1);
+                                    lv_obj_set_pos(obj, 0, 0);
                                     lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-                                    lv_obj_set_style_align(obj, LV_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
-                                    lv_label_set_text_static(obj, "100");
+                                    lv_label_set_text_static(obj, "Сброс");
                                 }
                             }
                         }
@@ -497,7 +505,7 @@ void create_screen_main() {
                             // button10
                             lv_obj_t *obj = lv_button_create(parent_obj);
                             objects.button10 = obj;
-                            lv_obj_set_pos(obj, 720, 128);
+                            lv_obj_set_pos(obj, 720, 168);
                             lv_obj_set_size(obj, 45, 50);
                             lv_obj_add_event_cb(obj, action_increment_10, LV_EVENT_SHORT_CLICKED, (void *)0);
                             lv_obj_add_event_cb(obj, action_increment_10, LV_EVENT_LONG_PRESSED_REPEAT, (void *)0);
@@ -558,7 +566,7 @@ void create_screen_main() {
                                     lv_obj_t *obj = lv_label_create(parent_obj);
                                     lv_obj_set_pos(obj, 51, 31);
                                     lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-                                    lv_label_set_text_static(obj, "Бочка пуста!");
+                                    lv_label_set_text_static(obj, "Бак пуст!");
                                 }
                             }
                         }
@@ -707,7 +715,7 @@ void create_screen_main() {
                                                     lv_obj_t *obj = lv_label_create(parent_obj);
                                                     lv_obj_set_pos(obj, 16, 29);
                                                     lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-                                                    lv_label_set_text_static(obj, "Пауза для набора воды в бочку ");
+                                                    lv_label_set_text_static(obj, "Пауза для наполнения бака");
                                                 }
                                                 {
                                                     // pause
@@ -984,7 +992,7 @@ void create_screen_main() {
                                                     lv_obj_set_pos(obj, 16, 140);
                                                     lv_obj_set_size(obj, 588, LV_SIZE_CONTENT);
                                                     lv_obj_set_style_text_color(obj, lv_color_hex(0x9e9e9e), LV_PART_MAIN | LV_STATE_DEFAULT);
-                                                    lv_label_set_text_static(obj, "Пульт может работать по LoRa или ESP-NOW.\nESP-NOW работает на частоте WiFi на небольшие расстояния,\nLoRa работает на частоте 868 МГц (разрешенный диапазон) на расстояние до нескольких километров.");
+                                                    lv_label_set_text_static(obj, "Пульт может работать по LoRa или ESP-NOW.\nESP-NOW работает на частоте Wi-Fi на небольшие расстояния,\nLoRa работает на частоте 868 МГц (разрешенный диапазон) на расстояние до нескольких километров.");
                                                 }
                                             }
                                         }
@@ -1184,7 +1192,7 @@ void create_screen_main() {
                                                     lv_obj_set_pos(obj, 434, 248);
                                                     lv_obj_set_size(obj, 180, LV_SIZE_CONTENT);
                                                     lv_obj_set_style_text_align(obj, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
-                                                    lv_label_set_text_static(obj, "Прошивка на Github");
+                                                    lv_label_set_text_static(obj, "Прошивка на GitHub");
                                                 }
                                             }
                                         }
@@ -1459,7 +1467,7 @@ void create_screen_update_display() {
                                     lv_obj_set_pos(obj, -1185, 11);
                                     lv_obj_set_size(obj, 369, 71);
                                     lv_textarea_set_max_length(obj, 128);
-                                    lv_textarea_set_text(obj, "WiFi сеть  (SSID): Pump_controller\nПароль Wi-Fi сети: 80100000");
+                                    lv_textarea_set_text(obj, "Wi-Fi сеть (SSID): Pump_controller\nПароль Wi-Fi сети: 80100000");
                                     lv_textarea_set_one_line(obj, false);
                                     lv_textarea_set_password_mode(obj, false);
                                     lv_obj_set_style_bg_color(obj, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -1654,7 +1662,7 @@ void create_screen_update_selector() {
                             lv_obj_t *obj = lv_image_create(parent_obj);
                             lv_obj_set_pos(obj, -9, 5);
                             lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-                            lv_image_set_src(obj, &img_revers);
+                            lv_image_set_src(obj, &img_back);
                         }
                     }
                 }
@@ -1805,7 +1813,7 @@ void create_screen_update_relay() {
                     lv_obj_set_pos(obj, 0, 36);
                     lv_obj_set_size(obj, 326, 60);
                     lv_textarea_set_max_length(obj, 128);
-                    lv_textarea_set_text(obj, "WiFi сеть  (SSID): Relay_module\nПароль Wi-Fi сети: 80100000");
+                    lv_textarea_set_text(obj, "Wi-Fi сеть (SSID): Relay_module\nПароль Wi-Fi сети: 80100000");
                     lv_textarea_set_one_line(obj, false);
                     lv_textarea_set_password_mode(obj, false);
                     lv_obj_remove_flag(obj, LV_OBJ_FLAG_CLICKABLE|LV_OBJ_FLAG_CLICK_FOCUSABLE|LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_ON_FOCUS);
@@ -1898,7 +1906,7 @@ void create_screen_update_relay() {
                     lv_obj_t *obj = lv_image_create(parent_obj);
                     lv_obj_set_pos(obj, -9, 5);
                     lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-                    lv_image_set_src(obj, &img_revers);
+                    lv_image_set_src(obj, &img_back);
                 }
             }
         }
@@ -2011,7 +2019,7 @@ void create_screen_log() {
                     lv_obj_t *obj = lv_image_create(parent_obj);
                     lv_obj_set_pos(obj, -9, 5);
                     lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-                    lv_image_set_src(obj, &img_revers);
+                    lv_image_set_src(obj, &img_back);
                 }
             }
         }

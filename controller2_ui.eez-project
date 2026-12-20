@@ -1266,7 +1266,7 @@
                               },
                               "group": "",
                               "groupIndex": 0,
-                              "text": "Наполняем бочку",
+                              "text": "Наполняем бак",
                               "textType": "literal",
                               "longMode": "WRAP",
                               "recolor": false,
@@ -1615,10 +1615,10 @@
                         {
                           "objID": "5bc1d959-25de-4a47-bdc6-a14359a56a59",
                           "type": "LVGLContainerWidget",
-                          "left": 49,
-                          "top": 6,
+                          "left": 51,
+                          "top": 53,
                           "width": 68,
-                          "height": 69,
+                          "height": 50,
                           "customInputs": [],
                           "customOutputs": [],
                           "style": {
@@ -1775,50 +1775,6 @@
                               },
                               "group": "",
                               "groupIndex": 0
-                            },
-                            {
-                              "objID": "dda1665c-c42c-47e8-c710-df89b8e440f8",
-                              "type": "LVGLLabelWidget",
-                              "left": 0,
-                              "top": 0,
-                              "width": 60,
-                              "height": 22,
-                              "customInputs": [],
-                              "customOutputs": [],
-                              "style": {
-                                "objID": "531f1eac-5c8b-451a-d19a-91f1c882addf",
-                                "useStyle": "default",
-                                "conditionalStyles": [],
-                                "childStyles": []
-                              },
-                              "hiddenInEditor": false,
-                              "timeline": [],
-                              "eventHandlers": [],
-                              "leftUnit": "px",
-                              "topUnit": "px",
-                              "widthUnit": "content",
-                              "heightUnit": "content",
-                              "children": [],
-                              "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
-                              "hiddenFlagType": "literal",
-                              "clickableFlagType": "literal",
-                              "flagScrollbarMode": "",
-                              "flagScrollDirection": "",
-                              "scrollSnapX": "",
-                              "scrollSnapY": "",
-                              "checkedStateType": "literal",
-                              "disabledStateType": "literal",
-                              "states": "",
-                              "localStyles": {
-                                "objID": "d3ad21f8-cb0a-428c-a0e6-33fcb9f33a1c"
-                              },
-                              "group": "",
-                              "groupIndex": 0,
-                              "text": "Коэфф.",
-                              "textType": "literal",
-                              "longMode": "WRAP",
-                              "recolor": false,
-                              "useStaticText": true
                             }
                           ],
                           "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -1838,12 +1794,15 @@
                               "MAIN": {
                                 "DEFAULT": {
                                   "layout": "FLEX",
-                                  "flex_flow": "COLUMN_REVERSE",
-                                  "flex_main_place": "SPACE_BETWEEN",
-                                  "pad_top": 5,
-                                  "pad_bottom": 5,
-                                  "pad_left": 5,
-                                  "pad_right": 5
+                                  "flex_flow": "ROW",
+                                  "flex_main_place": "CENTER",
+                                  "flex_track_place": "CENTER",
+                                  "pad_top": 0,
+                                  "pad_bottom": 0,
+                                  "pad_left": 0,
+                                  "pad_right": 0,
+                                  "pad_row": 0,
+                                  "pad_column": 0
                                 }
                               },
                               "KNOB": {
@@ -1856,6 +1815,50 @@
                           },
                           "group": "",
                           "groupIndex": 0
+                        },
+                        {
+                          "objID": "dda1665c-c42c-47e8-c710-df89b8e440f8",
+                          "type": "LVGLLabelWidget",
+                          "left": 0,
+                          "top": 0,
+                          "width": 171,
+                          "height": 44,
+                          "customInputs": [],
+                          "customOutputs": [],
+                          "style": {
+                            "objID": "531f1eac-5c8b-451a-d19a-91f1c882addf",
+                            "useStyle": "default",
+                            "conditionalStyles": [],
+                            "childStyles": []
+                          },
+                          "hiddenInEditor": false,
+                          "timeline": [],
+                          "eventHandlers": [],
+                          "leftUnit": "px",
+                          "topUnit": "px",
+                          "widthUnit": "px",
+                          "heightUnit": "px",
+                          "children": [],
+                          "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                          "hiddenFlagType": "literal",
+                          "clickableFlagType": "literal",
+                          "flagScrollbarMode": "",
+                          "flagScrollDirection": "",
+                          "scrollSnapX": "",
+                          "scrollSnapY": "",
+                          "checkedStateType": "literal",
+                          "disabledStateType": "literal",
+                          "states": "",
+                          "localStyles": {
+                            "objID": "d3ad21f8-cb0a-428c-a0e6-33fcb9f33a1c"
+                          },
+                          "group": "",
+                          "groupIndex": 0,
+                          "text": "Коэффициент\nвремени полива",
+                          "textType": "literal",
+                          "longMode": "WRAP",
+                          "recolor": false,
+                          "useStaticText": true
                         }
                       ],
                       "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -1890,7 +1893,7 @@
                       "objID": "5bcfa013-c0fe-41b5-c6c6-8aa1348f5f32",
                       "type": "LVGLButtonWidget",
                       "left": 586,
-                      "top": 128,
+                      "top": 168,
                       "width": 45,
                       "height": 50,
                       "customInputs": [],
@@ -1995,7 +1998,7 @@
                           "MAIN": {
                             "DEFAULT": {
                               "radius": 8,
-                              "bg_color": "#64777E"
+                              "bg_color": "darken(#1976D2, 25%)"
                             }
                           }
                         }
@@ -2112,7 +2115,7 @@
                           "MAIN": {
                             "DEFAULT": {
                               "radius": 8,
-                              "bg_color": "#64777e"
+                              "bg_color": "darken(#1976D2, 25%)"
                             }
                           }
                         }
@@ -2123,10 +2126,10 @@
                     {
                       "objID": "5f1c98c8-e372-44d4-e4fd-aedd1e326555",
                       "type": "LVGLButtonWidget",
-                      "left": 644,
-                      "top": 235,
-                      "width": 62,
-                      "height": 40,
+                      "left": 636,
+                      "top": 225,
+                      "width": 80,
+                      "height": 50,
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
@@ -2155,7 +2158,7 @@
                         {
                           "objID": "f01c9d98-a66b-4852-97ef-f0fb3de7a364",
                           "type": "LVGLImageWidget",
-                          "left": -10,
+                          "left": 0,
                           "top": 0,
                           "width": 14,
                           "height": 18,
@@ -2212,9 +2215,9 @@
                         {
                           "objID": "0430ada5-1943-425a-f05a-769ef1fcd74f",
                           "type": "LVGLLabelWidget",
-                          "left": 7,
-                          "top": 1,
-                          "width": 30,
+                          "left": 0,
+                          "top": 0,
+                          "width": 50,
                           "height": 22,
                           "customInputs": [],
                           "customOutputs": [],
@@ -2247,15 +2250,13 @@
                             "objID": "44592d2b-edaf-4477-87fb-f05993a515ae",
                             "definition": {
                               "MAIN": {
-                                "DEFAULT": {
-                                  "align": "CENTER"
-                                }
+                                "DEFAULT": {}
                               }
                             }
                           },
                           "group": "",
                           "groupIndex": 0,
-                          "text": "100",
+                          "text": "Сброс",
                           "textType": "literal",
                           "longMode": "WRAP",
                           "recolor": false,
@@ -2281,8 +2282,14 @@
                               "radius": 8,
                               "bg_color": "#3E454D",
                               "layout": "FLEX",
-                              "pad_left": 5,
-                              "flex_track_place": "CENTER"
+                              "pad_left": 4,
+                              "flex_track_place": "CENTER",
+                              "flex_flow": "ROW",
+                              "flex_main_place": "CENTER",
+                              "pad_top": 0,
+                              "pad_bottom": 0,
+                              "pad_right": 4,
+                              "pad_column": 4
                             }
                           }
                         }
@@ -2411,7 +2418,7 @@
                       "objID": "8889fe96-78ef-4ad0-8894-59b781bf3652",
                       "type": "LVGLButtonWidget",
                       "left": 720,
-                      "top": 128,
+                      "top": 168,
                       "width": 45,
                       "height": 50,
                       "customInputs": [],
@@ -2685,7 +2692,7 @@
                           },
                           "group": "",
                           "groupIndex": 0,
-                          "text": "Бочка пуста!",
+                          "text": "Бак пуст!",
                           "textType": "literal",
                           "longMode": "WRAP",
                           "recolor": false,
@@ -3271,7 +3278,7 @@
                                   },
                                   "group": "",
                                   "groupIndex": 0,
-                                  "text": "Пауза для набора воды в бочку ",
+                                  "text": "Пауза для наполнения бака",
                                   "textType": "literal",
                                   "longMode": "WRAP",
                                   "recolor": false,
@@ -4537,7 +4544,7 @@
                                   },
                                   "group": "",
                                   "groupIndex": 0,
-                                  "text": "Пульт может работать по LoRa или ESP-NOW.\nESP-NOW работает на частоте WiFi на небольшие расстояния,\nLoRa работает на частоте 868 МГц (разрешенный диапазон) на расстояние до нескольких километров.",
+                                  "text": "Пульт может работать по LoRa или ESP-NOW.\nESP-NOW работает на частоте Wi-Fi на небольшие расстояния,\nLoRa работает на частоте 868 МГц (разрешенный диапазон) на расстояние до нескольких километров.",
                                   "textType": "literal",
                                   "longMode": "WRAP",
                                   "recolor": false,
@@ -5443,7 +5450,7 @@
                                   },
                                   "group": "",
                                   "groupIndex": 0,
-                                  "text": "Прошивка на Github",
+                                  "text": "Прошивка на GitHub",
                                   "textType": "literal",
                                   "longMode": "WRAP",
                                   "recolor": false,
@@ -6273,7 +6280,7 @@
                           },
                           "group": "",
                           "groupIndex": 0,
-                          "text": "WiFi сеть  (SSID): Pump_controller\nПароль Wi-Fi сети: 80100000",
+                          "text": "Wi-Fi сеть (SSID): Pump_controller\nПароль Wi-Fi сети: 80100000",
                           "textType": "literal",
                           "placeholder": "",
                           "oneLineMode": false,
@@ -7006,7 +7013,7 @@
                       },
                       "group": "",
                       "groupIndex": 0,
-                      "image": "revers",
+                      "image": "back",
                       "setPivot": false,
                       "pivotX": 0,
                       "pivotY": 0,
@@ -7543,7 +7550,7 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "text": "WiFi сеть  (SSID): Relay_module\nПароль Wi-Fi сети: 80100000",
+                  "text": "Wi-Fi сеть (SSID): Relay_module\nПароль Wi-Fi сети: 80100000",
                   "textType": "literal",
                   "placeholder": "",
                   "oneLineMode": false,
@@ -7899,7 +7906,7 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "image": "revers",
+                  "image": "back",
                   "setPivot": false,
                   "pivotX": 0,
                   "pivotY": 0,
@@ -8337,7 +8344,7 @@
                   },
                   "group": "",
                   "groupIndex": 0,
-                  "image": "revers",
+                  "image": "back",
                   "setPivot": false,
                   "pivotX": 0,
                   "pivotY": 0,
@@ -8473,6 +8480,15 @@
       "objID": "86c257fc-21e7-4570-8ac7-c14d6250af54",
       "name": "revers",
       "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAASCAYAAABrXO8xAAAAAXNSR0IB2cksfwAAAARnQU1BAACxjwv8YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAZiS0dEAP8A/wD/oL2nkwAAAAlwSFlzAAAT/gAAE/4BB5Q5hAAAAAd0SU1FB+oDHAoyHjyM7HcAAAF8SURBVDjLjdLPi41xFAbwz73vy7hNLgk1KCxI1DSycJOSm7KRvZrsrMbGX8HGP8BWVn4sbEVK1G2mxE5TM5rLpKkxg2EmM67Nc3X9uMa33t5v33Oe8zznOafw5ymwC2exjA/+4wyigZt4gpH1ABVswXk8wCe8wqkUK5Pzi6wKtuEcLuNkkmET9qToCr7gey/bEdwOUyffKj5jHi9wHSdS7CfjWv5D2IkNATyOOXvT7xDeYLYI6zKm8Q5bsRttXMXdvHfBBVpFT78rmMHrMA7iDl5iMv2N4DCeF7+5+w2zmAjLdKR+xfvMt9E1aGMYquuMrMRFvMVkiQtxczxSO32AHXzEEvaVuJL+rkXeah9gFbWoW6jG3gMYRv0fUjfjYJbhWRX3IqOJYxj4C2ggsWZy7xfRPIyjmeFcnFzLzOo4jktxtIUbZQZ9CztwJpY/wlTY9uN01nIque3urm7HKB5iEQtxeCb3xcRGk1vpXfQaDmEMT9PCUu5jidW6oB/TkF7kVYg64AAAAABJRU5ErkJggg==",
+      "bpp": 32,
+      "alwaysBuild": false,
+      "lvglBinaryOutputFormat": 3,
+      "lvglDither": false
+    },
+    {
+      "objID": "ac24bc26-5abb-4c3d-888e-523c33704237",
+      "name": "back",
+      "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAASCAYAAABrXO8xAAAAyElEQVR4nLWTsQrCMBRFT23t4C5a0ElQqIM4O/pVfpz6C4J16Cyokz+gtQ69gSA1TQUfhJeX9L7TGxL4QwQarUWtI1QeAgPfRkaUABmwVN3xJZ2AEphqvascfjaxRZlED2D0jRKpQ0HlZwukwFN7a+BM5fGlfAcOqJgAuUUqHWNvm+4Bfc2bTjA2vxoAR2AF7OSzkO8NcNM3hUCXusNJtVHKZ9JAx9CN+CrxTOuxcmRBasVzkReqnRegjjzW3PvuehFc4p9eiTPe9hUlfvnb3gYAAAAASUVORK5CYII=",
       "bpp": 32,
       "alwaysBuild": false,
       "lvglBinaryOutputFormat": 3,

@@ -12,6 +12,7 @@
     "ui.c",
     "ui.h",
     "ui_font_ubuntu_20.c",
+    "ui_image_back.c",
     "ui_image_revers.c",
     "vars.h"
   ]

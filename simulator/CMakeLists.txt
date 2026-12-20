@@ -37,6 +37,7 @@ add_executable(render_ui
     ../src/ui/styles.c
     ../src/ui/images.c
     ../src/ui/ui_font_ubuntu_20.c
+    ../src/ui/ui_image_back.c
     ../src/ui/ui_image_revers.c
 )
 
