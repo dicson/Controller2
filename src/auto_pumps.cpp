@@ -602,7 +602,10 @@ void program_pause()
     lv_obj_set_style_bg_color(objects.prog_bar, lv_palette_main(LV_PALETTE_ORANGE), LV_PART_INDICATOR);
     program_pause_timer = millis();
     zone_off(current_zone);
-    pump_off();
+    // Насос выключаем только если он реально работает, иначе не шлём лишнюю
+    // команду и не пишем в журнал «подкормка стоп» при обычной паузе.
+    if (pump_water_state)
+        pump_off();
     update_progress_status(true);
 }
 
