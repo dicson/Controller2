@@ -22,7 +22,12 @@ int entries_count = 0;
 uint32_t change_counter = 0;
 uint32_t rendered_counter = 0; // счётчик на момент последней отрисовки экрана
 
-// Копирует строку с обрезанием до dst_size - 1 байт, не разрывая UTF-8.
+/**
+ * @brief Копирует строку в буфер с обрезкой по границе символа UTF-8.
+ * @param dst Буфер назначения.
+ * @param src Исходная строка, завершённая нулём.
+ * @param dst_size Размер буфера назначения в байтах.
+ */
 void copy_truncated(char *dst, const char *src, size_t dst_size)
 {
     size_t max_len = dst_size - 1;
@@ -40,11 +45,20 @@ void copy_truncated(char *dst, const char *src, size_t dst_size)
     dst[len] = '\0';
 }
 
+/**
+ * @brief Возвращает запись по её порядковому номеру в журнале.
+ * @param index Индекс записи: 0 — самая старая.
+ */
 const LogEntry &entry_at(int index)
 {
+    // Порядковый индекс пересчитывается в физический с учётом головы кольца.
     return entries[(oldest + index) % LOG_CAPACITY];
 }
 
+/**
+ * @brief Возвращает цвет текста для уровня записи.
+ * @param level Уровень записи.
+ */
 lv_color_t color_for(uint8_t level)
 {
     switch (level)
@@ -58,10 +72,15 @@ lv_color_t color_for(uint8_t level)
     }
 }
 
+/**
+ * @brief Создаёт строку списка журнала для одной записи.
+ * @param index Индекс записи: 0 — самая старая.
+ */
 void render_entry(int index)
 {
     const LogEntry &entry = entry_at(index);
 
+    // Время выводим как ЧЧ:ММ:СС от запуска; часы зациклены на 24 часах.
     uint32_t seconds = entry.uptime_ms / 1000;
     char line[LOG_TEXT_LEN + 16];
     snprintf(line, sizeof(line), "%02u:%02u:%02u  %s",
@@ -78,6 +97,11 @@ void render_entry(int index)
 }
 } // namespace
 
+/**
+ * @brief Добавляет запись в кольцевой буфер и дублирует её в Serial.
+ * @param level Уровень записи.
+ * @param text Текст записи; nullptr игнорируется.
+ */
 void log_add(LogLevel level, const char *text)
 {
     if (text == nullptr)
@@ -100,11 +124,18 @@ void log_add(LogLevel level, const char *text)
     Serial.println(entry.text);
 }
 
+/**
+ * @brief Форматирует сообщение в стиле printf и добавляет его в журнал.
+ * @param level Уровень записи.
+ * @param fmt Строка формата; nullptr игнорируется.
+ * @param ... Аргументы форматирования.
+ */
 void log_addf(LogLevel level, const char *fmt, ...)
 {
     if (fmt == nullptr)
         return;
 
+    // Буфер ограничен длиной записи; слишком длинное сообщение обрежется в log_add().
     char buffer[LOG_TEXT_LEN];
     va_list args;
     va_start(args, fmt);
@@ -114,23 +145,38 @@ void log_addf(LogLevel level, const char *fmt, ...)
     log_add(level, buffer);
 }
 
+/**
+ * @brief Очищает журнал, сохраняя выделенную под него статическую память.
+ */
 void log_clear()
 {
+    // Старые строки физически не стираются: их перезапишут новые записи.
     oldest = 0;
     entries_count = 0;
     change_counter++;
 }
 
+/**
+ * @brief Возвращает счётчик изменений для проверки необходимости перерисовать экран.
+ */
 uint32_t log_counter()
 {
     return change_counter;
 }
 
+/**
+ * @brief Возвращает текущее число записей в журнале.
+ */
 int log_count()
 {
     return entries_count;
 }
 
+/**
+ * @brief Возвращает текст записи по индексу.
+ * @param index Индекс записи: 0 — самая старая.
+ * @return Текст записи или пустая строка, если индекс вне диапазона.
+ */
 const char *log_text(int index)
 {
     if (index < 0 || index >= entries_count)
@@ -138,6 +184,11 @@ const char *log_text(int index)
     return entry_at(index).text;
 }
 
+/**
+ * @brief Возвращает время работы устройства в момент добавления записи.
+ * @param index Индекс записи: 0 — самая старая.
+ * @return Время в миллисекундах от запуска или 0 для недопустимого индекса.
+ */
 uint32_t log_uptime_ms(int index)
 {
     if (index < 0 || index >= entries_count)
@@ -145,6 +196,11 @@ uint32_t log_uptime_ms(int index)
     return entry_at(index).uptime_ms;
 }
 
+/**
+ * @brief Возвращает уровень записи по индексу.
+ * @param index Индекс записи: 0 — самая старая.
+ * @return Уровень записи; для недопустимого индекса — LOG_INFO.
+ */
 LogLevel log_level(int index)
 {
     if (index < 0 || index >= entries_count)
@@ -152,6 +208,9 @@ LogLevel log_level(int index)
     return (LogLevel)entry_at(index).level;
 }
 
+/**
+ * @brief Полностью перерисовывает список записей на экране журнала.
+ */
 void log_screen_refresh()
 {
     if (objects.log_list == nullptr)
@@ -189,6 +248,9 @@ void log_screen_refresh()
     rendered_counter = change_counter;
 }
 
+/**
+ * @brief Обновляет экран журнала при изменении данных, только если он открыт.
+ */
 void log_screen_tick()
 {
     if (objects.log == nullptr || lv_screen_active() != objects.log)
