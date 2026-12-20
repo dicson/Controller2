@@ -131,7 +131,7 @@ void prepare_main_screen(bool demo_zones)
 
     for (int i = 0; i < PUMP_AMOUNT; ++i) {
         lv_obj_t *bar = lv_obj_get_child(objects.bars_panel, i);
-        lv_obj_t *quick_start = lv_obj_get_child(objects.tab_1, i);
+        lv_obj_t *quick_start = lv_obj_get_child(objects.zone_selection, i);
         const bool present = dw_time[i] != 0;
 
         lv_obj_set_hidden(bar, !present);

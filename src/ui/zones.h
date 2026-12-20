@@ -1,6 +1,7 @@
 #include <lvgl.h>
 #include "constants.h"
 #include "screens.h"
+#include "fonts.h"
 #include "styles.h"
 #include "actions.h"
 #include "lv_cpp_utils.h"
@@ -118,9 +119,36 @@ void create_zone_bars()
     create_zone_legend();
 }
 
+// Тёмный бейдж с номером зоны. Он одинаково выглядит в быстром запуске
+// и в настройке зон, поэтому номер не сливается с временем.
+static lv_obj_t *create_zone_number_badge(lv_obj_t *parent, int number, int y)
+{
+    lv_obj_t *badge = lv_obj_create(parent);
+    lv_obj_set_pos(badge, 6, y);
+    lv_obj_set_size(badge, 38, 38);
+    lv_obj_set_style_bg_color(badge, lv_color_hex(0x0d3b25), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(badge, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_color(badge, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_width(badge, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_opa(badge, 70, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_radius(badge, 8, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_all(badge, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_width(badge, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_scrollable(badge, false);
+    lv_obj_set_clickable(badge, false);
+
+    lv_obj_t *label = lv_label_create(badge);
+    lv_obj_set_size(label, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+    lv_obj_set_style_align(label, LV_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(label, &ui_font_ubuntu_20, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_color(label, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_label_set_text_fmt(label, "%d", number);
+    return badge;
+}
+
 void create_zone_selection()
 {
-    lv_obj_t *parent_obj = objects.tab_1;
+    lv_obj_t *parent_obj = objects.zone_selection;
     for (int i = 0; i < PUMP_AMOUNT; i++)
     {
         lv_obj_t *zone_button = lv_button_create(parent_obj);
@@ -131,21 +159,25 @@ void create_zone_selection()
         lv_obj_set_style_bg_color(zone_button, lv_color_hex(0x1c6a44), LV_PART_MAIN | LV_STATE_DEFAULT);
         lv_obj_set_style_radius(zone_button, 6, LV_PART_MAIN | LV_STATE_DEFAULT);
         lv_obj_set_style_max_width(zone_button, 536870911, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_pad_left(zone_button, 5, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_pad_right(zone_button, 5, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_layout(zone_button, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_flex_flow(zone_button, LV_FLEX_FLOW_ROW, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_flex_main_place(zone_button, LV_FLEX_ALIGN_SPACE_BETWEEN, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_flex_cross_place(zone_button, LV_FLEX_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_pad_top(zone_button, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_pad_bottom(zone_button, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_pad_left(zone_button, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_pad_right(zone_button, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
 
+        // Время — первый дочерний объект карточки: по этому индексу его
+        // обновляет update_zone_list() после изменения настроек.
         lv_obj_t *zone_label = lv_label_create(zone_button);
-        lv_obj_set_size(zone_label, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-        lv_obj_set_style_align(zone_label, LV_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_label_set_text_fmt(zone_label, "%d", i + 1);
+        lv_obj_set_pos(zone_label, 64, 0);
+        lv_obj_set_size(zone_label, 116, 22);
+        lv_obj_set_style_text_color(zone_label, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_label_set_text_fmt(zone_label, "%lu мин", dw_time[i]);
+
+        create_zone_number_badge(zone_button, i + 1, 3);
 
         lv_obj_t *action_label = lv_label_create(zone_button);
-        lv_obj_set_size(action_label, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-        lv_obj_set_style_align(action_label, LV_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_pos(action_label, 64, 22);
+        lv_obj_set_size(action_label, 116, 22);
+        lv_obj_set_style_text_color(action_label, lv_color_hex(0xb7e4c7), LV_PART_MAIN | LV_STATE_DEFAULT);
         lv_label_set_text_static(action_label, "Полить");
         // Подпись нужна обработчику для показа состояния «В программе».
         lv_obj_set_user_data(zone_button, action_label);
@@ -154,7 +186,6 @@ void create_zone_selection()
 
 void create_zone_times_buttons()
 {
-
     lv_obj_t *parent_obj = objects.zone_times;
     for (int i = 0; i < PUMP_AMOUNT; i++)
     {
@@ -167,36 +198,36 @@ void create_zone_times_buttons()
         add_style_button(obj);
         lv_obj_set_style_bg_color(obj, lv_color_hex(0x1c6a44), LV_PART_MAIN | LV_STATE_DEFAULT);
         lv_obj_set_style_radius(obj, 6, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_flex_main_place(obj, LV_FLEX_ALIGN_SPACE_BETWEEN, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_pad_left(obj, 5, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_pad_right(obj, 5, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_layout(obj, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
-        {
-            lv_obj_t *parent_obj = obj;
-            {
-                lv_obj_t *obj = lv_label_create(parent_obj);
-                lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-                lv_obj_set_style_align(obj, LV_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
-                lv_label_set_text_fmt(obj, "%d", i + 1);
-            }
-            {
-                lv_obj_t *obj = lv_label_create(parent_obj);
-                lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-                lv_obj_set_event_bubble(obj, true);
-                lv_obj_set_clickable(obj, true);
-                lv_obj_set_style_pad_bottom(obj, 3, LV_PART_MAIN | LV_STATE_DEFAULT);
-                lv_obj_set_style_pad_left(obj, 3, LV_PART_MAIN | LV_STATE_DEFAULT);
-                lv_obj_set_style_pad_right(obj, 3, LV_PART_MAIN | LV_STATE_DEFAULT);
-                // lv_obj_set_style_outline_width(obj, 3, LV_PART_MAIN | LV_STATE_DEFAULT);
-                // lv_obj_set_style_outline_pad(obj, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
-                lv_label_set_text_fmt(obj, "%lu мин.", dw_time[i]);
-                lv_obj_set_ext_click_area(obj, EXT_CLICK_AREA_SMALL);
-                if (dw_time[i] != 0)
-                    lv_obj_set_style_bg_opa(parent_obj, FULL_OPACITY, LV_PART_MAIN);
-                else
-                    lv_obj_set_style_bg_opa(parent_obj, LOW_OPACITY, LV_PART_MAIN);
-            }
-        }
+        lv_obj_set_style_pad_top(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_pad_bottom(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_pad_left(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_pad_right(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+
+        // Набор детей должен сохранять порядок: 0 — номер, 1 — время
+        // (TIME_INPUT_INDEX), 2 — карандаш.
+        create_zone_number_badge(obj, i + 1, 3);
+
+        lv_obj_t *time_label = lv_label_create(obj);
+        lv_obj_set_pos(time_label, 64, 10);
+        lv_obj_set_size(time_label, 92, 26);
+        lv_obj_set_event_bubble(time_label, true);
+        lv_obj_set_clickable(time_label, true);
+        lv_obj_set_style_text_color(time_label, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_label_set_text_fmt(time_label, "%lu мин", dw_time[i]);
+        lv_obj_set_ext_click_area(time_label, EXT_CLICK_AREA_SMALL);
+
+        // Карандаш делает очевидным, что время зоны редактируется.
+        lv_obj_t *edit_icon = lv_label_create(obj);
+        lv_obj_set_size(edit_icon, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+        lv_obj_align(edit_icon, LV_ALIGN_RIGHT_MID, -6, 0);
+        lv_obj_set_style_text_color(edit_icon, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_text_font(edit_icon, &lv_font_montserrat_14, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_label_set_text_static(edit_icon, LV_SYMBOL_EDIT);
+
+        if (dw_time[i] != 0)
+            lv_obj_set_style_bg_opa(obj, FULL_OPACITY, LV_PART_MAIN);
+        else
+            lv_obj_set_style_bg_opa(obj, LOW_OPACITY, LV_PART_MAIN);
     }
 }
 

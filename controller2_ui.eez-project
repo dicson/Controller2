@@ -2834,7 +2834,109 @@
                   "topUnit": "px",
                   "widthUnit": "px",
                   "heightUnit": "px",
-                  "children": [],
+                  "children": [
+                    {
+                      "objID": "a563d716-2bf5-47ba-b24f-01a528561fc2",
+                      "type": "LVGLLabelWidget",
+                      "left": 0,
+                      "top": 0,
+                      "width": 790,
+                      "height": 22,
+                      "customInputs": [],
+                      "customOutputs": [],
+                      "style": {
+                        "objID": "26a716fc-0966-4758-989f-9f2c230b9c9a",
+                        "useStyle": "default",
+                        "conditionalStyles": [],
+                        "childStyles": []
+                      },
+                      "timeline": [],
+                      "eventHandlers": [],
+                      "leftUnit": "px",
+                      "topUnit": "px",
+                      "widthUnit": "px",
+                      "heightUnit": "px",
+                      "children": [],
+                      "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                      "hiddenFlagType": "literal",
+                      "clickableFlagType": "literal",
+                      "flagScrollbarMode": "",
+                      "flagScrollDirection": "",
+                      "scrollSnapX": "",
+                      "scrollSnapY": "",
+                      "checkedStateType": "literal",
+                      "disabledStateType": "literal",
+                      "states": "",
+                      "localStyles": {
+                        "objID": "f4a54679-be15-4fed-9002-160bfeb2d32b",
+                        "definition": {
+                          "MAIN": {
+                            "DEFAULT": {
+                              "text_color": "#9E9E9E"
+                            }
+                          }
+                        }
+                      },
+                      "group": "",
+                      "groupIndex": 0,
+                      "text": "Нажмите на зону, чтобы полить",
+                      "textType": "literal",
+                      "longMode": "WRAP",
+                      "recolor": false,
+                      "useStaticText": true,
+                      "identifier": "zone_selection_hint"
+                    },
+                    {
+                      "objID": "fa855b2a-70d1-4171-834d-71c1a1c0bce7",
+                      "type": "LVGLContainerWidget",
+                      "left": 0,
+                      "top": 26,
+                      "width": 790,
+                      "height": 402,
+                      "customInputs": [],
+                      "customOutputs": [],
+                      "style": {
+                        "objID": "0882257b-a426-42ce-8bf5-bf06a777bad6",
+                        "useStyle": "default",
+                        "conditionalStyles": [],
+                        "childStyles": []
+                      },
+                      "timeline": [],
+                      "eventHandlers": [],
+                      "identifier": "zone_selection",
+                      "leftUnit": "px",
+                      "topUnit": "px",
+                      "widthUnit": "px",
+                      "heightUnit": "px",
+                      "children": [],
+                      "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                      "hiddenFlagType": "literal",
+                      "clickableFlag": true,
+                      "clickableFlagType": "literal",
+                      "flagScrollbarMode": "",
+                      "flagScrollDirection": "",
+                      "scrollSnapX": "",
+                      "scrollSnapY": "",
+                      "checkedStateType": "literal",
+                      "disabledStateType": "literal",
+                      "states": "",
+                      "localStyles": {
+                        "objID": "e0a9e76b-42e5-4854-9c5e-369bc5ffb5c2",
+                        "definition": {
+                          "MAIN": {
+                            "DEFAULT": {
+                              "layout": "FLEX",
+                              "flex_flow": "ROW_WRAP",
+                              "pad_row": 6,
+                              "pad_column": 12
+                            }
+                          }
+                        }
+                      },
+                      "group": "",
+                      "groupIndex": 0
+                    }
+                  ],
                   "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_WITH_ARROW|SNAPPABLE|SCROLL_MOMENTUM",
                   "hiddenFlagType": "literal",
                   "clickableFlag": true,
@@ -2851,14 +2953,8 @@
                     "definition": {
                       "MAIN": {
                         "DEFAULT": {
-                          "layout": "FLEX",
-                          "flex_flow": "COLUMN_WRAP",
                           "pad_top": 10,
-                          "pad_bottom": 10,
-                          "pad_column": 12,
-                          "pad_left": 10,
-                          "pad_right": 10,
-                          "pad_row": 9
+                          "pad_left": 10
                         }
                       }
                     }
@@ -2893,12 +2989,63 @@
                   "heightUnit": "px",
                   "children": [
                     {
-                      "objID": "fcda366d-ca98-4e8b-8f69-e0eb2dffddeb",
-                      "type": "LVGLContainerWidget",
+                      "objID": "5151a83f-b579-46a6-801e-3a0b5a83a337",
+                      "type": "LVGLLabelWidget",
                       "left": 0,
                       "top": 0,
                       "width": 790,
-                      "height": 428,
+                      "height": 22,
+                      "customInputs": [],
+                      "customOutputs": [],
+                      "style": {
+                        "objID": "4482ed8b-032c-43a3-a25f-87a20c93238c",
+                        "useStyle": "default",
+                        "conditionalStyles": [],
+                        "childStyles": []
+                      },
+                      "timeline": [],
+                      "eventHandlers": [],
+                      "leftUnit": "px",
+                      "topUnit": "px",
+                      "widthUnit": "px",
+                      "heightUnit": "px",
+                      "children": [],
+                      "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                      "hiddenFlagType": "literal",
+                      "clickableFlagType": "literal",
+                      "flagScrollbarMode": "",
+                      "flagScrollDirection": "",
+                      "scrollSnapX": "",
+                      "scrollSnapY": "",
+                      "checkedStateType": "literal",
+                      "disabledStateType": "literal",
+                      "states": "",
+                      "localStyles": {
+                        "objID": "9638bf88-d694-4967-8a5a-06c561fd0cbb",
+                        "definition": {
+                          "MAIN": {
+                            "DEFAULT": {
+                              "text_color": "#9E9E9E"
+                            }
+                          }
+                        }
+                      },
+                      "group": "",
+                      "groupIndex": 0,
+                      "text": "Нажмите на зону, чтобы изменить время",
+                      "textType": "literal",
+                      "longMode": "WRAP",
+                      "recolor": false,
+                      "useStaticText": true,
+                      "identifier": "zone_times_hint"
+                    },
+                    {
+                      "objID": "fcda366d-ca98-4e8b-8f69-e0eb2dffddeb",
+                      "type": "LVGLContainerWidget",
+                      "left": 0,
+                      "top": 26,
+                      "width": 790,
+                      "height": 402,
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
@@ -2932,8 +3079,8 @@
                           "MAIN": {
                             "DEFAULT": {
                               "layout": "FLEX",
-                              "flex_flow": "COLUMN_WRAP",
-                              "pad_row": 9,
+                              "flex_flow": "ROW_WRAP",
+                              "pad_row": 6,
                               "pad_column": 12
                             }
                           }

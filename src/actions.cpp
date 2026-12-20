@@ -112,7 +112,13 @@ void update_zone_list()
     for (int i = 0; i < PUMP_AMOUNT; i++)
     {
         lv_obj_t *bar = lv_obj_get_child(objects.bars_panel, i);
-        lv_obj_t *zone_button = lv_obj_get_child(objects.tab_1, i);
+        lv_obj_t *zone_button = lv_obj_get_child(objects.zone_selection, i);
+        // Первый дочерний объект строки быстрого запуска показывает время
+        // зоны. Оно меняется на вкладке «Настройка зон», поэтому подпись
+        // нужно обновлять вместе с видимостью строки.
+        lv_obj_t *zone_info = lv_obj_get_child(zone_button, 0);
+        if (zone_info != nullptr)
+            lv_label_set_text_fmt(zone_info, "%lu мин", dw_time[i]);
 
         lv_obj_set_hidden(bar, dw_time[i] == 0);
         lv_obj_set_hidden(zone_button, dw_time[i] == 0);
@@ -306,7 +312,7 @@ void action_stop(lv_event_t *e)
 
     for (byte i = 0; i < PUMP_AMOUNT; i++)
     {
-        lv_obj_t *zone_button = lv_obj_get_child(objects.tab_1, i);
+        lv_obj_t *zone_button = lv_obj_get_child(objects.zone_selection, i);
         set_zone_button_in_program(zone_button, false);
         pump_finished[i] = true;
         if (pump_state[i] == SWITCH_LEVEL)
@@ -612,7 +618,7 @@ void action_input_done(lv_event_t *e)
     settings.putBytes("dw_time", dw_time, sizeof(dw_time));
     settings.end();
 
-    lv_label_set_text_fmt(time_label, "%ld мин.", minutes);
+    lv_label_set_text_fmt(time_label, "%ld мин", minutes);
     lv_textarea_set_text(objects.input_area, "");
 
     if (dw_time[zone_num] == 0)
