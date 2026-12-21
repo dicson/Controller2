@@ -6413,7 +6413,7 @@
               "group": "",
               "groupIndex": 0,
               "tabviewPosition": "BOTTOM",
-              "tabviewSize": 32,
+              "tabviewSize": 36,
               "selectedTab": 0,
               "selectedTabType": "literal"
             },
@@ -6540,9 +6540,9 @@
                   "objID": "2795da5b-f198-4759-82c2-3324e63ac529",
                   "type": "LVGLContainerWidget",
                   "left": -22,
-                  "top": -22,
+                  "top": 12,
                   "width": 800,
-                  "height": 480,
+                  "height": 446,
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
@@ -6565,7 +6565,7 @@
                       "left": 0,
                       "top": 0,
                       "width": 383,
-                      "height": 281,
+                      "height": 244,
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
@@ -6720,7 +6720,7 @@
                       "left": 523,
                       "top": 0,
                       "width": 277,
-                      "height": 281,
+                      "height": 244,
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
@@ -6966,6 +6966,57 @@
               },
               "group": "",
               "groupIndex": 0
+            },
+            {
+              "objID": "716c0ae4-44a1-493a-ad49-587ff8d9e9cd",
+              "type": "LVGLLabelWidget",
+              "left": 20,
+              "top": 14,
+              "width": 760,
+              "height": 22,
+              "customInputs": [],
+              "customOutputs": [],
+              "style": {
+                "objID": "b0527f53-80f3-4c0f-96a9-415765b209c6",
+                "useStyle": "default",
+                "conditionalStyles": [],
+                "childStyles": []
+              },
+              "timeline": [],
+              "eventHandlers": [],
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "px",
+              "heightUnit": "content",
+              "children": [],
+              "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+              "hiddenFlagType": "literal",
+              "clickableFlagType": "literal",
+              "flagScrollbarMode": "",
+              "flagScrollDirection": "",
+              "scrollSnapX": "",
+              "scrollSnapY": "",
+              "checkedStateType": "literal",
+              "disabledStateType": "literal",
+              "states": "",
+              "localStyles": {
+                "objID": "3054785a-7312-4eac-9305-09b84ed91fe6",
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "text_color": "#2196F3",
+                      "text_font": "ubuntu 20"
+                    }
+                  }
+                }
+              },
+              "group": "",
+              "groupIndex": 0,
+              "text": "Обновление дисплея",
+              "textType": "literal",
+              "longMode": "WRAP",
+              "recolor": false,
+              "useStaticText": true
             }
           ],
           "widgetFlags": "CLICKABLE|PRESS_LOCK|CLICK_FOCUSABLE|GESTURE_BUBBLE|SNAPPABLE|SCROLLABLE|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER",
@@ -7424,6 +7475,57 @@
               },
               "group": "",
               "groupIndex": 0
+            },
+            {
+              "objID": "e91eed0f-5b52-4f62-8120-2c7ad374db31",
+              "type": "LVGLLabelWidget",
+              "left": 20,
+              "top": 14,
+              "width": 760,
+              "height": 22,
+              "customInputs": [],
+              "customOutputs": [],
+              "style": {
+                "objID": "4646572b-fd96-47b9-9e54-d8190c1e9e8b",
+                "useStyle": "default",
+                "conditionalStyles": [],
+                "childStyles": []
+              },
+              "timeline": [],
+              "eventHandlers": [],
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "px",
+              "heightUnit": "content",
+              "children": [],
+              "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+              "hiddenFlagType": "literal",
+              "clickableFlagType": "literal",
+              "flagScrollbarMode": "",
+              "flagScrollDirection": "",
+              "scrollSnapX": "",
+              "scrollSnapY": "",
+              "checkedStateType": "literal",
+              "disabledStateType": "literal",
+              "states": "",
+              "localStyles": {
+                "objID": "d1b86e98-8598-4ad0-b28a-ca30eb73bfbf",
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "text_color": "#2196F3",
+                      "text_font": "ubuntu 20"
+                    }
+                  }
+                }
+              },
+              "group": "",
+              "groupIndex": 0,
+              "text": "Обновление",
+              "textType": "literal",
+              "longMode": "WRAP",
+              "recolor": false,
+              "useStaticText": true
             }
           ],
           "widgetFlags": "CLICKABLE|PRESS_LOCK|CLICK_FOCUSABLE|GESTURE_BUBBLE|SNAPPABLE|SCROLLABLE|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER",
@@ -7506,49 +7608,6 @@
               "widthUnit": "px",
               "heightUnit": "px",
               "children": [
-                {
-                  "objID": "5ab293e4-2a64-439f-bffe-b909a014fde9",
-                  "type": "LVGLLabelWidget",
-                  "left": 0,
-                  "top": 0,
-                  "width": 440,
-                  "height": 22,
-                  "customInputs": [],
-                  "customOutputs": [],
-                  "style": {
-                    "objID": "c59b3b9d-13b3-4a0e-f4aa-68b2a526b435",
-                    "useStyle": "default",
-                    "conditionalStyles": [],
-                    "childStyles": []
-                  },
-                  "timeline": [],
-                  "eventHandlers": [],
-                  "leftUnit": "px",
-                  "topUnit": "px",
-                  "widthUnit": "content",
-                  "heightUnit": "content",
-                  "children": [],
-                  "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
-                  "hiddenFlagType": "literal",
-                  "clickableFlagType": "literal",
-                  "flagScrollbarMode": "",
-                  "flagScrollDirection": "",
-                  "scrollSnapX": "",
-                  "scrollSnapY": "",
-                  "checkedStateType": "literal",
-                  "disabledStateType": "literal",
-                  "states": "",
-                  "localStyles": {
-                    "objID": "2f206350-3c42-41c5-d648-1ef4a7a70a76"
-                  },
-                  "group": "",
-                  "groupIndex": 0,
-                  "text": "Запустить обновление прошивки на блоке реле:",
-                  "textType": "literal",
-                  "longMode": "WRAP",
-                  "recolor": false,
-                  "useStaticText": true
-                },
                 {
                   "objID": "244a0b47-f7d8-4afd-eb08-d752d702d06d",
                   "type": "LVGLContainerWidget",
@@ -7816,7 +7875,7 @@
                   "MAIN": {
                     "DEFAULT": {
                       "margin_right": 0,
-                      "pad_top": 11,
+                      "pad_top": 44,
                       "layout": "FLEX",
                       "flex_flow": "COLUMN",
                       "flex_track_place": "CENTER",
@@ -8286,6 +8345,57 @@
               },
               "group": "",
               "groupIndex": 0
+            },
+            {
+              "objID": "75a87286-23fb-414b-bd3f-3d7f4b8abb7c",
+              "type": "LVGLLabelWidget",
+              "left": 20,
+              "top": 14,
+              "width": 760,
+              "height": 22,
+              "customInputs": [],
+              "customOutputs": [],
+              "style": {
+                "objID": "ca1186e5-9bd0-47ed-b2ee-1ecb4c1d6ba0",
+                "useStyle": "default",
+                "conditionalStyles": [],
+                "childStyles": []
+              },
+              "timeline": [],
+              "eventHandlers": [],
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "px",
+              "heightUnit": "content",
+              "children": [],
+              "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+              "hiddenFlagType": "literal",
+              "clickableFlagType": "literal",
+              "flagScrollbarMode": "",
+              "flagScrollDirection": "",
+              "scrollSnapX": "",
+              "scrollSnapY": "",
+              "checkedStateType": "literal",
+              "disabledStateType": "literal",
+              "states": "",
+              "localStyles": {
+                "objID": "2d818dd6-e2d4-4aab-bb8e-870404b31afb",
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "text_color": "#2196F3",
+                      "text_font": "ubuntu 20"
+                    }
+                  }
+                }
+              },
+              "group": "",
+              "groupIndex": 0,
+              "text": "Обновление реле",
+              "textType": "literal",
+              "longMode": "WRAP",
+              "recolor": false,
+              "useStaticText": true
             }
           ],
           "widgetFlags": "CLICKABLE|PRESS_LOCK|CLICK_FOCUSABLE|GESTURE_BUBBLE|SNAPPABLE|SCROLLABLE|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER",
@@ -8436,7 +8546,7 @@
               "objID": "45bb7553-9536-401a-8e0f-eaa97672b484",
               "type": "LVGLLabelWidget",
               "left": 20,
-              "top": 18,
+              "top": 14,
               "width": 60,
               "height": 22,
               "customInputs": [],
@@ -8466,7 +8576,15 @@
               "disabledStateType": "literal",
               "states": "",
               "localStyles": {
-                "objID": "c76dc5b1-a3f6-4de1-8c13-d41451c56fed"
+                "objID": "c76dc5b1-a3f6-4de1-8c13-d41451c56fed",
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "text_color": "#2196F3",
+                      "text_font": "ubuntu 20"
+                    }
+                  }
+                }
               },
               "group": "",
               "groupIndex": 0,

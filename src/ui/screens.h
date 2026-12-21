@@ -123,15 +123,18 @@ typedef struct _objects_t {
     lv_obj_t *obj43;
     lv_obj_t *obj44;
     lv_obj_t *obj45;
-    lv_obj_t *update_relay_back;
     lv_obj_t *obj46;
+    lv_obj_t *obj47;
+    lv_obj_t *update_relay_back;
+    lv_obj_t *obj48;
+    lv_obj_t *obj49;
     lv_obj_t *log_list;
     lv_obj_t *log_empty;
     lv_obj_t *log_title;
     lv_obj_t *log_clear_btn;
-    lv_obj_t *obj47;
+    lv_obj_t *obj50;
     lv_obj_t *log_back_btn;
-    lv_obj_t *obj48;
+    lv_obj_t *obj51;
 } objects_t;
 
 extern objects_t objects;
