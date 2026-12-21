@@ -5,6 +5,7 @@
 #include <cstring>
 #include <ctime>
 
+#include "instruction_text.h"
 #include "ui/actions.h"
 #include "ui/screens.h"
 #include "ui/ui.h"
@@ -127,6 +128,7 @@ void prepare_main_screen(bool demo_zones)
     lv_label_set_text_fmt(objects.pump_pct, "%d%%", DEFAULT_PUMP_ACTIVE_PCT);
     lv_label_set_text(objects.version, VERSION);
 
+    lv_label_set_text_static(objects.instruction_text, instruction_text);
     create_zones_widgets();
 
     for (int i = 0; i < PUMP_AMOUNT; ++i) {

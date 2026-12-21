@@ -99,9 +99,10 @@ typedef struct _objects_t {
     lv_obj_t *log_btn;
     lv_obj_t *obj22;
     lv_obj_t *obj23;
-    lv_obj_t *settings_kb;
     lv_obj_t *obj24;
     lv_obj_t *obj25;
+    lv_obj_t *instruction_text;
+    lv_obj_t *settings_kb;
     lv_obj_t *obj26;
     lv_obj_t *obj27;
     lv_obj_t *obj28;
@@ -120,15 +121,17 @@ typedef struct _objects_t {
     lv_obj_t *obj41;
     lv_obj_t *obj42;
     lv_obj_t *obj43;
-    lv_obj_t *update_relay_back;
     lv_obj_t *obj44;
+    lv_obj_t *obj45;
+    lv_obj_t *update_relay_back;
+    lv_obj_t *obj46;
     lv_obj_t *log_list;
     lv_obj_t *log_empty;
     lv_obj_t *log_title;
     lv_obj_t *log_clear_btn;
-    lv_obj_t *obj45;
+    lv_obj_t *obj47;
     lv_obj_t *log_back_btn;
-    lv_obj_t *obj46;
+    lv_obj_t *obj48;
 } objects_t;
 
 extern objects_t objects;

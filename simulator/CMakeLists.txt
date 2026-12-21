@@ -41,6 +41,19 @@ add_executable(render_ui
     ../src/ui/ui_image_revers.c
 )
 
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+set(INSTRUCTION_HEADER "${CMAKE_CURRENT_SOURCE_DIR}/../include/instruction_text.h")
+add_custom_command(
+    OUTPUT "${INSTRUCTION_HEADER}"
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/../scripts/embed_instruction.py"
+    DEPENDS
+        "${CMAKE_CURRENT_SOURCE_DIR}/../src/инструкция.txt"
+        "${CMAKE_CURRENT_SOURCE_DIR}/../scripts/embed_instruction.py"
+    COMMENT "Embedding src/инструкция.txt"
+)
+add_custom_target(instruction_text DEPENDS "${INSTRUCTION_HEADER}")
+add_dependencies(render_ui instruction_text)
+
 target_include_directories(render_ui PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}"
     "${CMAKE_CURRENT_SOURCE_DIR}/../src"

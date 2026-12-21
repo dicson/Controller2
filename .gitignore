@@ -7,3 +7,4 @@ controller2_ui.eez-project-ui-state
 QWEN.md
 simulator/build/
 simulator/out/
+include/instruction_text.h

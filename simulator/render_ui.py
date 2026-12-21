@@ -33,6 +33,7 @@ SCREENS = [
     ("11_update_selector", "update_selector", []),
     ("12_update_relay", "update_relay", []),
     ("13_log", "log", []),
+    ("14_main_settings_instruction", "main", ["--tab", "3", "--subtab", "6"]),
 ]
 
 
