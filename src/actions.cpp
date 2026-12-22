@@ -28,6 +28,7 @@ extern void revert_display();
 extern void program_pause();
 extern void program_resume();
 extern void set_zone_program_summary_text(const char *text);
+extern void set_zone_program_summary_visible(bool visible);
 uint32_t start_time, programm_time;
 int thisH, thisM, thisS;
 
@@ -342,6 +343,7 @@ void action_stop(lv_event_t *e)
     set_ui_pumping_state(false);
     lv_obj_set_hidden(objects.tank, true);
     update_zone_list();
+    set_zone_program_summary_visible(true);
     if (is_paused)
     {
         // Визуализация активного состояния
@@ -574,6 +576,7 @@ void action_zone_selected(lv_event_t *e)
 
     calculate_program_time();
     update_zone_summary();
+    set_zone_program_summary_visible(false);
 
     for (byte i = 0; i < PUMP_AMOUNT; i++)
     {

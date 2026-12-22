@@ -62,6 +62,12 @@ void set_zone_program_summary_text(const char *text)
         lv_label_set_text(zone_program_summary, text);
 }
 
+void set_zone_program_summary_visible(bool visible)
+{
+    if (zone_program_summary != nullptr)
+        lv_obj_set_hidden(zone_program_summary, !visible);
+}
+
 // Легенда размещается в свободной правой части панели,
 // чтобы не участвовать в flex-раскладке полос (индексы 0..30).
 static void create_zone_legend()
