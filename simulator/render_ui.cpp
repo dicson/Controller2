@@ -122,6 +122,7 @@ void prepare_main_screen(bool demo_zones)
     }
 
     lv_slider_set_value(objects.bl, DEFAULT_GFX_BL_VALUE, LV_ANIM_OFF);
+    lv_label_set_text_fmt(objects.bl_value, "%lu%%", (unsigned long)brightness_to_percent(DEFAULT_GFX_BL_VALUE));
     lv_textarea_set_text(objects.bl_idle, "30");
     lv_textarea_set_text(objects.pause, "180");
     lv_label_set_text_fmt(objects.k_dw_time, "%d", DEFAULT_K_DW_TIME);

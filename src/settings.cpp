@@ -87,6 +87,7 @@ void fill_widgets()
         lv_obj_add_state(objects.plant_food, LV_STATE_CHECKED);
     lv_obj_set_radio_button(objects.lora, true);
     lv_slider_set_value(objects.bl, GFX_BL_VALUE, LV_ANIM_OFF);
+    lv_label_set_text_fmt(objects.bl_value, "%lu%%", (unsigned long)brightness_to_percent(GFX_BL_VALUE));
     char buf[16];
     snprintf(buf, sizeof(buf), "%lu", GFX_BL_TIME);
     lv_textarea_set_text(objects.bl_idle, buf);

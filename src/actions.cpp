@@ -181,6 +181,7 @@ void action_esp_lora_clicked(lv_event_t *e)
 void action_bl_changed(lv_event_t *e)
 {
     GFX_BL_VALUE = lv_slider_get_value(objects.bl);
+    lv_label_set_text_fmt(objects.bl_value, "%lu%%", (unsigned long)brightness_to_percent(GFX_BL_VALUE));
     // Через общий контроллер, иначе он потеряет фактическое значение яркости
     display_set_brightness(GFX_BL_VALUE);
 }
@@ -188,6 +189,7 @@ void action_bl_changed(lv_event_t *e)
 void action_bl_released(lv_event_t *e)
 {
     GFX_BL_VALUE = lv_slider_get_value(objects.bl);
+    lv_label_set_text_fmt(objects.bl_value, "%lu%%", (unsigned long)brightness_to_percent(GFX_BL_VALUE));
     save_setting("GFX_BL_VALUE", GFX_BL_VALUE);
 }
 

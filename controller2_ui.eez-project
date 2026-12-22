@@ -3546,7 +3546,7 @@
                                   },
                                   "group": "",
                                   "groupIndex": 0,
-                                  "text": "мин.",
+                                  "text": "мин",
                                   "textType": "literal",
                                   "longMode": "WRAP",
                                   "recolor": false,
@@ -3805,7 +3805,7 @@
                                   "type": "LVGLSliderWidget",
                                   "left": 244,
                                   "top": 37,
-                                  "width": 360,
+                                  "width": 300,
                                   "height": 10,
                                   "customInputs": [],
                                   "customOutputs": [],
@@ -3879,6 +3879,51 @@
                                   "valueLeftType": "literal",
                                   "previewValueLeft": 0,
                                   "enableAnimation": true
+                                },
+                                {
+                                  "objID": "d04bb4bd-b8a3-4d15-810f-a2ab0c88758f",
+                                  "type": "LVGLLabelWidget",
+                                  "left": 564,
+                                  "top": 31,
+                                  "width": 40,
+                                  "height": 22,
+                                  "customInputs": [],
+                                  "customOutputs": [],
+                                  "style": {
+                                    "objID": "344d7f2c-7e67-4d32-96c3-acfc6f5bfed3",
+                                    "useStyle": "default",
+                                    "conditionalStyles": [],
+                                    "childStyles": []
+                                  },
+                                  "hiddenInEditor": false,
+                                  "timeline": [],
+                                  "eventHandlers": [],
+                                  "leftUnit": "px",
+                                  "topUnit": "px",
+                                  "widthUnit": "content",
+                                  "heightUnit": "content",
+                                  "children": [],
+                                  "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                                  "hiddenFlagType": "literal",
+                                  "clickableFlagType": "literal",
+                                  "flagScrollbarMode": "",
+                                  "flagScrollDirection": "",
+                                  "scrollSnapX": "",
+                                  "scrollSnapY": "",
+                                  "checkedStateType": "literal",
+                                  "disabledStateType": "literal",
+                                  "states": "",
+                                  "localStyles": {
+                                    "objID": "da976d86-528d-4459-a623-90bf490c3248"
+                                  },
+                                  "group": "",
+                                  "groupIndex": 0,
+                                  "text": "31%",
+                                  "textType": "literal",
+                                  "longMode": "WRAP",
+                                  "recolor": false,
+                                  "useStaticText": true,
+                                  "identifier": "bl_value"
                                 },
                                 {
                                   "objID": "4dfe3eab-ff00-4ea4-d346-3dbef3005b99",
@@ -4062,7 +4107,7 @@
                                       },
                                       "group": "",
                                       "groupIndex": 0,
-                                      "text": "сек.",
+                                      "text": "сек",
                                       "textType": "literal",
                                       "longMode": "WRAP",
                                       "recolor": false,
@@ -4169,7 +4214,7 @@
                                           "MAIN": {
                                             "DEFAULT": {
                                               "align": "CENTER",
-                                              "text_color": "#000000"
+                                              "text_color": "#FFFFFF"
                                             }
                                           }
                                         }
@@ -4199,6 +4244,10 @@
                                     "definition": {
                                       "MAIN": {
                                         "DEFAULT": {
+                                          "bg_color": "#1B1F23",
+                                          "border_color": "#3E454D",
+                                          "border_width": 1,
+                                          "border_opa": 255,
                                           "radius": 8
                                         }
                                       }

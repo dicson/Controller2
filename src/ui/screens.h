@@ -71,6 +71,7 @@ typedef struct _objects_t {
     lv_obj_t *obj6;
     lv_obj_t *brightness;
     lv_obj_t *bl;
+    lv_obj_t *bl_value;
     lv_obj_t *bl_idle;
     lv_obj_t *r_display;
     lv_obj_t *obj7;

@@ -16,6 +16,11 @@ constexpr int REAL_TIME_MINUTES{60};
 constexpr int DEBUG_TIME_MINUTES{1};
 
 constexpr int DEFAULT_GFX_BL_VALUE{80};
+constexpr uint32_t BRIGHTNESS_MAX{255};
+constexpr uint32_t brightness_to_percent(uint32_t value)
+{
+    return (value * 100 + BRIGHTNESS_MAX / 2) / BRIGHTNESS_MAX;
+}
 constexpr int DEFAULT_GFX_BL_TIME{30};
 constexpr int DEFAULT_WATER_PAUSE{180};
 constexpr int DEFAULT_K_DW_TIME{100};
