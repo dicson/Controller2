@@ -44,6 +44,8 @@ extern void action_log_clear(lv_event_t * e);
 extern void action_log_back(lv_event_t * e);
 extern void action_input_cancel(lv_event_t * e);
 extern void action_settings_cancel(lv_event_t * e);
+extern void action_log_clear_confirm(lv_event_t * e);
+extern void action_log_clear_cancel(lv_event_t * e);
 
 #ifdef __cplusplus
 }

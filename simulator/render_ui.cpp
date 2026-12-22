@@ -87,6 +87,8 @@ ACTION_STUB(action_pump_pct_dec)
 ACTION_STUB(action_pump_pct_inc)
 ACTION_STUB(action_log_open)
 ACTION_STUB(action_log_clear)
+ACTION_STUB(action_log_clear_confirm)
+ACTION_STUB(action_log_clear_cancel)
 ACTION_STUB(action_log_back)
 ACTION_STUB(action_input_cancel)
 ACTION_STUB(action_settings_cancel)
@@ -226,7 +228,7 @@ bool write_ppm(const char *path)
 void print_usage(const char *name)
 {
     std::fprintf(stderr,
-                 "usage: %s <screen> <output.ppm> [--tab N] [--subtab N] [--empty-zones]\n"
+                 "usage: %s <screen> <output.ppm> [--tab N] [--subtab N] [--empty-zones] [--clear-confirm]\n"
                  "screens: main, update_display, update_selector, update_relay, log\n",
                  name);
 }
@@ -245,6 +247,7 @@ int main(int argc, char **argv)
     int tab = 0;
     int subtab = 0;
     bool demo_zones = true;
+    bool clear_confirm = false;
 
     for (int i = 3; i < argc; ++i) {
         if (std::strcmp(argv[i], "--tab") == 0 && i + 1 < argc) {
@@ -253,6 +256,8 @@ int main(int argc, char **argv)
             subtab = std::atoi(argv[++i]);
         } else if (std::strcmp(argv[i], "--empty-zones") == 0) {
             demo_zones = false;
+        } else if (std::strcmp(argv[i], "--clear-confirm") == 0) {
+            clear_confirm = true;
         } else {
             print_usage(argv[0]);
             return 2;
@@ -287,6 +292,8 @@ int main(int argc, char **argv)
         if (tab == 3 && subtab >= 0)
             lv_tabview_set_active(objects.settings_tv, subtab, LV_ANIM_OFF);
     }
+    if (screen == SCREEN_ID_LOG && clear_confirm)
+        lv_obj_set_hidden(objects.log_clear_confirm, false);
 
     lv_obj_t *screen_obj = screen_object(screen);
     if (!screen_obj) {

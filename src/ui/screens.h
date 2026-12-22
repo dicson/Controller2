@@ -183,6 +183,14 @@ typedef struct _objects_t {
     lv_obj_t *obj90;
     lv_obj_t *log_back_btn;
     lv_obj_t *obj91;
+    lv_obj_t *log_clear_confirm;
+    lv_obj_t *obj92;
+    lv_obj_t *obj93;
+    lv_obj_t *obj94;
+    lv_obj_t *obj95;
+    lv_obj_t *obj96;
+    lv_obj_t *obj97;
+    lv_obj_t *obj98;
 } objects_t;
 
 extern objects_t objects;

@@ -360,18 +360,32 @@ void action_log_open(lv_event_t *e)
     // Экран создаётся один раз: при повторном открытии используем готовый.
     if (objects.log == nullptr)
         create_screen_log();
+    lv_obj_set_hidden(objects.log_clear_confirm, true);
     loadScreen(SCREEN_ID_LOG);
     log_screen_refresh();
 }
 
 void action_log_clear(lv_event_t *e)
 {
+    lv_obj_set_hidden(objects.log_clear_confirm, false);
+}
+
+void action_log_clear_confirm(lv_event_t *e)
+{
     log_clear();
     log_add(LOG_INFO, "Журнал очищен");
+    lv_obj_set_hidden(objects.log_clear_confirm, true);
+    log_screen_refresh();
+}
+
+void action_log_clear_cancel(lv_event_t *e)
+{
+    lv_obj_set_hidden(objects.log_clear_confirm, true);
 }
 
 void action_log_back(lv_event_t *e)
 {
+    lv_obj_set_hidden(objects.log_clear_confirm, true);
     // auto_del = false: экран журнала остаётся в памяти, иначе objects.log
     // станет висячим указателем и повторное открытие упадёт.
     lv_screen_load_anim(objects.main, LV_SCREEN_LOAD_ANIM_OUT_RIGHT, SCREEN_ANIM_DURATION_MS, 0, false);

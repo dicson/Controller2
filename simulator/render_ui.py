@@ -34,6 +34,7 @@ SCREENS = [
     ("12_update_relay", "update_relay", []),
     ("13_log", "log", []),
     ("14_main_settings_instruction", "main", ["--tab", "3", "--subtab", "6"]),
+    ("15_log_clear_confirm", "log", ["--clear-confirm"]),
 ]
 
 
