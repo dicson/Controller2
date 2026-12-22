@@ -601,6 +601,16 @@ void create_screen_main() {
                             lv_label_set_text_static(obj, "Нажмите на зону, чтобы полить");
                         }
                         {
+                            // zone_summary
+                            lv_obj_t *obj = lv_label_create(parent_obj);
+                            objects.zone_summary = obj;
+                            lv_obj_set_pos(obj, 0, 0);
+                            lv_obj_set_size(obj, 760, 22);
+                            lv_obj_set_style_text_color(obj, lv_color_hex(0x2196f3), LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_text_align(obj, LV_TEXT_ALIGN_RIGHT, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_label_set_text_static(obj, "В очереди: 1 ч 10 мин");
+                        }
+                        {
                             // zone_selection
                             lv_obj_t *obj = lv_obj_create(parent_obj);
                             objects.zone_selection = obj;
@@ -1443,6 +1453,7 @@ void delete_screen_main() {
     objects.debug_label = 0;
     objects.tab_1 = 0;
     objects.zone_selection_hint = 0;
+    objects.zone_summary = 0;
     objects.zone_selection = 0;
     objects.tab_2 = 0;
     objects.zone_times_hint = 0;

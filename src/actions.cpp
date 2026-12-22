@@ -10,6 +10,7 @@
 #include "display.h"
 #include "log.h"
 #include "enow.h"
+#include "zone_summary.h"
 #include <freertos/task.h>
 #include <lgfx_user/LGFX_Sunton_ESP32-8048S070.h>
 #include <type_traits>
@@ -26,6 +27,7 @@ extern bool is_paused, tank_empty, hand_paused;
 extern void revert_display();
 extern void program_pause();
 extern void program_resume();
+extern void set_zone_program_summary_text(const char *text);
 uint32_t start_time, programm_time;
 int thisH, thisM, thisS;
 
@@ -123,6 +125,18 @@ void update_zone_list()
         lv_obj_set_hidden(bar, dw_time[i] == 0);
         lv_obj_set_hidden(zone_button, dw_time[i] == 0);
     }
+    update_zone_summary();
+}
+
+void update_zone_summary()
+{
+    const ZoneSummary summary = calculate_zone_summary(dw_time, pump_finished, k_dw_time);
+    char buf[128];
+    format_queue_summary(summary, buf, sizeof(buf));
+    if (objects.zone_summary != nullptr)
+        lv_label_set_text(objects.zone_summary, buf);
+    format_zone_summary(summary, buf, sizeof(buf), true);
+    set_zone_program_summary_text(buf);
 }
 
 // Строка быстрого запуска одновременно показывает, участвует ли зона
@@ -292,6 +306,7 @@ void action_start(lv_event_t *e)
     if (programm_time <= 0)
         return;
 
+    update_zone_summary();
     lv_bar_set_range(objects.prog_bar, 0, programm_time);
     // Программа могла быть запущена с пульта при открытой другой вкладке:
     // переходим на «Программу», чтобы не остаться на скрытой странице
@@ -375,6 +390,7 @@ void save_k_dw_time()
 {
     lv_label_set_text_fmt(objects.k_dw_time, "%lu", k_dw_time);
     save_setting("k_dw_time", k_dw_time);
+    update_zone_summary();
 }
 
 void action_decrement_10(lv_event_t *e)
@@ -557,6 +573,7 @@ void action_zone_selected(lv_event_t *e)
     }
 
     calculate_program_time();
+    update_zone_summary();
 
     for (byte i = 0; i < PUMP_AMOUNT; i++)
     {

@@ -134,6 +134,7 @@ void pump_setup()
         pump_finished[i] = true;
         pump_state[i] = !SWITCH_LEVEL;
     }
+    update_zone_summary();
     pump_state[PUMP_RELAY] = !SWITCH_LEVEL; // выкл
 
     xTaskCreatePinnedToCore(send_message_to_pult /*Функция задачи*/, "SendMessagesToPult" /* Имя*/,
@@ -196,6 +197,7 @@ void flowTick()
             now_pumping = false;                    // полив остановлен
             zoneTimer = millis();                   // обнуляем таймер паузы между зонами
             pump_finished[i] = true;                // зона помечается политой
+            update_zone_summary();
             log_addf(LOG_INFO, "Зона %d: финиш", i + 1);
 
             // -----------------------------------------проверка на конец заданий--------------------------------------------

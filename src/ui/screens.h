@@ -56,6 +56,7 @@ typedef struct _objects_t {
     lv_obj_t *debug_label;
     lv_obj_t *tab_1;
     lv_obj_t *zone_selection_hint;
+    lv_obj_t *zone_summary;
     lv_obj_t *zone_selection;
     lv_obj_t *tab_2;
     lv_obj_t *zone_times_hint;

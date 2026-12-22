@@ -45,5 +45,6 @@ extern int minutes;
 // Функции сохранения (определены в actions.cpp или settings.cpp)
 void save_k_dw_time();
 void update_pump_pct_buttons();
+void update_zone_summary();
 
 #endif // AUTO_PUMPS_H

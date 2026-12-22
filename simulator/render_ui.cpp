@@ -6,6 +6,7 @@
 #include <ctime>
 
 #include "instruction_text.h"
+#include "zone_summary.h"
 #include "ui/actions.h"
 #include "ui/screens.h"
 #include "ui/ui.h"
@@ -43,6 +44,7 @@ void stub_action(lv_event_t *e)
 /* Data used by the generated zone widgets. These are demo values, not the
  * contents of the controller's NVS. */
 uint32_t dw_time[PUMP_AMOUNT];
+bool pump_finished[PUMP_AMOUNT];
 
 /*
  * The generated screens reference these callbacks. A static preview cannot
@@ -121,6 +123,9 @@ void prepare_main_screen(bool demo_zones)
             dw_time[zone.index] = zone.minutes;
     }
 
+    if (!demo_zones) {
+        memset(dw_time, 0, sizeof(dw_time));
+    }
     lv_slider_set_value(objects.bl, DEFAULT_GFX_BL_VALUE, LV_ANIM_OFF);
     lv_label_set_text_fmt(objects.bl_value, "%lu%%", (unsigned long)brightness_to_percent(DEFAULT_GFX_BL_VALUE));
     lv_textarea_set_text(objects.bl_idle, "30");
@@ -131,6 +136,13 @@ void prepare_main_screen(bool demo_zones)
 
     lv_label_set_text_static(objects.instruction_text, instruction_text);
     create_zones_widgets();
+
+    const ZoneSummary summary = calculate_zone_summary(dw_time, pump_finished, DEFAULT_K_DW_TIME);
+    char summary_buf[128];
+    format_queue_summary(summary, summary_buf, sizeof(summary_buf));
+    lv_label_set_text(objects.zone_summary, summary_buf);
+    format_zone_summary(summary, summary_buf, sizeof(summary_buf), true);
+    set_zone_program_summary_text(summary_buf);
 
     for (int i = 0; i < PUMP_AMOUNT; ++i) {
         lv_obj_t *bar = lv_obj_get_child(objects.bars_panel, i);

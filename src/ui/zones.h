@@ -52,6 +52,16 @@ static lv_obj_t *create_zone_legend_entry(lv_obj_t *parent, uint32_t color, cons
     return row;
 }
 
+static lv_obj_t *zone_program_summary = nullptr;
+
+// Обновляет блок сводки на вкладке «Программа» (создаётся ниже вместе
+// с легендой, чтобы не нарушать индексы полос зон 0..30).
+void set_zone_program_summary_text(const char *text)
+{
+    if (zone_program_summary != nullptr)
+        lv_label_set_text(zone_program_summary, text);
+}
+
 // Легенда размещается в свободной правой части панели,
 // чтобы не участвовать в flex-раскладке полос (индексы 0..30).
 static void create_zone_legend()
@@ -85,6 +95,13 @@ static void create_zone_legend()
 
     create_zone_legend_entry(legend, ZONE_BAR_COLOR_IDLE, "Полив");
     create_zone_legend_entry(legend, ZONE_BAR_COLOR_DW, "Полив\nс подкормкой");
+
+    zone_program_summary = lv_label_create(legend);
+    lv_obj_set_size(zone_program_summary, 190, LV_SIZE_CONTENT);
+    lv_obj_set_style_text_color(zone_program_summary, lv_color_hex(0x2196f3), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_label_set_text_static(zone_program_summary, "Настроено 0 зон\nОбщее время:\n0 мин");
+    lv_obj_set_clickable(zone_program_summary, false);
+    lv_obj_set_scrollable(zone_program_summary, false);
 }
 
 void create_zone_bars()
