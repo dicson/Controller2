@@ -4988,7 +4988,8 @@
                                     "objID": "ef72e15a-f41f-42fe-ac51-1bd46dc0a88d"
                                   },
                                   "group": "",
-                                  "groupIndex": 0
+                                  "groupIndex": 0,
+                                  "identifier": "pump_pct_dec_btn"
                                 },
                                 {
                                   "objID": "8452498e-54d0-4122-cf9d-a8a2763b36d3",
@@ -5146,7 +5147,8 @@
                                     }
                                   },
                                   "group": "",
-                                  "groupIndex": 0
+                                  "groupIndex": 0,
+                                  "identifier": "pump_pct_inc_btn"
                                 },
                                 {
                                   "objID": "5e75bbdf-ff40-4922-8c1e-9a607d600cd1",
@@ -8897,6 +8899,11 @@
                 "border_width": 1,
                 "radius": 8,
                 "border_opa": 150
+              },
+              "DISABLED": {
+                "bg_color": "#3E454D",
+                "border_color": "#3E454D",
+                "opa": 140
               }
             }
           }

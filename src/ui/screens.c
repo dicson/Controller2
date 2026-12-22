@@ -1080,7 +1080,9 @@ void create_screen_main() {
                                                     lv_label_set_text_static(obj, "Время работы насоса");
                                                 }
                                                 {
+                                                    // pump_pct_dec_btn
                                                     lv_obj_t *obj = lv_button_create(parent_obj);
+                                                    objects.pump_pct_dec_btn = obj;
                                                     lv_obj_set_pos(obj, 332, 16);
                                                     lv_obj_set_size(obj, 80, 48);
                                                     lv_obj_add_event_cb(obj, action_pump_pct_dec, LV_EVENT_CLICKED, (void *)0);
@@ -1108,7 +1110,9 @@ void create_screen_main() {
                                                     lv_label_set_text_static(obj, "33%");
                                                 }
                                                 {
+                                                    // pump_pct_inc_btn
                                                     lv_obj_t *obj = lv_button_create(parent_obj);
+                                                    objects.pump_pct_inc_btn = obj;
                                                     lv_obj_set_pos(obj, 524, 16);
                                                     lv_obj_set_size(obj, 80, 48);
                                                     lv_obj_add_event_cb(obj, action_pump_pct_inc, LV_EVENT_CLICKED, (void *)0);
@@ -1455,8 +1459,10 @@ void delete_screen_main() {
     objects.obj11 = 0;
     objects.obj12 = 0;
     objects.obj13 = 0;
+    objects.pump_pct_dec_btn = 0;
     objects.obj14 = 0;
     objects.pump_pct = 0;
+    objects.pump_pct_inc_btn = 0;
     objects.obj15 = 0;
     objects.obj16 = 0;
     objects.obj17 = 0;

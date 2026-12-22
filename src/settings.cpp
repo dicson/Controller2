@@ -1,5 +1,6 @@
 #include <lvgl.h>
 #include <Preferences.h>
+#include "auto_pumps.h"
 #include "constants.h"
 #include "instruction_text.h"
 #include "ui/zones.h"
@@ -116,5 +117,6 @@ void fill_widgets()
 
     lv_label_set_text(objects.version, VERSION);
     lv_label_set_text_fmt(objects.pump_pct, "%lu%%", pump_active_pct);
+    update_pump_pct_buttons();
     lv_label_set_text_static(objects.instruction_text, instruction_text);
 }

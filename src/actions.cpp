@@ -432,6 +432,17 @@ void action_k_reset(lv_event_t *e)
     save_k_dw_time();
 }
 
+// Блокирует кнопки изменения подкормки на границах диапазона,
+// чтобы визуально было понятно, куда дальше менять значение нельзя.
+void update_pump_pct_buttons()
+{
+    if (objects.pump_pct_dec_btn == nullptr || objects.pump_pct_inc_btn == nullptr)
+        return;
+
+    lv_obj_set_disabled(objects.pump_pct_dec_btn, pump_active_pct <= MIN_PUMP_ACTIVE_PCT);
+    lv_obj_set_disabled(objects.pump_pct_inc_btn, pump_active_pct >= MAX_PUMP_ACTIVE_PCT);
+}
+
 void action_pump_pct_dec(lv_event_t *e)
 {
     if (pump_active_pct > MIN_PUMP_ACTIVE_PCT)
@@ -439,6 +450,7 @@ void action_pump_pct_dec(lv_event_t *e)
         --pump_active_pct;
         lv_label_set_text_fmt(objects.pump_pct, "%lu%%", pump_active_pct);
         save_setting("pump_active_pct", pump_active_pct);
+        update_pump_pct_buttons();
     }
 }
 
@@ -449,6 +461,7 @@ void action_pump_pct_inc(lv_event_t *e)
         ++pump_active_pct;
         lv_label_set_text_fmt(objects.pump_pct, "%lu%%", pump_active_pct);
         save_setting("pump_active_pct", pump_active_pct);
+        update_pump_pct_buttons();
     }
 }
 

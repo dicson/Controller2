@@ -26,14 +26,32 @@ lv_style_t *get_style_button_MAIN_DEFAULT() {
     return style;
 };
 
+void init_style_button_MAIN_DISABLED(lv_style_t *style) {
+    lv_style_set_bg_color(style, lv_color_hex(0x3e454d));
+    lv_style_set_border_color(style, lv_color_hex(0x3e454d));
+    lv_style_set_opa(style, 140);
+};
+
+lv_style_t *get_style_button_MAIN_DISABLED() {
+    static lv_style_t *style;
+    if (!style) {
+        style = (lv_style_t *)lv_malloc(sizeof(lv_style_t));
+        lv_style_init(style);
+        init_style_button_MAIN_DISABLED(style);
+    }
+    return style;
+};
+
 void add_style_button(lv_obj_t *obj) {
     (void)obj;
     lv_obj_add_style(obj, get_style_button_MAIN_DEFAULT(), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_add_style(obj, get_style_button_MAIN_DISABLED(), LV_PART_MAIN | LV_STATE_DISABLED);
 };
 
 void remove_style_button(lv_obj_t *obj) {
     (void)obj;
     lv_obj_remove_style(obj, get_style_button_MAIN_DEFAULT(), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_remove_style(obj, get_style_button_MAIN_DISABLED(), LV_PART_MAIN | LV_STATE_DISABLED);
 };
 
 //

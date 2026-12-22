@@ -84,8 +84,10 @@ typedef struct _objects_t {
     lv_obj_t *obj11;
     lv_obj_t *obj12;
     lv_obj_t *obj13;
+    lv_obj_t *pump_pct_dec_btn;
     lv_obj_t *obj14;
     lv_obj_t *pump_pct;
+    lv_obj_t *pump_pct_inc_btn;
     lv_obj_t *obj15;
     lv_obj_t *obj16;
     lv_obj_t *obj17;

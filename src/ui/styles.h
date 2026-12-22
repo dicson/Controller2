@@ -9,6 +9,7 @@ extern "C" {
 
 // Style: button
 lv_style_t *get_style_button_MAIN_DEFAULT();
+lv_style_t *get_style_button_MAIN_DISABLED();
 void add_style_button(lv_obj_t *obj);
 void remove_style_button(lv_obj_t *obj);
 
