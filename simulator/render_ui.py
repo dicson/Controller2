@@ -35,6 +35,10 @@ SCREENS = [
     ("13_log", "log", []),
     ("14_main_settings_instruction", "main", ["--tab", "3", "--subtab", "6"]),
     ("15_log_clear_confirm", "log", ["--clear-confirm"]),
+    ("16_main_pumping", "main", ["--pumping"]),
+    ("17_main_tank_empty", "main", ["--tank-empty"]),
+    ("18_main_comm_error", "main", ["--comm-error"]),
+    ("19_main_keyboard", "main", ["--keyboard"]),
 ]
 
 

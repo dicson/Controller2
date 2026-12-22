@@ -619,7 +619,7 @@ void program_resume()
     if (!now_pumping)
         return;
     lv_label_set_text(objects.pause_btn_label, " Пауза");
-    lv_obj_remove_local_style_prop(objects.pause_btn, LV_STYLE_BG_COLOR, LV_PART_MAIN);
+    lv_obj_set_style_bg_color(objects.pause_btn, lv_color_hex(0x1A1D20), LV_PART_MAIN);
     lv_obj_remove_local_style_prop(objects.prog_bar, LV_STYLE_BG_COLOR, LV_PART_INDICATOR);
     pump_timers[current_zone] = pump_timers[current_zone] + (millis() - program_pause_timer);
     start_time += (millis() - program_pause_timer);

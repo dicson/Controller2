@@ -348,7 +348,7 @@ void action_stop(lv_event_t *e)
     {
         // Визуализация активного состояния
         lv_label_set_text(objects.pause_btn_label, " Пауза");
-        lv_obj_remove_local_style_prop(objects.pause_btn, LV_STYLE_BG_COLOR, LV_PART_MAIN);
+        lv_obj_set_style_bg_color(objects.pause_btn, lv_color_hex(0x1A1D20), LV_PART_MAIN);
         lv_obj_remove_local_style_prop(objects.prog_bar, LV_STYLE_BG_COLOR, LV_PART_INDICATOR);
         is_paused = !is_paused;
     }

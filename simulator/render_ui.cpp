@@ -165,6 +165,134 @@ void prepare_main_screen(bool demo_zones)
     }
 }
 
+/* Mirror fill_widgets()/actions.cpp state changes for preview scenes. */
+void sync_main_tab_buttons()
+{
+    static const int tab_indices[] = {1, 2, 3};
+    lv_obj_t *pages[] = {objects.tab_1, objects.tab_2, objects.tab_settings};
+    for (size_t i = 0; i < sizeof(tab_indices) / sizeof(tab_indices[0]); ++i) {
+        lv_obj_t *btn = lv_tabview_get_tab_button(objects.tabview, tab_indices[i]);
+        if (btn)
+            lv_obj_set_hidden(btn, lv_obj_is_hidden(pages[i]));
+    }
+}
+
+void set_k_buttons_visible(bool visible)
+{
+    lv_obj_set_hidden(objects.button10, !visible);
+    lv_obj_set_hidden(objects.button_10, !visible);
+    lv_obj_set_hidden(objects.button_dec, !visible);
+    lv_obj_set_hidden(objects.button_inc, !visible);
+    lv_obj_set_hidden(objects.button_reset, !visible);
+}
+
+void apply_pumping_ui_state(bool running)
+{
+    lv_obj_set_hidden(objects.prog_bar, !running);
+    lv_obj_set_hidden(objects.tab_1, running);
+    lv_obj_set_hidden(objects.tab_2, running);
+    lv_obj_set_hidden(objects.tab_settings, running);
+    lv_obj_set_hidden(objects.start, running);
+    lv_obj_set_hidden(objects.stop, !running);
+    lv_obj_set_hidden(objects.spinner, !running);
+    lv_obj_set_hidden(objects.pause_btn, !running);
+    set_k_buttons_visible(!running);
+    lv_obj_set_disabled(objects.start, running);
+    lv_obj_set_disabled(objects.stop, !running);
+    sync_main_tab_buttons();
+}
+
+/**
+ * Shows an irrigation program in progress: zone 1 is finished, zone 2 is
+ * pumping at 40%, and the remaining configured zones are waiting in queue.
+ */
+void prepare_pumping_screen(bool demo_zones)
+{
+    if (!demo_zones)
+        return;
+
+    for (int i = 0; i < PUMP_AMOUNT; ++i)
+        pump_finished[i] = true;
+    for (const DemoZone &zone : DEMO_ZONES)
+        pump_finished[zone.index] = false;
+    pump_finished[0] = true; // first zone already watered
+
+    const ZoneSummary summary = calculate_zone_summary(dw_time, pump_finished, DEFAULT_K_DW_TIME);
+    char buf[128];
+    format_queue_summary(summary, buf, sizeof(buf));
+    lv_label_set_text(objects.zone_summary, buf);
+    format_zone_summary(summary, buf, sizeof(buf), true);
+    set_zone_program_summary_text(buf);
+    set_zone_program_summary_visible(false);
+
+    uint32_t program_ms = 0;
+    uint32_t elapsed_ms = 0;
+    for (const DemoZone &zone : DEMO_ZONES) {
+        const uint32_t zone_ms = zone.minutes * 60u * 1000u;
+        program_ms += zone_ms;
+
+        lv_obj_t *bar = lv_obj_get_child(objects.bars_panel, zone.index);
+        int progress = 0;
+        if (zone.index == 0) {
+            progress = 100;
+            elapsed_ms += zone_ms;
+        } else if (zone.index == 1) {
+            progress = 40;
+            elapsed_ms += zone_ms * progress / 100;
+        }
+        lv_bar_set_value(bar, progress, LV_ANIM_OFF);
+    }
+
+    const uint32_t remaining_ms = program_ms > elapsed_ms ? program_ms - elapsed_ms : 0;
+    const uint32_t remaining_seconds = remaining_ms / 1000;
+    const uint32_t hours = remaining_seconds / 3600;
+    const uint32_t minutes = (remaining_seconds / 60) % 60;
+    const uint32_t seconds = remaining_seconds % 60;
+    char status[64];
+    std::snprintf(status, sizeof(status), "Зона 2 | осталось %lu:%02lu:%02lu",
+                  (unsigned long)hours, (unsigned long)minutes, (unsigned long)seconds);
+    lv_label_set_text(objects.bar_label, status);
+    lv_bar_set_range(objects.prog_bar, 0, program_ms);
+    lv_bar_set_value(objects.prog_bar, elapsed_ms, LV_ANIM_OFF);
+
+    lv_tabview_set_active(objects.tabview, 0, LV_ANIM_OFF);
+    apply_pumping_ui_state(true);
+}
+
+void prepare_tank_empty_scene()
+{
+    lv_tabview_set_active(objects.tabview, 0, LV_ANIM_OFF);
+    lv_obj_set_hidden(objects.tank_empty, false);
+}
+
+void prepare_comm_error_scene(bool demo_zones)
+{
+    prepare_pumping_screen(demo_zones);
+
+    lv_obj_t *label = lv_obj_get_child(objects.message_box, 0);
+    if (label)
+        lv_label_set_text(label, "Связь потеряна: реле 1\n\nПерезапустите систему.");
+    lv_obj_set_hidden(objects.message_box, false);
+    lv_obj_set_hidden(objects.stop, true);
+}
+
+void prepare_keyboard_scene()
+{
+    lv_tabview_set_active(objects.tabview, 2, LV_ANIM_OFF);
+
+    lv_obj_t *zone_btn = lv_obj_get_child(objects.zone_times, 1);
+    if (zone_btn) {
+        lv_obj_set_style_border_color(zone_btn, lv_color_hex(0xffc107), LV_PART_MAIN);
+        lv_obj_set_style_border_width(zone_btn, 3, LV_PART_MAIN);
+        lv_obj_set_style_border_opa(zone_btn, LV_OPA_COVER, LV_PART_MAIN);
+    }
+
+    lv_textarea_set_text(objects.input_area, "10");
+    lv_obj_set_hidden(objects.input_area, false);
+    lv_obj_set_hidden(objects.keyboard, false);
+    lv_keyboard_set_textarea(objects.keyboard, objects.input_area);
+}
+
 lv_obj_t *screen_object(enum ScreensEnum screen)
 {
     switch (screen) {
@@ -228,7 +356,8 @@ bool write_ppm(const char *path)
 void print_usage(const char *name)
 {
     std::fprintf(stderr,
-                 "usage: %s <screen> <output.ppm> [--tab N] [--subtab N] [--empty-zones] [--clear-confirm]\n"
+                 "usage: %s <screen> <output.ppm> [--tab N] [--subtab N] [--empty-zones] "
+                 "[--clear-confirm] [--pumping] [--tank-empty] [--comm-error] [--keyboard]\n"
                  "screens: main, update_display, update_selector, update_relay, log\n",
                  name);
 }
@@ -248,6 +377,10 @@ int main(int argc, char **argv)
     int subtab = 0;
     bool demo_zones = true;
     bool clear_confirm = false;
+    bool pumping = false;
+    bool tank_empty = false;
+    bool comm_error = false;
+    bool keyboard_open = false;
 
     for (int i = 3; i < argc; ++i) {
         if (std::strcmp(argv[i], "--tab") == 0 && i + 1 < argc) {
@@ -258,6 +391,14 @@ int main(int argc, char **argv)
             demo_zones = false;
         } else if (std::strcmp(argv[i], "--clear-confirm") == 0) {
             clear_confirm = true;
+        } else if (std::strcmp(argv[i], "--pumping") == 0) {
+            pumping = true;
+        } else if (std::strcmp(argv[i], "--tank-empty") == 0) {
+            tank_empty = true;
+        } else if (std::strcmp(argv[i], "--comm-error") == 0) {
+            comm_error = true;
+        } else if (std::strcmp(argv[i], "--keyboard") == 0) {
+            keyboard_open = true;
         } else {
             print_usage(argv[0]);
             return 2;
@@ -291,6 +432,14 @@ int main(int argc, char **argv)
             lv_tabview_set_active(objects.tabview, tab, LV_ANIM_OFF);
         if (tab == 3 && subtab >= 0)
             lv_tabview_set_active(objects.settings_tv, subtab, LV_ANIM_OFF);
+        if (pumping)
+            prepare_pumping_screen(demo_zones);
+        if (tank_empty)
+            prepare_tank_empty_scene();
+        if (comm_error)
+            prepare_comm_error_scene(demo_zones);
+        if (keyboard_open)
+            prepare_keyboard_scene();
     }
     if (screen == SCREEN_ID_LOG && clear_confirm)
         lv_obj_set_hidden(objects.log_clear_confirm, false);
