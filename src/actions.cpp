@@ -136,6 +136,11 @@ void update_zone_summary()
     format_queue_summary(summary, buf, sizeof(buf));
     if (objects.zone_summary != nullptr)
         lv_label_set_text(objects.zone_summary, buf);
+    if (objects.zone_times_summary != nullptr)
+    {
+        format_zone_summary(summary, buf, sizeof(buf), false);
+        lv_label_set_text(objects.zone_times_summary, buf);
+    }
     format_zone_summary(summary, buf, sizeof(buf), true);
     set_zone_program_summary_text(buf);
 }

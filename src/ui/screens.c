@@ -685,6 +685,16 @@ void create_screen_main() {
                             lv_label_set_text_static(obj, "Нажмите на зону, чтобы изменить время");
                         }
                         {
+                            // zone_times_summary
+                            lv_obj_t *obj = lv_label_create(parent_obj);
+                            objects.zone_times_summary = obj;
+                            lv_obj_set_pos(obj, 0, 0);
+                            lv_obj_set_size(obj, 760, 22);
+                            lv_obj_set_style_text_color(obj, lv_color_hex(0x2196f3), LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_text_align(obj, LV_TEXT_ALIGN_RIGHT, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_label_set_text_static(obj, "0 зон | 0 мин");
+                        }
+                        {
                             // zone_times
                             lv_obj_t *obj = lv_obj_create(parent_obj);
                             objects.zone_times = obj;
@@ -1317,7 +1327,7 @@ void create_screen_main() {
                                                             lv_obj_set_pos(obj, 16, 76);
                                                             lv_obj_set_size(obj, 328, 1);
                                                             lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
-                                                            lv_obj_set_style_bg_color(obj, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
+                                                            lv_obj_set_style_bg_color(obj, lv_color_hex(0x333a3d), LV_PART_MAIN | LV_STATE_DEFAULT);
                                                             lv_obj_set_style_bg_opa(obj, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
                                                             lv_obj_set_style_border_color(obj, lv_color_hex(0x333a3d), LV_PART_MAIN | LV_STATE_DEFAULT);
                                                             lv_obj_set_style_border_width(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -1603,6 +1613,7 @@ void delete_screen_main() {
     objects.zone_selection = 0;
     objects.tab_2 = 0;
     objects.zone_times_hint = 0;
+    objects.zone_times_summary = 0;
     objects.zone_times = 0;
     objects.input_area = 0;
     objects.keyboard = 0;

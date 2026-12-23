@@ -143,6 +143,8 @@ void prepare_main_screen(bool demo_zones)
     char summary_buf[128];
     format_queue_summary(summary, summary_buf, sizeof(summary_buf));
     lv_label_set_text(objects.zone_summary, summary_buf);
+    format_zone_summary(summary, summary_buf, sizeof(summary_buf), false);
+    lv_label_set_text(objects.zone_times_summary, summary_buf);
     format_zone_summary(summary, summary_buf, sizeof(summary_buf), true);
     set_zone_program_summary_text(summary_buf);
 

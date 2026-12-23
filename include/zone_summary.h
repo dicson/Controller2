@@ -75,16 +75,34 @@ inline void format_configured_zones(uint32_t count, char *buffer, size_t size)
         snprintf(buffer, size, "Настроено %lu зон", (unsigned long)count);
 }
 
+inline void format_zone_count(uint32_t count, char *buffer, size_t size)
+{
+    const uint32_t mod10 = count % 10;
+    const uint32_t mod100 = count % 100;
+    if (mod10 == 1 && mod100 != 11)
+        snprintf(buffer, size, "%lu зона", (unsigned long)count);
+    else if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14))
+        snprintf(buffer, size, "%lu зоны", (unsigned long)count);
+    else
+        snprintf(buffer, size, "%lu зон", (unsigned long)count);
+}
+
 inline void format_zone_summary(const ZoneSummary &summary, char *buffer, size_t size, bool multiline)
 {
-    char configured[48];
     char duration[32];
-    format_configured_zones(summary.configured, configured, sizeof(configured));
     format_duration_minutes(summary.total_minutes, duration, sizeof(duration));
     if (multiline)
+    {
+        char configured[48];
+        format_configured_zones(summary.configured, configured, sizeof(configured));
         snprintf(buffer, size, "%s\nОбщее время:\n%s", configured, duration);
+    }
     else
-        snprintf(buffer, size, "%s | общее время %s", configured, duration);
+    {
+        char count[24];
+        format_zone_count(summary.configured, count, sizeof(count));
+        snprintf(buffer, size, "%s | %s", count, duration);
+    }
 }
 
 inline void format_queue_summary(const ZoneSummary &summary, char *buffer, size_t size)
