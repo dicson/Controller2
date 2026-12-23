@@ -206,7 +206,7 @@ void apply_pumping_ui_state(bool running)
  * Shows an irrigation program in progress: zone 1 is finished, zone 2 is
  * pumping at 40%, and the remaining configured zones are waiting in queue.
  */
-void prepare_pumping_screen(bool demo_zones)
+void prepare_pumping_screen(bool demo_zones, bool waiting_for_water = false)
 {
     if (!demo_zones)
         return;
@@ -248,9 +248,15 @@ void prepare_pumping_screen(bool demo_zones)
     const uint32_t hours = remaining_seconds / 3600;
     const uint32_t minutes = (remaining_seconds / 60) % 60;
     const uint32_t seconds = remaining_seconds % 60;
-    char status[64];
-    std::snprintf(status, sizeof(status), "Зона 2 | осталось %lu:%02lu:%02lu",
+    char remaining[16];
+    std::snprintf(remaining, sizeof(remaining), "%lu:%02lu:%02lu",
                   (unsigned long)hours, (unsigned long)minutes, (unsigned long)seconds);
+    char status[64];
+    if (waiting_for_water) {
+        std::snprintf(status, sizeof(status), "Ждём воду | зона 2 | осталось %s", remaining);
+    } else {
+        std::snprintf(status, sizeof(status), "Зона 2 | осталось %s", remaining);
+    }
     lv_label_set_text(objects.bar_label, status);
     lv_bar_set_range(objects.prog_bar, 0, program_ms);
     lv_bar_set_value(objects.prog_bar, elapsed_ms, LV_ANIM_OFF);
@@ -263,6 +269,37 @@ void prepare_tank_empty_scene()
 {
     lv_tabview_set_active(objects.tabview, 0, LV_ANIM_OFF);
     lv_obj_set_hidden(objects.tank_empty, false);
+}
+
+/**
+ * Mirrors handle_tank_pause() / program_pause(): the active zone is paused
+ * because the tank is empty, and the refill timer is shown.
+ */
+void prepare_tank_pause_scene(bool demo_zones)
+{
+    if (!demo_zones)
+        return;
+
+    prepare_pumping_screen(true, true);
+
+    lv_label_set_text(objects.pause_btn_label, " Продолжить");
+    lv_obj_set_style_bg_color(objects.pause_btn, lv_palette_main(LV_PALETTE_ORANGE), LV_PART_MAIN);
+    lv_obj_set_style_bg_color(objects.prog_bar, lv_palette_main(LV_PALETTE_ORANGE), LV_PART_INDICATOR);
+
+    lv_obj_set_hidden(objects.tank, false);
+    lv_obj_set_hidden(objects.tank_empty, false);
+
+    const uint32_t pause_ms = static_cast<uint32_t>(DEFAULT_WATER_PAUSE) * MS_PER_SECOND * REAL_TIME_MINUTES;
+    const uint32_t pause_pass = pause_ms / 3;
+    const uint32_t remaining_ms = pause_ms - pause_pass;
+    const uint32_t remaining_seconds = remaining_ms / 1000;
+    lv_label_set_text_fmt(objects.tank_time, "%lu:%02lu:%02lu",
+                          (unsigned long)(remaining_seconds / 3600),
+                          (unsigned long)((remaining_seconds / 60) % 60),
+                          (unsigned long)(remaining_seconds % 60));
+    lv_bar_set_range(objects.pause_bar, 0, pause_ms);
+    lv_bar_set_value(objects.pause_bar, pause_pass, LV_ANIM_OFF);
+    lv_obj_set_hidden(objects.pause_bar, false);
 }
 
 void prepare_comm_error_scene(bool demo_zones)
@@ -357,7 +394,7 @@ void print_usage(const char *name)
 {
     std::fprintf(stderr,
                  "usage: %s <screen> <output.ppm> [--tab N] [--subtab N] [--empty-zones] "
-                 "[--clear-confirm] [--pumping] [--tank-empty] [--comm-error] [--keyboard]\n"
+                 "[--clear-confirm] [--pumping] [--tank-empty] [--tank-pause] [--comm-error] [--keyboard]\n"
                  "screens: main, update_display, update_selector, update_relay, log\n",
                  name);
 }
@@ -379,6 +416,7 @@ int main(int argc, char **argv)
     bool clear_confirm = false;
     bool pumping = false;
     bool tank_empty = false;
+    bool tank_pause = false;
     bool comm_error = false;
     bool keyboard_open = false;
 
@@ -395,6 +433,8 @@ int main(int argc, char **argv)
             pumping = true;
         } else if (std::strcmp(argv[i], "--tank-empty") == 0) {
             tank_empty = true;
+        } else if (std::strcmp(argv[i], "--tank-pause") == 0) {
+            tank_pause = true;
         } else if (std::strcmp(argv[i], "--comm-error") == 0) {
             comm_error = true;
         } else if (std::strcmp(argv[i], "--keyboard") == 0) {
@@ -436,6 +476,8 @@ int main(int argc, char **argv)
             prepare_pumping_screen(demo_zones);
         if (tank_empty)
             prepare_tank_empty_scene();
+        if (tank_pause)
+            prepare_tank_pause_scene(demo_zones);
         if (comm_error)
             prepare_comm_error_scene(demo_zones);
         if (keyboard_open)

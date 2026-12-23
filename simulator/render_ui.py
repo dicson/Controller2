@@ -39,6 +39,7 @@ SCREENS = [
     ("17_main_tank_empty", "main", ["--tank-empty"]),
     ("18_main_comm_error", "main", ["--comm-error"]),
     ("19_main_keyboard", "main", ["--keyboard"]),
+    ("20_main_tank_pause", "main", ["--tank-pause"]),
 ]
 
 
