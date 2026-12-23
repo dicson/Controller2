@@ -1317,7 +1317,7 @@ void create_screen_main() {
                                                             lv_obj_set_pos(obj, 16, 76);
                                                             lv_obj_set_size(obj, 328, 1);
                                                             lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
-                                                            lv_obj_set_style_bg_color(obj, lv_color_hex(0x333a3d), LV_PART_MAIN | LV_STATE_DEFAULT);
+                                                            lv_obj_set_style_bg_color(obj, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
                                                             lv_obj_set_style_bg_opa(obj, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
                                                             lv_obj_set_style_border_color(obj, lv_color_hex(0x333a3d), LV_PART_MAIN | LV_STATE_DEFAULT);
                                                             lv_obj_set_style_border_width(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
