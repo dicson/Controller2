@@ -79,8 +79,9 @@ void update_tank_card(bool visible, bool refilling)
     lv_obj_set_hidden(objects.tank, !visible);
     lv_obj_set_hidden(objects.tank_refill_label, !(visible && refilling));
     lv_obj_set_hidden(objects.tank_progress_row, !(visible && refilling));
-    // При пустом баке продолжение полива недоступно.
+    // При пустом баке запуск и продолжение полива недоступны.
     lv_obj_set_disabled(objects.pause_btn, tank_empty);
+    lv_obj_set_disabled(objects.start, tank_empty || !lv_obj_is_hidden(objects.stop));
     set_tank_icon_animation(visible);
 }
 

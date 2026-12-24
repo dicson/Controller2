@@ -270,6 +270,7 @@ void prepare_pumping_screen(bool demo_zones, bool waiting_for_water = false)
 void prepare_tank_empty_scene()
 {
     lv_tabview_set_active(objects.tabview, 0, LV_ANIM_OFF);
+    lv_obj_set_disabled(objects.start, true);
     lv_obj_set_hidden(objects.tank, false);
     lv_obj_set_hidden(objects.tank_refill_label, true);
     lv_obj_set_hidden(objects.tank_progress_row, true);

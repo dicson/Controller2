@@ -105,7 +105,7 @@ void set_ui_pumping_state(bool running)
     lv_obj_set_hidden(objects.spinner, !running);
     lv_obj_set_hidden(objects.pause_btn, !running);
     set_k_buttons_visible(!running);
-    lv_obj_set_disabled(objects.start, running);
+    lv_obj_set_disabled(objects.start, running || tank_empty);
     lv_obj_set_disabled(objects.stop, !running);
     sync_main_tab_buttons();
 }
