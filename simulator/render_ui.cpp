@@ -289,6 +289,7 @@ void prepare_tank_pause_scene(bool demo_zones)
     lv_label_set_text(objects.pause_btn_label, "Продолжить");
     lv_obj_set_style_bg_color(objects.pause_btn, lv_palette_main(LV_PALETTE_ORANGE), LV_PART_MAIN);
     lv_obj_set_style_bg_color(objects.prog_bar, lv_palette_main(LV_PALETTE_ORANGE), LV_PART_INDICATOR);
+    lv_obj_set_disabled(objects.pause_btn, true);
 
     lv_obj_set_hidden(objects.tank, false);
     lv_obj_set_hidden(objects.tank_refill_label, false);
