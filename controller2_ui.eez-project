@@ -2327,9 +2327,9 @@
                           "MAIN": {
                             "DEFAULT": {
                               "radius": 8,
-                              "bg_color": "#1A1D20",
+                              "bg_color": "#263238",
                               "bg_opa": 255,
-                              "border_color": "#3E454D",
+                              "border_color": "#546E7A",
                               "border_width": 1,
                               "border_opa": 255
                             }
@@ -2451,9 +2451,9 @@
                           "MAIN": {
                             "DEFAULT": {
                               "radius": 8,
-                              "bg_color": "#1A1D20",
+                              "bg_color": "#263238",
                               "bg_opa": 255,
-                              "border_color": "#3E454D",
+                              "border_color": "#546E7A",
                               "border_width": 1,
                               "border_opa": 255
                             }
@@ -2625,7 +2625,7 @@
                           "MAIN": {
                             "DEFAULT": {
                               "radius": 8,
-                              "bg_color": "#1A1D20",
+                              "bg_color": "#263238",
                               "layout": "FLEX",
                               "pad_left": 4,
                               "flex_track_place": "CENTER",
@@ -2636,7 +2636,7 @@
                               "pad_right": 4,
                               "pad_column": 4,
                               "bg_opa": 255,
-                              "border_color": "#3E454D",
+                              "border_color": "#546E7A",
                               "border_width": 1,
                               "border_opa": 255
                             }
@@ -2758,9 +2758,9 @@
                           "MAIN": {
                             "DEFAULT": {
                               "radius": 8,
-                              "bg_color": "#1A1D20",
+                              "bg_color": "#263238",
                               "bg_opa": 255,
-                              "border_color": "#3E454D",
+                              "border_color": "#546E7A",
                               "border_width": 1,
                               "border_opa": 255
                             }
@@ -2882,9 +2882,9 @@
                           "MAIN": {
                             "DEFAULT": {
                               "radius": 8,
-                              "bg_color": "#1A1D20",
+                              "bg_color": "#263238",
                               "bg_opa": 255,
-                              "border_color": "#3E454D",
+                              "border_color": "#546E7A",
                               "border_width": 1,
                               "border_opa": 255
                             }
@@ -2997,9 +2997,9 @@
                         "definition": {
                           "MAIN": {
                             "DEFAULT": {
-                              "bg_color": "#1A1D20",
+                              "bg_color": "#263238",
                               "bg_opa": 255,
-                              "border_color": "#3E454D",
+                              "border_color": "#546E7A",
                               "border_width": 1,
                               "border_opa": 255,
                               "radius": 8
@@ -4662,8 +4662,8 @@
                                     "definition": {
                                       "MAIN": {
                                         "DEFAULT": {
-                                          "bg_color": "#1A1D20",
-                                          "border_color": "#3E454D",
+                                          "bg_color": "#263238",
+                                          "border_color": "#546E7A",
                                           "border_width": 1,
                                           "border_opa": 255,
                                           "radius": 8,
@@ -5474,9 +5474,9 @@
                                     "definition": {
                                       "MAIN": {
                                         "DEFAULT": {
-                                          "bg_color": "#1A1D20",
+                                          "bg_color": "#263238",
                                           "bg_opa": 255,
-                                          "border_color": "#3E454D",
+                                          "border_color": "#546E7A",
                                           "border_width": 1,
                                           "border_opa": 255,
                                           "radius": 8
@@ -5640,9 +5640,9 @@
                                     "definition": {
                                       "MAIN": {
                                         "DEFAULT": {
-                                          "bg_color": "#1A1D20",
+                                          "bg_color": "#263238",
                                           "bg_opa": 255,
-                                          "border_color": "#3E454D",
+                                          "border_color": "#546E7A",
                                           "border_width": 1,
                                           "border_opa": 255,
                                           "radius": 8
@@ -6782,9 +6782,9 @@
                                       "MAIN": {
                                         "DEFAULT": {
                                           "radius": 8,
-                                          "bg_color": "#1A1D20",
+                                          "bg_color": "#263238",
                                           "bg_opa": 255,
-                                          "border_color": "#3E454D",
+                                          "border_color": "#546E7A",
                                           "border_width": 1,
                                           "border_opa": 255
                                         }
@@ -8585,9 +8585,9 @@
                 "definition": {
                   "MAIN": {
                     "DEFAULT": {
-                      "bg_color": "#1A1D20",
+                      "bg_color": "#263238",
                       "bg_opa": 255,
-                      "border_color": "#3E454D",
+                      "border_color": "#546E7A",
                       "border_width": 1,
                       "border_opa": 255,
                       "radius": 8,
@@ -9481,9 +9481,9 @@
                 "definition": {
                   "MAIN": {
                     "DEFAULT": {
-                      "bg_color": "#1A1D20",
+                      "bg_color": "#263238",
                       "bg_opa": 255,
-                      "border_color": "#3E454D",
+                      "border_color": "#546E7A",
                       "border_width": 1,
                       "border_opa": 255,
                       "radius": 8,
@@ -9718,9 +9718,9 @@
                 "definition": {
                   "MAIN": {
                     "DEFAULT": {
-                      "bg_color": "#1A1D20",
+                      "bg_color": "#263238",
                       "bg_opa": 255,
-                      "border_color": "#3E454D",
+                      "border_color": "#546E7A",
                       "border_width": 1,
                       "border_opa": 255,
                       "radius": 8,
@@ -9841,9 +9841,9 @@
                 "definition": {
                   "MAIN": {
                     "DEFAULT": {
-                      "bg_color": "#1A1D20",
+                      "bg_color": "#263238",
                       "bg_opa": 255,
-                      "border_color": "#3E454D",
+                      "border_color": "#546E7A",
                       "border_width": 1,
                       "border_opa": 255,
                       "radius": 8,
@@ -10879,9 +10879,9 @@
                 "definition": {
                   "MAIN": {
                     "DEFAULT": {
-                      "bg_color": "#1A1D20",
+                      "bg_color": "#263238",
                       "bg_opa": 255,
-                      "border_color": "#3E454D",
+                      "border_color": "#546E7A",
                       "border_width": 1,
                       "border_opa": 255,
                       "radius": 8,
@@ -11203,7 +11203,7 @@
                 "definition": {
                   "MAIN": {
                     "DEFAULT": {
-                      "bg_color": "#1A1D20",
+                      "bg_color": "#263238",
                       "bg_opa": 255,
                       "border_color": "#C62828",
                       "border_width": 1,
@@ -11386,9 +11386,9 @@
                 "definition": {
                   "MAIN": {
                     "DEFAULT": {
-                      "bg_color": "#1A1D20",
+                      "bg_color": "#263238",
                       "bg_opa": 255,
-                      "border_color": "#3E454D",
+                      "border_color": "#546E7A",
                       "border_width": 1,
                       "border_opa": 255,
                       "radius": 8,
@@ -11660,9 +11660,9 @@
                         "definition": {
                           "MAIN": {
                             "DEFAULT": {
-                              "bg_color": "#1A1D20",
+                              "bg_color": "#263238",
                               "bg_opa": 255,
-                              "border_color": "#3E454D",
+                              "border_color": "#546E7A",
                               "border_width": 1,
                               "border_opa": 255,
                               "radius": 8,
