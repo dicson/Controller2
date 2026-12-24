@@ -113,7 +113,8 @@
     "objID": "c6c71e16-53e1-217f-d03b-cef56c6b037a",
     "globalVariables": [],
     "structures": [],
-    "enums": []
+    "enums": [],
+    "namedExpressions": []
   },
   "actions": [
     {
@@ -490,6 +491,7 @@
           "customInputs": [],
           "customOutputs": [],
           "style": {
+            "isStateStyle": false,
             "objID": "fb6a8ebf-ffb2-c572-e37b-06078605c72c",
             "useStyle": "default",
             "conditionalStyles": [],
@@ -512,6 +514,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "581d1f1d-30d2-48c0-9296-2a38e94ae566",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -532,10 +535,11 @@
                   "left": 9,
                   "top": 21,
                   "width": 790,
-                  "height": 433,
+                  "height": 429,
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "90f07b38-f47c-4ef2-c6ca-fed63ca60717",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -560,6 +564,7 @@
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
+                        "isStateStyle": false,
                         "objID": "9d553a8d-e717-4266-b552-7591014a2445",
                         "useStyle": "default",
                         "conditionalStyles": [],
@@ -584,6 +589,7 @@
                           "customInputs": [],
                           "customOutputs": [],
                           "style": {
+                            "isStateStyle": false,
                             "objID": "9374f0b7-5736-41d8-e87d-34d3add2f996",
                             "useStyle": "default",
                             "conditionalStyles": [],
@@ -683,6 +689,7 @@
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
+                        "isStateStyle": false,
                         "objID": "4f417da8-772f-4a59-ecab-3722a6dbc00b",
                         "useStyle": "default",
                         "conditionalStyles": [],
@@ -706,6 +713,7 @@
                           "customInputs": [],
                           "customOutputs": [],
                           "style": {
+                            "isStateStyle": false,
                             "objID": "95da04c0-a3dc-44ea-c932-48bdc151a96e",
                             "useStyle": "default",
                             "conditionalStyles": [],
@@ -754,11 +762,12 @@
                           "type": "LVGLButtonWidget",
                           "left": 663,
                           "top": 363,
-                          "width": 100,
+                          "width": 130,
                           "height": 50,
                           "customInputs": [],
                           "customOutputs": [],
                           "style": {
+                            "isStateStyle": false,
                             "objID": "193f8293-d558-43c9-a6b5-6fd17f8d7a5e",
                             "useStyle": "default",
                             "conditionalStyles": [],
@@ -791,6 +800,7 @@
                               "customInputs": [],
                               "customOutputs": [],
                               "style": {
+                                "isStateStyle": false,
                                 "objID": "8dda1033-95f0-41ce-ad30-ebf614e83310",
                                 "useStyle": "default",
                                 "conditionalStyles": [],
@@ -864,11 +874,12 @@
                           "type": "LVGLButtonWidget",
                           "left": 663,
                           "top": 363,
-                          "width": 100,
+                          "width": 130,
                           "height": 50,
                           "customInputs": [],
                           "customOutputs": [],
                           "style": {
+                            "isStateStyle": false,
                             "objID": "7f9f8a44-5899-48bf-aae0-aed671e5acc6",
                             "useStyle": "default",
                             "conditionalStyles": [],
@@ -901,6 +912,7 @@
                               "customInputs": [],
                               "customOutputs": [],
                               "style": {
+                                "isStateStyle": false,
                                 "objID": "18a65921-d0d2-4edd-92d3-a8a45f6bc2f4",
                                 "useStyle": "default",
                                 "conditionalStyles": [],
@@ -992,7 +1004,7 @@
                               "flex_flow": "ROW",
                               "flex_main_place": "END",
                               "flex_track_place": "CENTER",
-                              "pad_column": 25
+                              "pad_column": 10
                             }
                           }
                         }
@@ -1006,10 +1018,11 @@
                       "left": 579,
                       "top": -20,
                       "width": 191,
-                      "height": 125,
+                      "height": 136,
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
+                        "isStateStyle": false,
                         "objID": "c0e54501-ce6f-463d-d7a0-9ca5d2d569e5",
                         "useStyle": "default",
                         "conditionalStyles": [],
@@ -1033,6 +1046,7 @@
                           "customInputs": [],
                           "customOutputs": [],
                           "style": {
+                            "isStateStyle": false,
                             "objID": "1163e6f2-fa15-4b74-909f-a49039ab2386",
                             "useStyle": "default",
                             "conditionalStyles": [],
@@ -1055,6 +1069,7 @@
                               "customInputs": [],
                               "customOutputs": [],
                               "style": {
+                                "isStateStyle": false,
                                 "objID": "4861c2f0-e51d-4766-e34a-30887307f0e4",
                                 "useStyle": "default",
                                 "conditionalStyles": [],
@@ -1112,6 +1127,7 @@
                               "customInputs": [],
                               "customOutputs": [],
                               "style": {
+                                "isStateStyle": false,
                                 "objID": "f89eabaa-c917-4223-8515-db575b89d0c5",
                                 "useStyle": "default",
                                 "conditionalStyles": [],
@@ -1155,6 +1171,7 @@
                               "customInputs": [],
                               "customOutputs": [],
                               "style": {
+                                "isStateStyle": false,
                                 "objID": "149523d3-4277-453c-be32-2853804ea448",
                                 "useStyle": "default",
                                 "conditionalStyles": [],
@@ -1229,13 +1246,14 @@
                         {
                           "objID": "652356bf-8e53-4f03-9c86-b0fd172badf2",
                           "type": "LVGLContainerWidget",
-                          "left": -51,
+                          "left": 0,
                           "top": 0,
-                          "width": 176,
-                          "height": 82,
+                          "width": 184,
+                          "height": 88,
                           "customInputs": [],
                           "customOutputs": [],
                           "style": {
+                            "isStateStyle": false,
                             "objID": "1e095ddd-316f-48cf-9f26-4509d6b7da19",
                             "useStyle": "default",
                             "conditionalStyles": [],
@@ -1250,15 +1268,183 @@
                           "heightUnit": "px",
                           "children": [
                             {
-                              "objID": "f01d1cfb-aa6c-4777-b268-daba51ee1db1",
-                              "type": "LVGLLabelWidget",
+                              "objID": "6a193dc2-6d3f-44e4-8deb-bfcdf4697214",
+                              "type": "LVGLContainerWidget",
                               "left": 0,
                               "top": 0,
-                              "width": 150,
+                              "width": 168,
                               "height": 22,
                               "customInputs": [],
                               "customOutputs": [],
                               "style": {
+                                "isStateStyle": false,
+                                "objID": "8f98c55d-d758-4a2a-8f7d-7dff4835c6be",
+                                "useStyle": "default",
+                                "conditionalStyles": [],
+                                "childStyles": []
+                              },
+                              "timeline": [],
+                              "eventHandlers": [],
+                              "identifier": "tank_title_row",
+                              "leftUnit": "px",
+                              "topUnit": "px",
+                              "widthUnit": "px",
+                              "heightUnit": "px",
+                              "children": [
+                                {
+                                  "objID": "04621b16-5196-4f0c-a0fa-2a88412d5fe0",
+                                  "type": "LVGLImageWidget",
+                                  "left": 0,
+                                  "top": 0,
+                                  "width": 20,
+                                  "height": 20,
+                                  "customInputs": [],
+                                  "customOutputs": [],
+                                  "style": {
+                                    "isStateStyle": false,
+                                    "objID": "a596a357-a99b-4381-8c4e-65ec26f648a4",
+                                    "useStyle": "default",
+                                    "conditionalStyles": [],
+                                    "childStyles": []
+                                  },
+                                  "timeline": [],
+                                  "eventHandlers": [],
+                                  "leftUnit": "px",
+                                  "topUnit": "px",
+                                  "widthUnit": "content",
+                                  "heightUnit": "content",
+                                  "children": [],
+                                  "widgetFlags": "ADV_HITTEST|CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                                  "hiddenFlagType": "literal",
+                                  "clickableFlagType": "literal",
+                                  "flagScrollbarMode": "",
+                                  "flagScrollDirection": "",
+                                  "scrollSnapX": "",
+                                  "scrollSnapY": "",
+                                  "checkedStateType": "literal",
+                                  "disabledStateType": "literal",
+                                  "states": "",
+                                  "localStyles": {
+                                    "objID": "29e5787d-9aac-480e-8c5e-0b9906d23e0b"
+                                  },
+                                  "group": "",
+                                  "groupIndex": 0,
+                                  "image": "warning",
+                                  "setPivot": false,
+                                  "pivotX": 0,
+                                  "pivotY": 0,
+                                  "zoom": 256,
+                                  "angle": 0,
+                                  "innerAlign": "DEFAULT",
+                                  "sizeMode": "VIRTUAL",
+                                  "value": 0,
+                                  "valueType": "literal",
+                                  "previewValue": 0,
+                                  "identifier": "tank_icon",
+                                  "hiddenInEditor": false
+                                },
+                                {
+                                  "objID": "f47ac78d-ef17-4936-ac6a-154a2bcdc227",
+                                  "type": "LVGLLabelWidget",
+                                  "left": 0,
+                                  "top": 0,
+                                  "width": 90,
+                                  "height": 22,
+                                  "customInputs": [],
+                                  "customOutputs": [],
+                                  "style": {
+                                    "isStateStyle": false,
+                                    "objID": "60bda17c-60bf-4e1d-a729-0d6de15e07b0",
+                                    "useStyle": "default",
+                                    "conditionalStyles": [],
+                                    "childStyles": []
+                                  },
+                                  "timeline": [],
+                                  "eventHandlers": [],
+                                  "leftUnit": "px",
+                                  "topUnit": "px",
+                                  "widthUnit": "content",
+                                  "heightUnit": "content",
+                                  "children": [],
+                                  "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                                  "hiddenFlagType": "literal",
+                                  "clickableFlagType": "literal",
+                                  "flagScrollbarMode": "",
+                                  "flagScrollDirection": "",
+                                  "scrollSnapX": "",
+                                  "scrollSnapY": "",
+                                  "checkedStateType": "literal",
+                                  "disabledStateType": "literal",
+                                  "states": "",
+                                  "localStyles": {
+                                    "objID": "2e01d746-c6c9-48bd-a55a-8426ffebec86",
+                                    "definition": {
+                                      "MAIN": {
+                                        "DEFAULT": {
+                                          "text_color": "#FFB74D"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "group": "",
+                                  "groupIndex": 0,
+                                  "text": "Бак пуст!",
+                                  "textType": "literal",
+                                  "longMode": "WRAP",
+                                  "recolor": false,
+                                  "useStaticText": true,
+                                  "identifier": "tank_empty_label",
+                                  "hiddenInEditor": false
+                                }
+                              ],
+                              "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                              "hiddenFlagType": "literal",
+                              "clickableFlag": false,
+                              "clickableFlagType": "literal",
+                              "flagScrollbarMode": "",
+                              "flagScrollDirection": "",
+                              "scrollSnapX": "",
+                              "scrollSnapY": "",
+                              "checkedStateType": "literal",
+                              "disabledStateType": "literal",
+                              "states": "",
+                              "localStyles": {
+                                "objID": "5d8c44cb-89dc-4c41-a875-027a394e3123",
+                                "definition": {
+                                  "MAIN": {
+                                    "DEFAULT": {
+                                      "layout": "FLEX",
+                                      "flex_flow": "ROW",
+                                      "flex_main_place": "CENTER",
+                                      "flex_cross_place": "CENTER",
+                                      "flex_track_place": "CENTER",
+                                      "pad_top": 0,
+                                      "pad_bottom": 0,
+                                      "pad_left": 0,
+                                      "pad_right": 0,
+                                      "pad_column": 6,
+                                      "bg_opa": 0,
+                                      "border_width": 0,
+                                      "radius": 0
+                                    }
+                                  }
+                                }
+                              },
+                              "group": "",
+                              "groupIndex": 0,
+                              "hiddenInEditor": false
+                            },
+                            {
+                              "objID": "f01d1cfb-aa6c-4777-b268-daba51ee1db1",
+                              "type": "LVGLLabelWidget",
+                              "left": 0,
+                              "top": 0,
+                              "width": 130,
+                              "height": 22,
+                              "customInputs": [],
+                              "customOutputs": [],
+                              "style": {
+                                "isStateStyle": false,
                                 "objID": "c5ad8fee-92e4-467d-9873-685f48131990",
                                 "useStyle": "default",
                                 "conditionalStyles": [],
@@ -1282,7 +1468,14 @@
                               "disabledStateType": "literal",
                               "states": "",
                               "localStyles": {
-                                "objID": "2e73462d-7a52-4d54-d486-ac5ebf1f5bec"
+                                "objID": "2e73462d-7a52-4d54-d486-ac5ebf1f5bec",
+                                "definition": {
+                                  "MAIN": {
+                                    "DEFAULT": {
+                                      "text_color": "#ECEFF0"
+                                    }
+                                  }
+                                }
                               },
                               "group": "",
                               "groupIndex": 0,
@@ -1290,80 +1483,163 @@
                               "textType": "literal",
                               "longMode": "WRAP",
                               "recolor": false,
-                              "useStaticText": true
+                              "useStaticText": true,
+                              "identifier": "tank_refill_label",
+                              "hiddenFlag": true,
+                              "hiddenInEditor": false
                             },
                             {
-                              "objID": "66ff69d6-4b73-4a11-9cd5-9ecfaadc04c3",
-                              "type": "LVGLLabelWidget",
+                              "objID": "fadb47d1-2208-45f4-bf38-62f8da0fc5d6",
+                              "type": "LVGLContainerWidget",
                               "left": 0,
                               "top": 0,
-                              "width": 40,
+                              "width": 168,
                               "height": 22,
                               "customInputs": [],
                               "customOutputs": [],
                               "style": {
-                                "objID": "8abbd14d-4d20-48c3-fe76-b565c17ed3d5",
+                                "isStateStyle": false,
+                                "objID": "f00c0d0e-59ad-438b-9d51-05540ee31e7d",
                                 "useStyle": "default",
                                 "conditionalStyles": [],
                                 "childStyles": []
                               },
                               "timeline": [],
                               "eventHandlers": [],
-                              "identifier": "tank_time",
-                              "leftUnit": "px",
-                              "topUnit": "px",
-                              "widthUnit": "content",
-                              "heightUnit": "content",
-                              "children": [],
-                              "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
-                              "hiddenFlag": false,
-                              "hiddenFlagType": "literal",
-                              "clickableFlagType": "literal",
-                              "flagScrollbarMode": "",
-                              "flagScrollDirection": "",
-                              "scrollSnapX": "",
-                              "scrollSnapY": "",
-                              "checkedStateType": "literal",
-                              "disabledStateType": "literal",
-                              "states": "",
-                              "localStyles": {
-                                "objID": "2f77ab60-2aa9-42c4-9ad1-936cd443a225"
-                              },
-                              "group": "",
-                              "groupIndex": 0,
-                              "text": "time",
-                              "textType": "literal",
-                              "longMode": "WRAP",
-                              "recolor": false,
-                              "useStaticText": true
-                            },
-                            {
-                              "objID": "7a6b4f9d-5d23-44d9-f4a2-5da41de5d45b",
-                              "type": "LVGLBarWidget",
-                              "left": 38,
-                              "top": -79,
-                              "width": 163,
-                              "height": 12,
-                              "customInputs": [],
-                              "customOutputs": [],
-                              "style": {
-                                "objID": "967c05fa-5370-40e3-fa65-bfe4eeb2e5af",
-                                "useStyle": "default",
-                                "conditionalStyles": [],
-                                "childStyles": []
-                              },
-                              "timeline": [],
-                              "eventHandlers": [],
-                              "identifier": "pause_bar",
+                              "identifier": "tank_progress_row",
                               "leftUnit": "px",
                               "topUnit": "px",
                               "widthUnit": "px",
                               "heightUnit": "px",
-                              "children": [],
+                              "children": [
+                                {
+                                  "objID": "66ff69d6-4b73-4a11-9cd5-9ecfaadc04c3",
+                                  "type": "LVGLLabelWidget",
+                                  "left": 0,
+                                  "top": 0,
+                                  "width": 70,
+                                  "height": 22,
+                                  "customInputs": [],
+                                  "customOutputs": [],
+                                  "style": {
+                                    "isStateStyle": false,
+                                    "objID": "8abbd14d-4d20-48c3-fe76-b565c17ed3d5",
+                                    "useStyle": "default",
+                                    "conditionalStyles": [],
+                                    "childStyles": []
+                                  },
+                                  "timeline": [],
+                                  "eventHandlers": [],
+                                  "identifier": "tank_time",
+                                  "leftUnit": "px",
+                                  "topUnit": "px",
+                                  "widthUnit": "content",
+                                  "heightUnit": "content",
+                                  "children": [],
+                                  "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                                  "hiddenFlag": false,
+                                  "hiddenFlagType": "literal",
+                                  "clickableFlagType": "literal",
+                                  "flagScrollbarMode": "",
+                                  "flagScrollDirection": "",
+                                  "scrollSnapX": "",
+                                  "scrollSnapY": "",
+                                  "checkedStateType": "literal",
+                                  "disabledStateType": "literal",
+                                  "states": "",
+                                  "localStyles": {
+                                    "objID": "2f77ab60-2aa9-42c4-9ad1-936cd443a225",
+                                    "definition": {
+                                      "MAIN": {
+                                        "DEFAULT": {
+                                          "text_color": "#FFFFFF"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "group": "",
+                                  "groupIndex": 0,
+                                  "text": "0:00:00",
+                                  "textType": "literal",
+                                  "longMode": "WRAP",
+                                  "recolor": false,
+                                  "useStaticText": true,
+                                  "hiddenInEditor": false
+                                },
+                                {
+                                  "objID": "7a6b4f9d-5d23-44d9-f4a2-5da41de5d45b",
+                                  "type": "LVGLBarWidget",
+                                  "left": 0,
+                                  "top": 0,
+                                  "width": 82,
+                                  "height": 8,
+                                  "customInputs": [],
+                                  "customOutputs": [],
+                                  "style": {
+                                    "isStateStyle": false,
+                                    "objID": "967c05fa-5370-40e3-fa65-bfe4eeb2e5af",
+                                    "useStyle": "default",
+                                    "conditionalStyles": [],
+                                    "childStyles": []
+                                  },
+                                  "timeline": [],
+                                  "eventHandlers": [],
+                                  "identifier": "pause_bar",
+                                  "leftUnit": "px",
+                                  "topUnit": "px",
+                                  "widthUnit": "px",
+                                  "heightUnit": "px",
+                                  "children": [],
+                                  "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                                  "hiddenFlag": false,
+                                  "hiddenFlagType": "literal",
+                                  "clickableFlag": false,
+                                  "clickableFlagType": "literal",
+                                  "flagScrollbarMode": "",
+                                  "flagScrollDirection": "",
+                                  "scrollSnapX": "",
+                                  "scrollSnapY": "",
+                                  "checkedStateType": "literal",
+                                  "disabledStateType": "literal",
+                                  "states": "",
+                                  "localStyles": {
+                                    "objID": "26702526-c51b-40b2-8c62-25866c9fa8b6",
+                                    "definition": {
+                                      "MAIN": {
+                                        "DEFAULT": {
+                                          "bg_color": "#3A2D22",
+                                          "bg_opa": 255,
+                                          "radius": 4
+                                        }
+                                      },
+                                      "INDICATOR": {
+                                        "DEFAULT": {
+                                          "bg_color": "#FF9800",
+                                          "bg_opa": 255,
+                                          "radius": 4
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "group": "",
+                                  "groupIndex": 0,
+                                  "min": 0,
+                                  "minType": "literal",
+                                  "max": 100,
+                                  "maxType": "literal",
+                                  "mode": "NORMAL",
+                                  "value": 0,
+                                  "valueType": "literal",
+                                  "previewValue": "0",
+                                  "valueStart": 0,
+                                  "valueStartType": "literal",
+                                  "previewValueStart": "0",
+                                  "enableAnimation": false
+                                }
+                              ],
                               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
-                              "hiddenFlag": true,
                               "hiddenFlagType": "literal",
-                              "clickableFlag": true,
+                              "clickableFlag": false,
                               "clickableFlagType": "literal",
                               "flagScrollbarMode": "",
                               "flagScrollDirection": "",
@@ -1373,28 +1649,37 @@
                               "disabledStateType": "literal",
                               "states": "",
                               "localStyles": {
-                                "objID": "26702526-c51b-40b2-8c62-25866c9fa8b6"
+                                "objID": "073a329e-0bea-4069-bb17-04cc27ffbe75",
+                                "definition": {
+                                  "MAIN": {
+                                    "DEFAULT": {
+                                      "layout": "FLEX",
+                                      "flex_flow": "ROW",
+                                      "flex_main_place": "CENTER",
+                                      "flex_cross_place": "CENTER",
+                                      "flex_track_place": "CENTER",
+                                      "pad_top": 0,
+                                      "pad_bottom": 0,
+                                      "pad_left": 0,
+                                      "pad_right": 0,
+                                      "pad_column": 6,
+                                      "bg_opa": 0,
+                                      "border_width": 0,
+                                      "radius": 0
+                                    }
+                                  }
+                                }
                               },
                               "group": "",
                               "groupIndex": 0,
-                              "min": 0,
-                              "minType": "literal",
-                              "max": 100,
-                              "maxType": "literal",
-                              "mode": "NORMAL",
-                              "value": 25,
-                              "valueType": "literal",
-                              "previewValue": "25",
-                              "valueStart": 0,
-                              "valueStartType": "literal",
-                              "previewValueStart": "0",
-                              "enableAnimation": false
+                              "hiddenFlag": true,
+                              "hiddenInEditor": false
                             }
                           ],
                           "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
                           "hiddenFlag": true,
                           "hiddenFlagType": "literal",
-                          "clickableFlag": true,
+                          "clickableFlag": false,
                           "clickableFlagType": "literal",
                           "flagScrollbarMode": "",
                           "flagScrollDirection": "",
@@ -1412,7 +1697,19 @@
                                   "flex_flow": "COLUMN",
                                   "flex_main_place": "CENTER",
                                   "flex_cross_place": "CENTER",
-                                  "flex_track_place": "CENTER"
+                                  "flex_track_place": "CENTER",
+                                  "pad_top": 3,
+                                  "pad_bottom": 3,
+                                  "pad_left": 6,
+                                  "pad_right": 6,
+                                  "pad_row": 2,
+                                  "bg_color": "#1A120C",
+                                  "bg_opa": 255,
+                                  "border_color": "#FF9800",
+                                  "border_width": 2,
+                                  "border_opa": 255,
+                                  "border_side": "FULL",
+                                  "radius": 12
                                 }
                               }
                             }
@@ -1465,6 +1762,7 @@
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
+                        "isStateStyle": false,
                         "objID": "c5b2bf61-f5be-4ef8-d0d9-cdc82919bd65",
                         "useStyle": "default",
                         "conditionalStyles": [],
@@ -1522,6 +1820,7 @@
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
+                        "isStateStyle": false,
                         "objID": "05295426-de74-4a5b-f92d-c64f8ce3f27e",
                         "useStyle": "default",
                         "conditionalStyles": [],
@@ -1545,6 +1844,7 @@
                           "customInputs": [],
                           "customOutputs": [],
                           "style": {
+                            "isStateStyle": false,
                             "objID": "aa35d4dc-d48e-4a35-d027-7d0428917fab",
                             "useStyle": "default",
                             "conditionalStyles": [],
@@ -1612,12 +1912,13 @@
                       "objID": "8618583c-3d74-4229-9403-99bfb9ff4a67",
                       "type": "LVGLPanelWidget",
                       "left": 579,
-                      "top": 112,
+                      "top": 121,
                       "width": 191,
-                      "height": 175,
+                      "height": 167,
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
+                        "isStateStyle": false,
                         "objID": "1e53f665-f49b-4f88-d21d-1598b1902c5a",
                         "useStyle": "default",
                         "conditionalStyles": [],
@@ -1642,6 +1943,7 @@
                           "customInputs": [],
                           "customOutputs": [],
                           "style": {
+                            "isStateStyle": false,
                             "objID": "21fbdf60-f616-4067-85f6-54158c326294",
                             "useStyle": "default",
                             "conditionalStyles": [],
@@ -1665,6 +1967,7 @@
                               "customInputs": [],
                               "customOutputs": [],
                               "style": {
+                                "isStateStyle": false,
                                 "objID": "83d7904f-b4ab-4748-f9b3-1c888ea7fa64",
                                 "useStyle": "default",
                                 "conditionalStyles": [],
@@ -1688,6 +1991,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "8afe97d5-3715-40a7-a029-bb92c5eb4708",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -1733,6 +2037,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "b27b2a8c-b68a-4940-8046-ebf86238cff5",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -1846,6 +2151,7 @@
                           "customInputs": [],
                           "customOutputs": [],
                           "style": {
+                            "isStateStyle": false,
                             "objID": "531f1eac-5c8b-451a-d19a-91f1c882addf",
                             "useStyle": "default",
                             "conditionalStyles": [],
@@ -1919,6 +2225,7 @@
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
+                        "isStateStyle": false,
                         "objID": "5c6ef852-9273-47f7-c0f8-b3b3c236b1ee",
                         "useStyle": "default",
                         "conditionalStyles": [],
@@ -1958,6 +2265,7 @@
                           "customInputs": [],
                           "customOutputs": [],
                           "style": {
+                            "isStateStyle": false,
                             "objID": "c4996345-7d7f-47ba-8c9e-c73e59056c37",
                             "useStyle": "default",
                             "conditionalStyles": [],
@@ -2041,6 +2349,7 @@
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
+                        "isStateStyle": false,
                         "objID": "c6d5870f-44c2-403c-d7fc-b8c438e31c7a",
                         "useStyle": "default",
                         "conditionalStyles": [],
@@ -2080,6 +2389,7 @@
                           "customInputs": [],
                           "customOutputs": [],
                           "style": {
+                            "isStateStyle": false,
                             "objID": "953be4a5-a861-4386-bbba-a6caf2a6fcc2",
                             "useStyle": "default",
                             "conditionalStyles": [],
@@ -2163,6 +2473,7 @@
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
+                        "isStateStyle": false,
                         "objID": "05385d88-d992-4f10-80f2-735693f33c26",
                         "useStyle": "default",
                         "conditionalStyles": [],
@@ -2195,6 +2506,7 @@
                           "customInputs": [],
                           "customOutputs": [],
                           "style": {
+                            "isStateStyle": false,
                             "objID": "05f5ac4c-88ae-4b1a-a49e-8f5f35a982f2",
                             "useStyle": "default",
                             "conditionalStyles": [],
@@ -2252,6 +2564,7 @@
                           "customInputs": [],
                           "customOutputs": [],
                           "style": {
+                            "isStateStyle": false,
                             "objID": "e584dd2e-0d46-45da-82c0-636477df697d",
                             "useStyle": "default",
                             "conditionalStyles": [],
@@ -2343,6 +2656,7 @@
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
+                        "isStateStyle": false,
                         "objID": "198100f7-f223-45f3-b180-a1fac6958da0",
                         "useStyle": "default",
                         "conditionalStyles": [],
@@ -2382,6 +2696,7 @@
                           "customInputs": [],
                           "customOutputs": [],
                           "style": {
+                            "isStateStyle": false,
                             "objID": "cda25bef-646e-4363-ff91-fb4138de0650",
                             "useStyle": "default",
                             "conditionalStyles": [],
@@ -2465,6 +2780,7 @@
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
+                        "isStateStyle": false,
                         "objID": "5663a115-0c89-4274-dac6-dc68c854a915",
                         "useStyle": "default",
                         "conditionalStyles": [],
@@ -2504,6 +2820,7 @@
                           "customInputs": [],
                           "customOutputs": [],
                           "style": {
+                            "isStateStyle": false,
                             "objID": "72140906-9a8f-4a7c-aa02-f32b170f54b8",
                             "useStyle": "default",
                             "conditionalStyles": [],
@@ -2580,13 +2897,14 @@
                     {
                       "objID": "43e82114-be81-4213-f694-83c74ec58834",
                       "type": "LVGLButtonWidget",
-                      "left": 670,
+                      "left": 640,
                       "top": 300,
-                      "width": 100,
+                      "width": 130,
                       "height": 50,
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
+                        "isStateStyle": false,
                         "objID": "11849a78-a624-4987-8d0d-1a0bb0d52108",
                         "useStyle": "default",
                         "conditionalStyles": [],
@@ -2618,6 +2936,7 @@
                           "customInputs": [],
                           "customOutputs": [],
                           "style": {
+                            "isStateStyle": false,
                             "objID": "01a35b16-1f0e-4e21-bf9b-96362af5d9fa",
                             "useStyle": "default",
                             "conditionalStyles": [],
@@ -2692,102 +3011,6 @@
                       "groupIndex": 0
                     },
                     {
-                      "objID": "e5aec57d-c8e8-4a37-935a-1d1a61905384",
-                      "type": "LVGLPanelWidget",
-                      "left": 375,
-                      "top": 133,
-                      "width": 186,
-                      "height": 128,
-                      "customInputs": [],
-                      "customOutputs": [],
-                      "style": {
-                        "objID": "867b93f1-58f8-4fa3-f089-85c5537a3bd5",
-                        "useStyle": "default",
-                        "conditionalStyles": [],
-                        "childStyles": []
-                      },
-                      "timeline": [],
-                      "eventHandlers": [],
-                      "identifier": "tank_empty",
-                      "leftUnit": "px",
-                      "topUnit": "px",
-                      "widthUnit": "px",
-                      "heightUnit": "px",
-                      "children": [
-                        {
-                          "objID": "265ecbf1-11b6-49b6-adf6-3167f1a6ce08",
-                          "type": "LVGLLabelWidget",
-                          "left": 51,
-                          "top": 31,
-                          "width": 120,
-                          "height": 22,
-                          "customInputs": [],
-                          "customOutputs": [],
-                          "style": {
-                            "objID": "b79f4336-54e5-4c56-fe63-6615af94f1df",
-                            "useStyle": "default",
-                            "conditionalStyles": [],
-                            "childStyles": []
-                          },
-                          "timeline": [],
-                          "eventHandlers": [],
-                          "leftUnit": "px",
-                          "topUnit": "px",
-                          "widthUnit": "content",
-                          "heightUnit": "content",
-                          "children": [],
-                          "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
-                          "hiddenFlagType": "literal",
-                          "clickableFlagType": "literal",
-                          "flagScrollbarMode": "",
-                          "flagScrollDirection": "",
-                          "scrollSnapX": "",
-                          "scrollSnapY": "",
-                          "checkedStateType": "literal",
-                          "disabledStateType": "literal",
-                          "states": "",
-                          "localStyles": {
-                            "objID": "ab241eb5-bc2d-4ebe-d8f3-66e929072ac0"
-                          },
-                          "group": "",
-                          "groupIndex": 0,
-                          "text": "Бак пуст!",
-                          "textType": "literal",
-                          "longMode": "WRAP",
-                          "recolor": false,
-                          "useStaticText": true
-                        }
-                      ],
-                      "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
-                      "hiddenFlag": true,
-                      "hiddenFlagType": "literal",
-                      "clickableFlag": true,
-                      "clickableFlagType": "literal",
-                      "flagScrollbarMode": "",
-                      "flagScrollDirection": "",
-                      "scrollSnapX": "",
-                      "scrollSnapY": "",
-                      "checkedStateType": "literal",
-                      "disabledStateType": "literal",
-                      "states": "",
-                      "localStyles": {
-                        "objID": "d79be633-1f4c-4719-f78b-fd3e424bfeea",
-                        "definition": {
-                          "MAIN": {
-                            "DEFAULT": {
-                              "layout": "FLEX",
-                              "flex_flow": "COLUMN",
-                              "flex_main_place": "CENTER",
-                              "flex_cross_place": "CENTER",
-                              "flex_track_place": "CENTER"
-                            }
-                          }
-                        }
-                      },
-                      "group": "",
-                      "groupIndex": 0
-                    },
-                    {
                       "objID": "a85201b1-9c66-4751-ba55-99ca22845e7f",
                       "type": "LVGLLabelWidget",
                       "left": 421,
@@ -2797,6 +3020,7 @@
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
+                        "isStateStyle": false,
                         "objID": "d5ba1740-84ab-43eb-855e-f7b45b3adad2",
                         "useStyle": "default",
                         "conditionalStyles": [],
@@ -2880,6 +3104,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "e141feab-6fa3-4884-bfd9-3a59c601dade",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -2904,6 +3129,7 @@
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
+                        "isStateStyle": false,
                         "objID": "26a716fc-0966-4758-989f-9f2c230b9c9a",
                         "useStyle": "default",
                         "conditionalStyles": [],
@@ -2911,6 +3137,7 @@
                       },
                       "timeline": [],
                       "eventHandlers": [],
+                      "identifier": "zone_selection_hint",
                       "leftUnit": "px",
                       "topUnit": "px",
                       "widthUnit": "px",
@@ -2942,8 +3169,7 @@
                       "textType": "literal",
                       "longMode": "WRAP",
                       "recolor": false,
-                      "useStaticText": true,
-                      "identifier": "zone_selection_hint"
+                      "useStaticText": true
                     },
                     {
                       "objID": "a4ac8467-2b6b-40b7-b72b-413e00290e1a",
@@ -2955,6 +3181,7 @@
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
+                        "isStateStyle": false,
                         "objID": "dad3826c-a221-4a8c-abe9-cc51bb4ee391",
                         "useStyle": "default",
                         "conditionalStyles": [],
@@ -2962,6 +3189,7 @@
                       },
                       "timeline": [],
                       "eventHandlers": [],
+                      "identifier": "zone_summary",
                       "leftUnit": "px",
                       "topUnit": "px",
                       "widthUnit": "px",
@@ -2994,8 +3222,7 @@
                       "textType": "literal",
                       "longMode": "WRAP",
                       "recolor": false,
-                      "useStaticText": true,
-                      "identifier": "zone_summary"
+                      "useStaticText": true
                     },
                     {
                       "objID": "fa855b2a-70d1-4171-834d-71c1a1c0bce7",
@@ -3007,6 +3234,7 @@
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
+                        "isStateStyle": false,
                         "objID": "0882257b-a426-42ce-8bf5-bf06a777bad6",
                         "useStyle": "default",
                         "conditionalStyles": [],
@@ -3085,6 +3313,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "8204b21e-a39e-4175-c6ab-bb7d15e7d5ef",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -3109,6 +3338,7 @@
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
+                        "isStateStyle": false,
                         "objID": "4482ed8b-032c-43a3-a25f-87a20c93238c",
                         "useStyle": "default",
                         "conditionalStyles": [],
@@ -3116,6 +3346,7 @@
                       },
                       "timeline": [],
                       "eventHandlers": [],
+                      "identifier": "zone_times_hint",
                       "leftUnit": "px",
                       "topUnit": "px",
                       "widthUnit": "px",
@@ -3147,8 +3378,7 @@
                       "textType": "literal",
                       "longMode": "WRAP",
                       "recolor": false,
-                      "useStaticText": true,
-                      "identifier": "zone_times_hint"
+                      "useStaticText": true
                     },
                     {
                       "objID": "cd662497-3ca1-4e93-aea3-8338bd1b934b",
@@ -3160,6 +3390,7 @@
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
+                        "isStateStyle": false,
                         "objID": "4470efaa-39fd-4a67-9e5b-f3fe19fbd9ef",
                         "useStyle": "default",
                         "conditionalStyles": [],
@@ -3167,6 +3398,7 @@
                       },
                       "timeline": [],
                       "eventHandlers": [],
+                      "identifier": "zone_times_summary",
                       "leftUnit": "px",
                       "topUnit": "px",
                       "widthUnit": "px",
@@ -3199,8 +3431,7 @@
                       "textType": "literal",
                       "longMode": "WRAP",
                       "recolor": false,
-                      "useStaticText": true,
-                      "identifier": "zone_times_summary"
+                      "useStaticText": true
                     },
                     {
                       "objID": "fcda366d-ca98-4e8b-8f69-e0eb2dffddeb",
@@ -3212,6 +3443,7 @@
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
+                        "isStateStyle": false,
                         "objID": "3540a25c-00a4-4c3b-9130-44a740905d56",
                         "useStyle": "default",
                         "conditionalStyles": [],
@@ -3262,6 +3494,7 @@
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
+                        "isStateStyle": false,
                         "objID": "0a0ba363-0c76-47c7-b128-53971d5d5f45",
                         "useStyle": "default",
                         "conditionalStyles": [],
@@ -3323,6 +3556,7 @@
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
+                        "isStateStyle": false,
                         "objID": "0e4fd0f9-0473-4524-dde4-931231424501",
                         "useStyle": "default",
                         "conditionalStyles": [],
@@ -3419,6 +3653,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "ac172704-4cc3-4447-838c-d143d6b13594",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -3442,6 +3677,7 @@
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
+                        "isStateStyle": false,
                         "objID": "7e5829b3-2e79-4c9e-dace-55e2577a6048",
                         "useStyle": "default",
                         "conditionalStyles": [],
@@ -3465,6 +3701,7 @@
                           "customInputs": [],
                           "customOutputs": [],
                           "style": {
+                            "isStateStyle": false,
                             "objID": "690a12b9-9ce9-4af4-ad39-ddc5266ef074",
                             "useStyle": "default",
                             "conditionalStyles": [],
@@ -3487,6 +3724,7 @@
                               "customInputs": [],
                               "customOutputs": [],
                               "style": {
+                                "isStateStyle": false,
                                 "objID": "265aca12-4157-475f-ba6f-09f40fc2e184",
                                 "useStyle": "default",
                                 "conditionalStyles": [],
@@ -3537,6 +3775,7 @@
                               "customInputs": [],
                               "customOutputs": [],
                               "style": {
+                                "isStateStyle": false,
                                 "objID": "7393ed7f-eba8-43d9-d972-d3a5fd2a56ef",
                                 "useStyle": "default",
                                 "conditionalStyles": [],
@@ -3560,6 +3799,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "d2761cd2-c517-46a7-f9ce-6b661c630740",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -3604,6 +3844,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "e7b70b9b-f51a-44d7-ed55-82890fcf0c43",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -3681,6 +3922,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "eafda548-6c87-47fd-b59d-62c5972701d7",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -3725,6 +3967,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "7f2db836-dae5-446b-c35c-547b235ca240",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -3833,6 +4076,7 @@
                           "customInputs": [],
                           "customOutputs": [],
                           "style": {
+                            "isStateStyle": false,
                             "objID": "65eb674e-8b4c-4f0c-aec3-056d4144fc14",
                             "useStyle": "default",
                             "conditionalStyles": [],
@@ -3855,6 +4099,7 @@
                               "customInputs": [],
                               "customOutputs": [],
                               "style": {
+                                "isStateStyle": false,
                                 "objID": "2048aa0a-438d-4b8d-9d69-1bdcad7fb3b5",
                                 "useStyle": "default",
                                 "conditionalStyles": [],
@@ -3905,6 +4150,7 @@
                               "customInputs": [],
                               "customOutputs": [],
                               "style": {
+                                "isStateStyle": false,
                                 "objID": "1f848900-665f-4f64-da2c-a0ee1638bc9f",
                                 "useStyle": "default",
                                 "conditionalStyles": [],
@@ -3929,6 +4175,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "dfa31869-37fe-43a4-dc00-4997d1bdcaea",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -3973,6 +4220,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "f52177a0-1c0f-4be7-b901-f035a7cac4c6",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -4053,6 +4301,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "344d7f2c-7e67-4d32-96c3-acfc6f5bfed3",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -4061,6 +4310,7 @@
                                   "hiddenInEditor": false,
                                   "timeline": [],
                                   "eventHandlers": [],
+                                  "identifier": "bl_value",
                                   "leftUnit": "px",
                                   "topUnit": "px",
                                   "widthUnit": "content",
@@ -4085,8 +4335,7 @@
                                   "textType": "literal",
                                   "longMode": "WRAP",
                                   "recolor": false,
-                                  "useStaticText": true,
-                                  "identifier": "bl_value"
+                                  "useStaticText": true
                                 },
                                 {
                                   "objID": "4dfe3eab-ff00-4ea4-d346-3dbef3005b99",
@@ -4098,6 +4347,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "af14b9d0-28ac-42f3-b94e-792659a96df4",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -4121,6 +4371,7 @@
                                       "customInputs": [],
                                       "customOutputs": [],
                                       "style": {
+                                        "isStateStyle": false,
                                         "objID": "2b8332ca-0017-4bdd-de00-74ea5f854d78",
                                         "useStyle": "default",
                                         "conditionalStyles": [],
@@ -4165,6 +4416,7 @@
                                       "customInputs": [],
                                       "customOutputs": [],
                                       "style": {
+                                        "isStateStyle": false,
                                         "objID": "09c50e19-ef6b-4bc8-c97b-4e71211adc78",
                                         "useStyle": "default",
                                         "conditionalStyles": [],
@@ -4242,6 +4494,7 @@
                                       "customInputs": [],
                                       "customOutputs": [],
                                       "style": {
+                                        "isStateStyle": false,
                                         "objID": "27152fde-d460-4cb9-a910-49b01f025ea2",
                                         "useStyle": "default",
                                         "conditionalStyles": [],
@@ -4318,6 +4571,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "589d97f1-a0f5-4db7-a66b-7f6b578b268f",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -4349,6 +4603,7 @@
                                       "customInputs": [],
                                       "customOutputs": [],
                                       "style": {
+                                        "isStateStyle": false,
                                         "objID": "cb0c951e-6cf8-4259-bd41-a0c822aa6990",
                                         "useStyle": "default",
                                         "conditionalStyles": [],
@@ -4430,6 +4685,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "943e1971-e761-460a-c88d-1a62a543d185",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -4537,6 +4793,7 @@
                           "customInputs": [],
                           "customOutputs": [],
                           "style": {
+                            "isStateStyle": false,
                             "objID": "bbf8edc1-93f0-4ad7-bcb4-f9253f0718bc",
                             "useStyle": "default",
                             "conditionalStyles": [],
@@ -4559,6 +4816,7 @@
                               "customInputs": [],
                               "customOutputs": [],
                               "style": {
+                                "isStateStyle": false,
                                 "objID": "ac466085-175e-456a-9331-db85a8b36e0e",
                                 "useStyle": "default",
                                 "conditionalStyles": [],
@@ -4609,6 +4867,7 @@
                               "customInputs": [],
                               "customOutputs": [],
                               "style": {
+                                "isStateStyle": false,
                                 "objID": "9f414108-ab90-4904-ac08-641b87b3050c",
                                 "useStyle": "default",
                                 "conditionalStyles": [],
@@ -4632,6 +4891,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "1f62a4e1-e2ab-4cfc-e9ab-a4ce16c3df51",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -4675,6 +4935,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "a44c58c6-1a8f-4c41-9022-4f858ba3123f",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -4723,6 +4984,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "b51e3476-b0d7-477a-e7a5-56b1c78766e5",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -4754,6 +5016,7 @@
                                       "customInputs": [],
                                       "customOutputs": [],
                                       "style": {
+                                        "isStateStyle": false,
                                         "objID": "fc2e9d68-d746-40fd-ec31-883273bd0be6",
                                         "useStyle": "default",
                                         "conditionalStyles": [],
@@ -4798,6 +5061,7 @@
                                       "customInputs": [],
                                       "customOutputs": [],
                                       "style": {
+                                        "isStateStyle": false,
                                         "objID": "01a8cd9e-033a-4db1-c6be-021a43d79518",
                                         "useStyle": "default",
                                         "conditionalStyles": [],
@@ -4870,6 +5134,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "eafaf033-c637-48c3-82af-429c5bbd833c",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -4977,6 +5242,7 @@
                           "customInputs": [],
                           "customOutputs": [],
                           "style": {
+                            "isStateStyle": false,
                             "objID": "54f4b11c-4b1b-479e-b743-0f1f365b8157",
                             "useStyle": "default",
                             "conditionalStyles": [],
@@ -4999,6 +5265,7 @@
                               "customInputs": [],
                               "customOutputs": [],
                               "style": {
+                                "isStateStyle": false,
                                 "objID": "537ddf96-def9-422d-9159-62023cee7010",
                                 "useStyle": "default",
                                 "conditionalStyles": [],
@@ -5049,6 +5316,7 @@
                               "customInputs": [],
                               "customOutputs": [],
                               "style": {
+                                "isStateStyle": false,
                                 "objID": "1e11ad2b-6d3b-48db-ad4a-5e9db2577524",
                                 "useStyle": "default",
                                 "conditionalStyles": [],
@@ -5071,6 +5339,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "3004f09b-1f78-40b9-ade2-da94121e4d66",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -5114,6 +5383,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "7ce200cd-88e6-4082-81d2-0e4192e1e06d",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -5129,6 +5399,7 @@
                                       "userData": 0
                                     }
                                   ],
+                                  "identifier": "pump_pct_dec_btn",
                                   "leftUnit": "px",
                                   "topUnit": "px",
                                   "widthUnit": "px",
@@ -5144,6 +5415,7 @@
                                       "customInputs": [],
                                       "customOutputs": [],
                                       "style": {
+                                        "isStateStyle": false,
                                         "objID": "05226f95-7336-4b14-f94a-c5bbed1710ef",
                                         "useStyle": "default",
                                         "conditionalStyles": [],
@@ -5213,8 +5485,7 @@
                                     }
                                   },
                                   "group": "",
-                                  "groupIndex": 0,
-                                  "identifier": "pump_pct_dec_btn"
+                                  "groupIndex": 0
                                 },
                                 {
                                   "objID": "8452498e-54d0-4122-cf9d-a8a2763b36d3",
@@ -5226,6 +5497,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "22f862d4-593c-4e29-e963-994ce3a19713",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -5277,6 +5549,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "555c8b7e-8764-4e59-a322-4a41a771ab8e",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -5292,6 +5565,7 @@
                                       "userData": 0
                                     }
                                   ],
+                                  "identifier": "pump_pct_inc_btn",
                                   "leftUnit": "px",
                                   "topUnit": "px",
                                   "widthUnit": "px",
@@ -5307,6 +5581,7 @@
                                       "customInputs": [],
                                       "customOutputs": [],
                                       "style": {
+                                        "isStateStyle": false,
                                         "objID": "943653e5-092d-4270-fac3-3642fd34c57e",
                                         "useStyle": "default",
                                         "conditionalStyles": [],
@@ -5376,8 +5651,7 @@
                                     }
                                   },
                                   "group": "",
-                                  "groupIndex": 0,
-                                  "identifier": "pump_pct_inc_btn"
+                                  "groupIndex": 0
                                 },
                                 {
                                   "objID": "5e75bbdf-ff40-4922-8c1e-9a607d600cd1",
@@ -5389,6 +5663,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "35aa0082-23a5-4355-dae4-8634712d8b78",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -5504,6 +5779,7 @@
                           "customInputs": [],
                           "customOutputs": [],
                           "style": {
+                            "isStateStyle": false,
                             "objID": "03ba1b8f-a1b9-411e-ce4c-e99763714764",
                             "useStyle": "default",
                             "conditionalStyles": [],
@@ -5526,6 +5802,7 @@
                               "customInputs": [],
                               "customOutputs": [],
                               "style": {
+                                "isStateStyle": false,
                                 "objID": "5d3bd342-1dde-4bb3-b185-d1eec16f7451",
                                 "useStyle": "default",
                                 "conditionalStyles": [],
@@ -5576,6 +5853,7 @@
                               "customInputs": [],
                               "customOutputs": [],
                               "style": {
+                                "isStateStyle": false,
                                 "objID": "7f210c38-a79f-4c7b-a5fe-8c32d2eabed3",
                                 "useStyle": "default",
                                 "conditionalStyles": [],
@@ -5599,6 +5877,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "bb6446a6-9b6c-4a1b-8856-b64a7b6f95e3",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -5630,6 +5909,7 @@
                                       "customInputs": [],
                                       "customOutputs": [],
                                       "style": {
+                                        "isStateStyle": false,
                                         "objID": "c3405796-cbd5-4a84-9d20-9e2d71142266",
                                         "useStyle": "default",
                                         "conditionalStyles": [],
@@ -5638,6 +5918,7 @@
                                       "hiddenInEditor": false,
                                       "timeline": [],
                                       "eventHandlers": [],
+                                      "identifier": "update",
                                       "leftUnit": "px",
                                       "topUnit": "px",
                                       "widthUnit": "content",
@@ -5669,8 +5950,7 @@
                                       "textType": "literal",
                                       "longMode": "WRAP",
                                       "recolor": false,
-                                      "useStaticText": true,
-                                      "identifier": "update"
+                                      "useStaticText": true
                                     }
                                   ],
                                   "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_ON_FOCUS|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -5721,6 +6001,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "612de792-dc48-480a-8356-a6aeca43a364",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -5744,6 +6025,7 @@
                                       "customInputs": [],
                                       "customOutputs": [],
                                       "style": {
+                                        "isStateStyle": false,
                                         "objID": "fc5d8012-e7e4-484b-806e-98f6079a0ccc",
                                         "useStyle": "default",
                                         "conditionalStyles": [],
@@ -5752,6 +6034,7 @@
                                       "hiddenInEditor": false,
                                       "timeline": [],
                                       "eventHandlers": [],
+                                      "identifier": "version",
                                       "leftUnit": "px",
                                       "topUnit": "px",
                                       "widthUnit": "px",
@@ -5783,8 +6066,7 @@
                                       "textType": "literal",
                                       "longMode": "WRAP",
                                       "recolor": false,
-                                      "useStaticText": true,
-                                      "identifier": "version"
+                                      "useStaticText": true
                                     },
                                     {
                                       "objID": "b977a630-d110-4413-b138-539d7cb08705",
@@ -5796,6 +6078,7 @@
                                       "customInputs": [],
                                       "customOutputs": [],
                                       "style": {
+                                        "isStateStyle": false,
                                         "objID": "9155ccbd-0e39-4f81-9925-7bc00b8c31aa",
                                         "useStyle": "default",
                                         "conditionalStyles": [],
@@ -5854,6 +6137,7 @@
                                       "customInputs": [],
                                       "customOutputs": [],
                                       "style": {
+                                        "isStateStyle": false,
                                         "objID": "dcb8ef76-3bbc-4c76-85d9-973b6dc0e87f",
                                         "useStyle": "default",
                                         "conditionalStyles": [],
@@ -5905,6 +6189,7 @@
                                       "customInputs": [],
                                       "customOutputs": [],
                                       "style": {
+                                        "isStateStyle": false,
                                         "objID": "c95d4864-7994-445f-a95f-a44fd8e77fec",
                                         "useStyle": "default",
                                         "conditionalStyles": [],
@@ -5992,6 +6277,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "2f623774-40f0-4735-9307-68fa424888b6",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -6015,6 +6301,7 @@
                                       "customInputs": [],
                                       "customOutputs": [],
                                       "style": {
+                                        "isStateStyle": false,
                                         "objID": "76745476-a10b-4d68-b00e-3e10723f58e2",
                                         "useStyle": "default",
                                         "conditionalStyles": [],
@@ -6057,6 +6344,7 @@
                                       "customInputs": [],
                                       "customOutputs": [],
                                       "style": {
+                                        "isStateStyle": false,
                                         "objID": "fb5d6b52-cfa6-45ec-92e3-5d806f666cdc",
                                         "useStyle": "default",
                                         "conditionalStyles": [],
@@ -6202,6 +6490,7 @@
                           "customInputs": [],
                           "customOutputs": [],
                           "style": {
+                            "isStateStyle": false,
                             "objID": "31d53ddf-a95e-41a7-ac71-fc74a21627b9",
                             "useStyle": "default",
                             "conditionalStyles": [],
@@ -6224,6 +6513,7 @@
                               "customInputs": [],
                               "customOutputs": [],
                               "style": {
+                                "isStateStyle": false,
                                 "objID": "d40bb16b-f141-4c5b-ae8e-1fcf10b12be2",
                                 "useStyle": "default",
                                 "conditionalStyles": [],
@@ -6274,6 +6564,7 @@
                               "customInputs": [],
                               "customOutputs": [],
                               "style": {
+                                "isStateStyle": false,
                                 "objID": "566fb513-1171-4bcb-fbee-0030fbfe4d61",
                                 "useStyle": "default",
                                 "conditionalStyles": [],
@@ -6297,6 +6588,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "aadb0b52-c27f-43ae-bde5-b5611dd8766a",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -6340,6 +6632,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "4e4cbe65-2462-4437-f818-e42b5a526b97",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -6397,6 +6690,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "b3c0423f-f6e9-4b79-a30b-200f7d4956bb",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -6428,6 +6722,7 @@
                                       "customInputs": [],
                                       "customOutputs": [],
                                       "style": {
+                                        "isStateStyle": false,
                                         "objID": "0ff66584-7bbd-4bfe-a77c-5fc5d0f9b86d",
                                         "useStyle": "default",
                                         "conditionalStyles": [],
@@ -6509,6 +6804,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "4fd6bb9d-158c-4333-f279-21dcc9615349",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -6616,6 +6912,7 @@
                           "customInputs": [],
                           "customOutputs": [],
                           "style": {
+                            "isStateStyle": false,
                             "objID": "ecd108f0-7421-4a64-80e7-31f870f24ec9",
                             "useStyle": "default",
                             "conditionalStyles": [],
@@ -6638,6 +6935,7 @@
                               "customInputs": [],
                               "customOutputs": [],
                               "style": {
+                                "isStateStyle": false,
                                 "objID": "ba3cd0af-a372-41ae-8ca9-c2a576803d86",
                                 "useStyle": "default",
                                 "conditionalStyles": [],
@@ -6688,6 +6986,7 @@
                               "customInputs": [],
                               "customOutputs": [],
                               "style": {
+                                "isStateStyle": false,
                                 "objID": "f92e77cb-a44b-4619-ac97-6b59a013a2de",
                                 "useStyle": "default",
                                 "conditionalStyles": [],
@@ -6711,6 +7010,7 @@
                                   "customInputs": [],
                                   "customOutputs": [],
                                   "style": {
+                                    "isStateStyle": false,
                                     "objID": "c2028940-18ec-4312-aadf-73d3424aae6a",
                                     "useStyle": "default",
                                     "conditionalStyles": [],
@@ -6718,6 +7018,7 @@
                                   },
                                   "timeline": [],
                                   "eventHandlers": [],
+                                  "identifier": "instruction_text",
                                   "leftUnit": "px",
                                   "topUnit": "px",
                                   "widthUnit": "px",
@@ -6750,8 +7051,7 @@
                                   "textType": "literal",
                                   "longMode": "WRAP",
                                   "recolor": false,
-                                  "useStaticText": true,
-                                  "identifier": "instruction_text"
+                                  "useStaticText": true
                                 }
                               ],
                               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -6851,6 +7151,7 @@
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
+                        "isStateStyle": false,
                         "objID": "8182b4e5-9aee-477e-f8b6-dd234a17eb2a",
                         "useStyle": "default",
                         "conditionalStyles": [],
@@ -6964,6 +7265,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "86659bb9-5ce9-48d3-e6a5-338fbed7063e",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -7039,6 +7341,7 @@
           "customInputs": [],
           "customOutputs": [],
           "style": {
+            "isStateStyle": false,
             "objID": "0820481f-7eaf-4866-9d0e-1684ce9cbab2",
             "useStyle": "default",
             "conditionalStyles": [],
@@ -7061,6 +7364,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "e7574dfc-2ceb-4941-858c-2ddd55d669a4",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -7112,6 +7416,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "fb9da6da-7f01-43b7-ab95-88788ac92d38",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -7135,6 +7440,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "ce2a29a7-ab7b-4e51-8717-20e8b722e6ee",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -7186,6 +7492,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "58d73632-23c6-4652-92a4-d173120ea8a1",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -7273,6 +7580,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "81b884aa-eb84-48bc-9364-cd3bdf165d11",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -7296,6 +7604,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "f4cad736-6c36-48e0-b308-5885a8b7e3b0",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -7347,6 +7656,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "38d89146-1802-4a17-b109-b43cc581d934",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -7434,6 +7744,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "c41f3cd5-a71a-4ffc-9ec7-9e53f8dbe714",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -7457,6 +7768,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "0d2d5d8a-7be3-4c07-9ff8-1e524530a1a6",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -7508,6 +7820,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "3cd24154-0a6c-4f54-a74e-183a29f5ce3d",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -7595,6 +7908,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "93492e1e-1ac6-49f5-b643-e58d4ec76d92",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -7618,6 +7932,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "540617a6-b56e-41f5-885f-ecc973d1072c",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -7669,6 +7984,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "383cd21a-6f18-4426-b9cd-d06e1c36738b",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -7756,6 +8072,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "515eba6f-a89a-40b0-97db-c90a9b07bc80",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -7779,6 +8096,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "c698f0e0-fdf5-4e60-930b-3e79f4575afb",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -7821,6 +8139,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "9f749a40-02ae-421e-9a52-649eb556eb8f",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -7908,6 +8227,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "aa63ff1b-0855-4c99-b2f3-a567be66604c",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -7931,6 +8251,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "fd31ad3b-d99e-4a13-aa98-248f367d7de9",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -7973,6 +8294,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "9c074705-ab51-40de-b619-7dfb77275bd2",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -8060,6 +8382,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "a1f7b42b-430d-4bd7-acbe-e49e43991e85",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -8068,6 +8391,7 @@
               "hiddenInEditor": false,
               "timeline": [],
               "eventHandlers": [],
+              "identifier": "update_display_status",
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -8099,8 +8423,7 @@
               "textType": "literal",
               "longMode": "WRAP",
               "recolor": false,
-              "useStaticText": true,
-              "identifier": "update_display_status"
+              "useStaticText": true
             },
             {
               "objID": "20fe9881-1932-4fa9-a9f2-381208493b4c",
@@ -8112,6 +8435,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "89f8b350-aa35-4ba2-9168-6df7148901a5",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -8128,6 +8452,7 @@
                   "userData": 0
                 }
               ],
+              "identifier": "update_display_back",
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -8143,6 +8468,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "67ad4bcb-2201-4259-825e-bff912b5c93e",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -8200,6 +8526,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "0a7b0201-f3fb-4243-a080-158e44957dd6",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -8279,8 +8606,7 @@
                 }
               },
               "group": "",
-              "groupIndex": 0,
-              "identifier": "update_display_back"
+              "groupIndex": 0
             }
           ],
           "widgetFlags": "CLICKABLE|PRESS_LOCK|CLICK_FOCUSABLE|GESTURE_BUBBLE|SNAPPABLE|SCROLLABLE|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER",
@@ -8330,6 +8656,7 @@
           "customInputs": [],
           "customOutputs": [],
           "style": {
+            "isStateStyle": false,
             "objID": "ea3dfcc4-c329-4564-b32e-ef2c56100d0e",
             "useStyle": "default",
             "conditionalStyles": [],
@@ -8352,6 +8679,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "7c31a7ff-102d-4c18-8e2c-f68aaffdc630",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -8403,6 +8731,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "662f64e8-edfc-4dc5-9234-2a88d910fe80",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -8454,6 +8783,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "75124718-cd18-43ff-afce-b28e3c8cf254",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -8485,6 +8815,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "4c1a75ec-bb03-4aea-b05a-f58792073fea",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -8536,6 +8867,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "0abf3a69-ad72-4a76-8a9c-46f542269329",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -8587,6 +8919,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "1549f639-ee36-432e-88ac-79908900be68",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -8638,6 +8971,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "267bff75-394d-452a-919e-d6297f975788",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -8723,6 +9057,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "c4db1789-8fb2-4ce7-b586-091edf46b6d9",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -8754,6 +9089,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "a017fb54-9374-4275-882f-4ef4b86ff1ae",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -8805,6 +9141,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "fcb25c7a-62c2-46e4-910f-2191509329b2",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -8856,6 +9193,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "fc2aca88-1c9c-4223-a667-210c66fe3c54",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -8907,6 +9245,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "aa4294b5-7c74-4c8a-9c49-4338353762cb",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -8992,6 +9331,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "b3968aa9-adb8-4b6a-9384-180b43bd6c5d",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -9008,6 +9348,7 @@
                   "userData": 0
                 }
               ],
+              "identifier": "update_selector_back",
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -9023,6 +9364,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "0280f443-5064-4b5f-b892-e04807e632f1",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -9080,6 +9422,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "1c3c8693-eaba-45a9-980a-f255e7bca497",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -9159,8 +9502,7 @@
                 }
               },
               "group": "",
-              "groupIndex": 0,
-              "identifier": "update_selector_back"
+              "groupIndex": 0
             }
           ],
           "widgetFlags": "CLICKABLE|PRESS_LOCK|CLICK_FOCUSABLE|GESTURE_BUBBLE|SNAPPABLE|SCROLLABLE|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER",
@@ -9210,6 +9552,7 @@
           "customInputs": [],
           "customOutputs": [],
           "style": {
+            "isStateStyle": false,
             "objID": "3cb49112-fe5c-4f7c-eab9-35da1c8841a2",
             "useStyle": "default",
             "conditionalStyles": [],
@@ -9232,6 +9575,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "e749fd83-108b-464f-83b0-0edd0c68b72e",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -9283,6 +9627,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "28feeccc-2989-4b40-a8f6-bfeceaf28cf6",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -9314,6 +9659,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "9cb29c38-a27c-4003-87a5-f0ba25c28b4f",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -9404,6 +9750,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "c637f7c4-d89c-434a-8c95-5b18806ad093",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -9435,6 +9782,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "c576ae2d-45b3-4748-ab7a-e7d38a8bc12e",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -9525,6 +9873,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "c26ce3db-10be-43e4-8e87-c4511b7d0cc7",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -9548,6 +9897,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "8f6d496f-4a33-4356-b524-96fafe897c14",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -9599,6 +9949,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "149ebd29-5b4d-41f3-ac72-fcdf204ea184",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -9686,6 +10037,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "73a6f7a2-2555-4bc9-827e-637ff80d1c9b",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -9709,6 +10061,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "8d7cc7de-3ed6-470e-8fac-fb6a86ec7663",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -9760,6 +10113,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "1c869065-f7de-421d-8c01-181735f881f7",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -9847,6 +10201,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "a05d124f-b307-4604-913e-bf4964b875b1",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -9870,6 +10225,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "3c7e87f2-740c-4c14-8f88-56625b5cb0ee",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -9921,6 +10277,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "e87ac473-de02-4f89-b7b3-fb3f6fe17a6f",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -10009,6 +10366,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "ee1622f4-6c3e-4609-82e0-d5096e1856c8",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -10032,6 +10390,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "f4d61b39-58a5-4c29-8a33-9d3ea7ad144c",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -10074,6 +10433,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "f0612cd1-4e65-4918-a97e-4f8f829aea65",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -10161,6 +10521,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "6afb12ba-aa61-42bf-990e-b0e17e0237a2",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -10184,6 +10545,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "25b0238d-4b02-4f8b-aeed-29beeb0f2646",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -10226,6 +10588,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "56e83d49-4f88-4de3-890d-fdba1d2bae30",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -10313,6 +10676,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "9f9d13b9-1601-4796-a2a5-a579c051a487",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -10321,6 +10685,7 @@
               "hiddenInEditor": false,
               "timeline": [],
               "eventHandlers": [],
+              "identifier": "update_relay_status",
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -10352,8 +10717,7 @@
               "textType": "literal",
               "longMode": "WRAP",
               "recolor": false,
-              "useStaticText": true,
-              "identifier": "update_relay_status"
+              "useStaticText": true
             },
             {
               "objID": "afbc7ccc-2c1a-4c6b-aa2b-7b146f5d1c75",
@@ -10365,6 +10729,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "d64020a5-fca9-4861-8889-e071db3f6603",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -10381,6 +10746,7 @@
                   "userData": 0
                 }
               ],
+              "identifier": "update_relay_back",
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -10396,6 +10762,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "fe275d62-196b-4772-96fc-a7cc0f7791d5",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -10453,6 +10820,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "79b691e9-8ace-4bbd-850d-4709b4a382d6",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -10532,8 +10900,7 @@
                 }
               },
               "group": "",
-              "groupIndex": 0,
-              "identifier": "update_relay_back"
+              "groupIndex": 0
             }
           ],
           "widgetFlags": "CLICKABLE|PRESS_LOCK|CLICK_FOCUSABLE|GESTURE_BUBBLE|SNAPPABLE|SCROLLABLE|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER",
@@ -10583,6 +10950,7 @@
           "customInputs": [],
           "customOutputs": [],
           "style": {
+            "isStateStyle": false,
             "objID": "b6e66fa7-ca44-4617-a75a-10b0265bb611",
             "useStyle": "default",
             "conditionalStyles": [],
@@ -10605,6 +10973,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "aa765f9f-bf4b-4e9f-9469-4ac9f4b90055",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -10628,6 +10997,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "e5fb1310-f936-44f5-8072-514d855347db",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -10690,6 +11060,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "4039cb86-8c34-47e8-b144-670a725bfb8e",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -10742,6 +11113,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "7aa7bcb7-caa0-4e6b-8d9a-2dfb7e37916b",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -10773,6 +11145,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "78fd0d52-e13e-43f5-9d8b-4d6f489527bb",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -10863,6 +11236,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "2b104826-16aa-41c9-b4b0-242a4cad187b",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -10879,6 +11253,7 @@
                   "userData": 0
                 }
               ],
+              "identifier": "log_back_btn",
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -10894,6 +11269,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "5eb73aa3-80b3-4932-8ff7-2d0175e16142",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -10951,6 +11327,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "1e34a40c-2a70-40a5-8931-6fe72426dc20",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -11030,8 +11407,7 @@
                 }
               },
               "group": "",
-              "groupIndex": 0,
-              "identifier": "log_back_btn"
+              "groupIndex": 0
             },
             {
               "objID": "ab91ab59-c6af-4302-8fab-7a0a96043d18",
@@ -11043,6 +11419,7 @@
               "customInputs": [],
               "customOutputs": [],
               "style": {
+                "isStateStyle": false,
                 "objID": "899e913e-f79d-432e-a6ae-60eee26fa180",
                 "useStyle": "default",
                 "conditionalStyles": [],
@@ -11051,6 +11428,7 @@
               "hiddenInEditor": false,
               "timeline": [],
               "eventHandlers": [],
+              "identifier": "log_clear_confirm",
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -11066,6 +11444,7 @@
                   "customInputs": [],
                   "customOutputs": [],
                   "style": {
+                    "isStateStyle": false,
                     "objID": "a8ce59dc-cc33-4d0e-bf91-886f60c9670c",
                     "useStyle": "default",
                     "conditionalStyles": [],
@@ -11089,6 +11468,7 @@
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
+                        "isStateStyle": false,
                         "objID": "55cb6f59-d023-4893-956d-ebf68ab6cccd",
                         "useStyle": "default",
                         "conditionalStyles": [],
@@ -11139,6 +11519,7 @@
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
+                        "isStateStyle": false,
                         "objID": "968e5c59-7956-487f-ba6f-721ec4c09dbf",
                         "useStyle": "default",
                         "conditionalStyles": [],
@@ -11190,6 +11571,7 @@
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
+                        "isStateStyle": false,
                         "objID": "d4ecc157-c8ec-4601-8018-057729105b73",
                         "useStyle": "default",
                         "conditionalStyles": [],
@@ -11220,6 +11602,7 @@
                           "customInputs": [],
                           "customOutputs": [],
                           "style": {
+                            "isStateStyle": false,
                             "objID": "d17c831c-7a54-4c29-9505-9359882f51d6",
                             "useStyle": "default",
                             "conditionalStyles": [],
@@ -11310,6 +11693,7 @@
                       "customInputs": [],
                       "customOutputs": [],
                       "style": {
+                        "isStateStyle": false,
                         "objID": "209d5c58-7919-4d6b-8d5e-da37b466ff93",
                         "useStyle": "default",
                         "conditionalStyles": [],
@@ -11340,6 +11724,7 @@
                           "customInputs": [],
                           "customOutputs": [],
                           "style": {
+                            "isStateStyle": false,
                             "objID": "7d3bb0c0-29a8-4111-98fc-bf93f3fffef6",
                             "useStyle": "default",
                             "conditionalStyles": [],
@@ -11458,6 +11843,7 @@
                 }
               ],
               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+              "hiddenFlag": true,
               "hiddenFlagType": "literal",
               "clickableFlag": true,
               "clickableFlagType": "literal",
@@ -11490,9 +11876,7 @@
                 }
               },
               "group": "",
-              "groupIndex": 0,
-              "identifier": "log_clear_confirm",
-              "hiddenFlag": true
+              "groupIndex": 0
             }
           ],
           "widgetFlags": "CLICKABLE|PRESS_LOCK|CLICK_FOCUSABLE|GESTURE_BUBBLE|SNAPPABLE|SCROLLABLE|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER",
@@ -11614,6 +11998,15 @@
       "objID": "ac24bc26-5abb-4c3d-888e-523c33704237",
       "name": "back",
       "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAASCAYAAABrXO8xAAAAyElEQVR4nLWTsQrCMBRFT23t4C5a0ElQqIM4O/pVfpz6C4J16Cyokz+gtQ69gSA1TQUfhJeX9L7TGxL4QwQarUWtI1QeAgPfRkaUABmwVN3xJZ2AEphqvascfjaxRZlED2D0jRKpQ0HlZwukwFN7a+BM5fGlfAcOqJgAuUUqHWNvm+4Bfc2bTjA2vxoAR2AF7OSzkO8NcNM3hUCXusNJtVHKZ9JAx9CN+CrxTOuxcmRBasVzkReqnRegjjzW3PvuehFc4p9eiTPe9hUlfvnb3gYAAAAASUVORK5CYII=",
+      "bpp": 32,
+      "alwaysBuild": false,
+      "lvglBinaryOutputFormat": 3,
+      "lvglDither": false
+    },
+    {
+      "objID": "0b8a6834-5304-4da0-a053-de3c3430a8b7",
+      "name": "warning",
+      "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAACWklEQVR4nL3TO2gUYRDA8f98395d7mFAsfCVQsEEG4UrgoVFrNWASgIp7IQUkibYKVnPTkExSNBLZWHjgaW1YGlhZRAM2AhWRgyJudfujMXuxku8PLDwg4WFZWZ+O98M/M9jE3gzxOpcsDrjANbA7xbjds04ASIYSg3liRnCEvZvulRidaq2SGQvsP0odxcCGlEjjyfGNCbcS9k3oTXwMkncfcaYq3BZm2jUQt0g1WiBcamhOyn7C1NBIISdWLi2WLSx+RI/V8WCPHNhiNt3L7PKzaeM2Uts+b6LDw9WbKBwwN7N+sheYRvz3ACwkGBv4RJmhuQcDwxAsFIeSnkQh9DF8gF3rU4OUAPZMaE18FJDec64LzMqTWIBr5ZEOoejg/oKwyhTUkMJt/Zyq3AJSyvOoRiSEgScQGyAJErgTj/lZsIe3VVKVLWFYvjKgNGOYK0Ng0UDw8VtlHJ/5WZmC3Ecw6N8JM9pupgZTgJ4+8mz1hKunIsg4Sg5hC7LtDnLD7rUMAFz2W1JDUWZoswwHZTkL8HBmSPK+ZMxEkA6LI5MmWO6VykGQohs16nhXAE+fPFcWigC8OZWk+qpGG2DE5QAIeIba4xwm42kUpj2Tpnu1ZklupV14Xv6rKwLOLBM2UEpc5wKN0Uw7uHFDOExA5T4TI6jRFh2WWrgAmi8T+Z3cjRCo6wXAD3KX4wwSysQwazODAc5wSqQ/3umJi9GyUsL3NYNdihwiCGEGREeij2iSInXFBii/UfXe6J0awPZ/iVVFhDafGWD61gDn+3k9jXaz8liLCSwBv43MJwXOnEWdZ8AAAAASUVORK5CYII=",
       "bpp": 32,
       "alwaysBuild": false,
       "lvglBinaryOutputFormat": 3,

@@ -35,41 +35,51 @@ static void anim_opa_cb(void *var, int32_t v)
 }
 
 /**
- * @brief Включает или выключает мигающую анимацию индикатора пустого бака.
+ * @brief Запускает или останавливает мигание значка предупреждения о пустом баке.
  * @param enable Флаг включения (true) или выключения (false) анимации.
  */
-void set_tank_empty_animation(bool enable)
+static bool tank_icon_animation_enabled = false;
+
+static void set_tank_icon_animation(bool enable)
 {
-    static bool enabled = false;
     if (enable)
     {
-        if (!enabled)
+        if (!tank_icon_animation_enabled)
         {
-            lv_obj_set_hidden(objects.tank_empty, false);
+            lv_anim_del(objects.tank_icon, NULL);
 
             lv_anim_t a;
             lv_anim_init(&a);
-            lv_anim_set_var(&a, objects.tank_empty);
+            lv_anim_set_var(&a, objects.tank_icon);
             lv_anim_set_exec_cb(&a, anim_opa_cb);
-            lv_anim_set_values(&a, LV_OPA_COVER, LV_OPA_30);       // От 100% до 30% видимости
-            lv_anim_set_duration(&a, 600);                         // 600мс затухание
-            lv_anim_set_playback_duration(&a, 600);                // 600мс возврат
-            lv_anim_set_repeat_count(&a, LV_ANIM_REPEAT_INFINITE); // Бесконечно
+            lv_anim_set_values(&a, LV_OPA_COVER, LV_OPA_40);
+            lv_anim_set_duration(&a, 600);
+            lv_anim_set_playback_duration(&a, 600);
+            lv_anim_set_repeat_count(&a, LV_ANIM_REPEAT_INFINITE);
 
             lv_anim_start(&a);
-            enabled = true;
+            tank_icon_animation_enabled = true;
         }
     }
-    else
+    else if (tank_icon_animation_enabled)
     {
-        if (enabled)
-        {
-            lv_anim_del(objects.tank_empty, NULL); // Останавливаем анимацию
-            lv_obj_set_style_opa(objects.tank_empty, LV_OPA_COVER, LV_PART_MAIN);
-            lv_obj_set_hidden(objects.tank_empty, true);
-            enabled = false;
-        }
+        lv_anim_del(objects.tank_icon, NULL);
+        lv_obj_set_style_opa(objects.tank_icon, LV_OPA_COVER, LV_PART_MAIN);
+        tank_icon_animation_enabled = false;
     }
+}
+
+/**
+ * @brief Обновляет единую карточку предупреждения о пустом баке.
+ * @param visible Показывать ли карточку.
+ * @param refilling Показывать ли строку «Наполняем бак», таймер и прогресс.
+ */
+void update_tank_card(bool visible, bool refilling)
+{
+    lv_obj_set_hidden(objects.tank, !visible);
+    lv_obj_set_hidden(objects.tank_refill_label, !(visible && refilling));
+    lv_obj_set_hidden(objects.tank_progress_row, !(visible && refilling));
+    set_tank_icon_animation(visible);
 }
 
 /**
@@ -142,8 +152,7 @@ void pump_setup()
     // Включаем внутренний подтягивающий резистор ESP32 к 3.3V
     pinMode(LIMIT_SWITCH_PIN, INPUT_PULLUP);
     tank_empty = digitalRead(LIMIT_SWITCH_PIN);
-    if (tank_empty)
-        lv_obj_set_hidden(objects.tank_empty, false);
+    update_tank_card(tank_empty, false);
 }
 
 /**
@@ -599,7 +608,7 @@ void program_pause()
 {
     if (!now_pumping)
         return;
-    lv_label_set_text(objects.pause_btn_label, " Продолжить");
+    lv_label_set_text(objects.pause_btn_label, "Продолжить");
     lv_obj_set_style_bg_color(objects.pause_btn, lv_palette_main(LV_PALETTE_ORANGE), LV_PART_MAIN);
     lv_obj_set_style_bg_color(objects.prog_bar, lv_palette_main(LV_PALETTE_ORANGE), LV_PART_INDICATOR);
     program_pause_timer = millis();
@@ -618,7 +627,7 @@ void program_resume()
 {
     if (!now_pumping)
         return;
-    lv_label_set_text(objects.pause_btn_label, " Пауза");
+    lv_label_set_text(objects.pause_btn_label, "Пауза");
     lv_obj_set_style_bg_color(objects.pause_btn, lv_color_hex(0x1A1D20), LV_PART_MAIN);
     lv_obj_remove_local_style_prop(objects.prog_bar, LV_STYLE_BG_COLOR, LV_PART_INDICATOR);
     pump_timers[current_zone] = pump_timers[current_zone] + (millis() - program_pause_timer);
@@ -655,10 +664,10 @@ bool update_tank_sensor_debounced()
 /**
  * @brief Обновление UI во время паузы (таймер).
  */
-void update_tank_pause_ui(uint32_t pause_ms, uint32_t pause_pass)
+void update_tank_pause_ui(uint32_t pause_ms, uint32_t pause_pass, bool force = false)
 {
     static uint32_t last_label_update = 0;
-    if (millis() - last_label_update < 1000)
+    if (!force && millis() - last_label_update < 1000)
         return;
     last_label_update = millis();
 
@@ -685,8 +694,9 @@ void handle_tank_pause(bool tank_is_empty)
         {
             is_paused = true;
             program_pause();
-            lv_obj_set_hidden(objects.tank, false);
-            lv_bar_set_range(objects.pause_bar, 0, (uint64_t)water_pause * MS_PER_SECOND * minutes);
+            uint32_t pause_ms = (uint64_t)water_pause * MS_PER_SECOND * minutes;
+            lv_bar_set_range(objects.pause_bar, 0, pause_ms);
+            update_tank_pause_ui(pause_ms, 0, true);
             log_add(LOG_WARN, "Бак пуст - полив на паузе");
         }
     }
@@ -699,12 +709,17 @@ void handle_tank_pause(bool tank_is_empty)
         {
             is_paused = false;
             program_resume();
-            lv_obj_set_hidden(objects.tank, true);
+            update_tank_card(false, false);
             log_add(LOG_INFO, "Бак наполнен - полив идёт");
         }
         else
+        {
+            update_tank_card(true, true);
             update_tank_pause_ui(pause_ms, pause_pass);
+        }
+        return;
     }
+    update_tank_card(tank_is_empty, false);
 }
 
 /**
@@ -719,8 +734,6 @@ void check_tank_sensor()
     // }
 
     tank_empty = update_tank_sensor_debounced();
-    set_tank_empty_animation(tank_empty);
-    // lv_obj_set_hidden(objects.tank_empty, !tank_empty);
     handle_tank_pause(tank_empty);
 }
 

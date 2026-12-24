@@ -36,6 +36,11 @@ typedef struct _objects_t {
     lv_obj_t *plant_food;
     lv_obj_t *pump;
     lv_obj_t *tank;
+    lv_obj_t *tank_title_row;
+    lv_obj_t *tank_icon;
+    lv_obj_t *tank_empty_label;
+    lv_obj_t *tank_refill_label;
+    lv_obj_t *tank_progress_row;
     lv_obj_t *tank_time;
     lv_obj_t *pause_bar;
     lv_obj_t *bars_panel;
@@ -56,7 +61,6 @@ typedef struct _objects_t {
     lv_obj_t *obj6;
     lv_obj_t *pause_btn;
     lv_obj_t *pause_btn_label;
-    lv_obj_t *tank_empty;
     lv_obj_t *debug_label;
     lv_obj_t *tab_1;
     lv_obj_t *zone_selection_hint;

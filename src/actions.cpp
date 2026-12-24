@@ -346,13 +346,13 @@ void action_stop(lv_event_t *e)
     // взведённым и автоматическая пауза при пустом баке перестанет работать.
     hand_paused = false;
     set_ui_pumping_state(false);
-    lv_obj_set_hidden(objects.tank, true);
+    update_tank_card(tank_empty, false);
     update_zone_list();
     set_zone_program_summary_visible(true);
     if (is_paused)
     {
         // Визуализация активного состояния
-        lv_label_set_text(objects.pause_btn_label, " Пауза");
+        lv_label_set_text(objects.pause_btn_label, "Пауза");
         lv_obj_set_style_bg_color(objects.pause_btn, lv_color_hex(0x1A1D20), LV_PART_MAIN);
         lv_obj_remove_local_style_prop(objects.prog_bar, LV_STYLE_BG_COLOR, LV_PART_INDICATOR);
         is_paused = !is_paused;
@@ -400,7 +400,7 @@ void action_pause_btn(lv_event_t *e)
 {
     if (tank_empty)
         return;
-    lv_obj_set_hidden(objects.tank, true);
+    update_tank_card(false, false);
     is_paused = !is_paused;
     hand_paused = is_paused;
     is_paused ? program_pause() : program_resume();

@@ -270,7 +270,9 @@ void prepare_pumping_screen(bool demo_zones, bool waiting_for_water = false)
 void prepare_tank_empty_scene()
 {
     lv_tabview_set_active(objects.tabview, 0, LV_ANIM_OFF);
-    lv_obj_set_hidden(objects.tank_empty, false);
+    lv_obj_set_hidden(objects.tank, false);
+    lv_obj_set_hidden(objects.tank_refill_label, true);
+    lv_obj_set_hidden(objects.tank_progress_row, true);
 }
 
 /**
@@ -284,12 +286,13 @@ void prepare_tank_pause_scene(bool demo_zones)
 
     prepare_pumping_screen(true, true);
 
-    lv_label_set_text(objects.pause_btn_label, " Продолжить");
+    lv_label_set_text(objects.pause_btn_label, "Продолжить");
     lv_obj_set_style_bg_color(objects.pause_btn, lv_palette_main(LV_PALETTE_ORANGE), LV_PART_MAIN);
     lv_obj_set_style_bg_color(objects.prog_bar, lv_palette_main(LV_PALETTE_ORANGE), LV_PART_INDICATOR);
 
     lv_obj_set_hidden(objects.tank, false);
-    lv_obj_set_hidden(objects.tank_empty, false);
+    lv_obj_set_hidden(objects.tank_refill_label, false);
+    lv_obj_set_hidden(objects.tank_progress_row, false);
 
     const uint32_t pause_ms = static_cast<uint32_t>(DEFAULT_WATER_PAUSE) * MS_PER_SECOND * REAL_TIME_MINUTES;
     const uint32_t pause_pass = pause_ms / 3;
@@ -301,7 +304,6 @@ void prepare_tank_pause_scene(bool demo_zones)
                           (unsigned long)(remaining_seconds % 60));
     lv_bar_set_range(objects.pause_bar, 0, pause_ms);
     lv_bar_set_value(objects.pause_bar, pause_pass, LV_ANIM_OFF);
-    lv_obj_set_hidden(objects.pause_bar, false);
 }
 
 void prepare_comm_error_scene(bool demo_zones)

@@ -22,6 +22,7 @@ void handle_messages();
 void update_bars(bool resetFlag = false);
 void update_zone_bar_styles();
 void update_progress_status(bool force = false);
+void update_tank_card(bool visible, bool refilling);
 void send_status_to_pult(struct_message_pult msg = {SYNC_WORD, 0, 0, 0, 0, 0, 0, 0, 0, 0});
 
 // Вспомогательные функции
