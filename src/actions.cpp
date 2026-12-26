@@ -11,6 +11,7 @@
 #include "log.h"
 #include "enow.h"
 #include "zone_summary.h"
+#include "zone_widgets.h"
 #include <freertos/task.h>
 #include <lgfx_user/LGFX_Sunton_ESP32-8048S070.h>
 #include <type_traits>
@@ -27,8 +28,6 @@ extern bool is_paused, tank_empty, hand_paused;
 extern void revert_display();
 extern void program_pause();
 extern void program_resume();
-extern void set_zone_program_summary_text(const char *text);
-extern void set_zone_program_summary_visible(bool visible);
 uint32_t start_time, programm_time;
 int thisH, thisM, thisS;
 
@@ -114,7 +113,7 @@ void update_zone_list()
 {
     for (int i = 0; i < PUMP_AMOUNT; i++)
     {
-        lv_obj_t *bar = lv_obj_get_child(objects.bars_panel, i);
+        lv_obj_t *card = get_zone_card(i);
         lv_obj_t *zone_button = lv_obj_get_child(objects.zone_selection, i);
         // Первый дочерний объект строки быстрого запуска показывает время
         // зоны. Оно меняется на вкладке «Настройка зон», поэтому подпись
@@ -123,7 +122,8 @@ void update_zone_list()
         if (zone_info != nullptr)
             lv_label_set_text_fmt(zone_info, "%lu мин", dw_time[i]);
 
-        lv_obj_set_hidden(bar, dw_time[i] == 0);
+        update_zone_card_time(i, dw_time[i]);
+        lv_obj_set_hidden(card, dw_time[i] == 0);
         lv_obj_set_hidden(zone_button, dw_time[i] == 0);
     }
     update_zone_summary();
@@ -141,8 +141,7 @@ void update_zone_summary()
         format_zone_summary(summary, buf, sizeof(buf), false);
         lv_label_set_text(objects.zone_times_summary, buf);
     }
-    format_zone_summary(summary, buf, sizeof(buf), true);
-    set_zone_program_summary_text(buf);
+    set_zone_program_summary(summary);
 }
 
 // Строка быстрого запуска одновременно показывает, участвует ли зона
@@ -298,14 +297,12 @@ void action_start(lv_event_t *e)
     start_time = millis();
     zoneTimer = millis();
     update_bars(true);
+    set_active_zone_card(-1);
 
     for (byte i = 0; i < PUMP_AMOUNT; i++)
     {
         pump_finished[i] = false;
-        lv_obj_t *bar = lv_obj_get_child(objects.bars_panel, i);
-        lv_bar_set_value(bar, 0, LV_ANIM_OFF);
-        lv_obj_t *bar_label = lv_obj_get_child(bar, 0);
-        lv_obj_set_style_text_color(bar_label, lv_color_hex(0xffffff), LV_PART_MAIN);
+        lv_bar_set_value(get_zone_bar(i), 0, LV_ANIM_OFF);
     }
 
     calculate_program_time();
@@ -342,6 +339,7 @@ void action_stop(lv_event_t *e)
             pump_state[i] = !SWITCH_LEVEL;
     }
     now_pumping = false;
+    set_active_zone_card(-1);
     // Остановка завершает и ручную паузу, иначе hand_paused останется
     // взведённым и автоматическая пауза при пустом баке перестанет работать.
     hand_paused = false;
@@ -580,15 +578,13 @@ void action_zone_selected(lv_event_t *e)
     if (lv_obj_is_hidden(objects.stop))
     {
         start_time = millis();
+        set_active_zone_card(-1);
         set_ui_pumping_state(true);
         lv_obj_set_hidden(objects.tab_1, false);
         sync_main_tab_buttons();
 
         for (byte i = 0; i < PUMP_AMOUNT; i++)
-        {
-            lv_obj_t *bar = lv_obj_get_child(objects.bars_panel, i);
-            lv_bar_set_value(bar, 0, LV_ANIM_OFF);
-        }
+            lv_bar_set_value(get_zone_bar(i), 0, LV_ANIM_OFF);
 
         zoneTimer = millis();
     }
@@ -599,11 +595,8 @@ void action_zone_selected(lv_event_t *e)
 
     for (byte i = 0; i < PUMP_AMOUNT; i++)
     {
-        lv_obj_t *bar = lv_obj_get_child(objects.bars_panel, i);
-        if (dw_time[i] > 0 && pump_finished[i] == false)
-            lv_obj_set_hidden(bar, false);
-        else
-            lv_obj_set_hidden(bar, true);
+        lv_obj_t *card = get_zone_card(i);
+        lv_obj_set_hidden(card, !(dw_time[i] > 0 && pump_finished[i] == false));
     }
 
     lv_bar_set_range(objects.prog_bar, 0, programm_time);

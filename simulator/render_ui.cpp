@@ -7,6 +7,7 @@
 
 #include "instruction_text.h"
 #include "zone_summary.h"
+#include "zone_widgets.h"
 #include "ui/actions.h"
 #include "ui/screens.h"
 #include "ui/ui.h"
@@ -114,9 +115,9 @@ void flush_cb(lv_display_t *disp, const lv_area_t *area, uint8_t *px_map)
 }
 
 /**
- * Adds the widgets that the firmware creates in fill_widgets(): zone bars,
- * quick-start buttons, zone time buttons and the zone legend. Static values
- * are filled in to make the preview representative.
+ * Adds the widgets that the firmware creates in fill_widgets(): zone cards,
+ * quick-start buttons, zone time buttons and the zone summary/legend. Static
+ * values are filled in to make the preview representative.
  */
 void prepare_main_screen(bool demo_zones)
 {
@@ -145,22 +146,21 @@ void prepare_main_screen(bool demo_zones)
     lv_label_set_text(objects.zone_summary, summary_buf);
     format_zone_summary(summary, summary_buf, sizeof(summary_buf), false);
     lv_label_set_text(objects.zone_times_summary, summary_buf);
-    format_zone_summary(summary, summary_buf, sizeof(summary_buf), true);
-    set_zone_program_summary_text(summary_buf);
+    set_zone_program_summary(summary);
 
     for (int i = 0; i < PUMP_AMOUNT; ++i) {
-        lv_obj_t *bar = lv_obj_get_child(objects.bars_panel, i);
+        lv_obj_t *card = get_zone_card(i);
         lv_obj_t *quick_start = lv_obj_get_child(objects.zone_selection, i);
         const bool present = dw_time[i] != 0;
 
-        lv_obj_set_hidden(bar, !present);
+        lv_obj_set_hidden(card, !present);
         lv_obj_set_hidden(quick_start, !present);
         if (!present)
             continue;
 
         for (const DemoZone &zone : DEMO_ZONES) {
             if (zone.index == i) {
-                lv_bar_set_value(bar, zone.progress, LV_ANIM_OFF);
+                lv_bar_set_value(get_zone_bar(i), zone.progress, LV_ANIM_OFF);
                 break;
             }
         }
@@ -223,8 +223,7 @@ void prepare_pumping_screen(bool demo_zones, bool waiting_for_water = false)
     char buf[128];
     format_queue_summary(summary, buf, sizeof(buf));
     lv_label_set_text(objects.zone_summary, buf);
-    format_zone_summary(summary, buf, sizeof(buf), true);
-    set_zone_program_summary_text(buf);
+    set_zone_program_summary(summary);
     set_zone_program_summary_visible(false);
 
     uint32_t program_ms = 0;
@@ -233,7 +232,6 @@ void prepare_pumping_screen(bool demo_zones, bool waiting_for_water = false)
         const uint32_t zone_ms = zone.minutes * 60u * 1000u;
         program_ms += zone_ms;
 
-        lv_obj_t *bar = lv_obj_get_child(objects.bars_panel, zone.index);
         int progress = 0;
         if (zone.index == 0) {
             progress = 100;
@@ -241,8 +239,9 @@ void prepare_pumping_screen(bool demo_zones, bool waiting_for_water = false)
         } else if (zone.index == 1) {
             progress = 40;
             elapsed_ms += zone_ms * progress / 100;
+            set_active_zone_card(zone.index);
         }
-        lv_bar_set_value(bar, progress, LV_ANIM_OFF);
+        lv_bar_set_value(get_zone_bar(zone.index), progress, LV_ANIM_OFF);
     }
 
     const uint32_t remaining_ms = program_ms > elapsed_ms ? program_ms - elapsed_ms : 0;

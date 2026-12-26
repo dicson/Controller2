@@ -9,6 +9,7 @@
 #include <freertos/queue.h>
 #include "lora.h"
 #include "auto_pumps.h"
+#include "zone_widgets.h"
 #include <lgfx_user/LGFX_Sunton_ESP32-8048S070.h>
 
 int current_zone = 255;
@@ -341,7 +342,7 @@ void update_zone_bar_styles()
 {
     for (int i = 0; i < PUMP_AMOUNT; i++)
     {
-        lv_obj_t *bar = lv_obj_get_child(objects.bars_panel, i);
+        lv_obj_t *bar = get_zone_bar(i);
         if (plant_food)
             update_zone_bar_style(bar, i);
         else
@@ -491,7 +492,8 @@ void update_bars(bool resetFlag)
         time_pass = time;
 
     // 2. Обновление UI Баров
-    lv_obj_t *bar = lv_obj_get_child(objects.bars_panel, current_zone);
+    lv_obj_t *bar = get_zone_bar(current_zone);
+    set_active_zone_card(current_zone);
 
     if (current_zone != last_zone_styled && plant_food)
     {

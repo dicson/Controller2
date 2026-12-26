@@ -5,152 +5,59 @@
 #include "styles.h"
 #include "actions.h"
 #include "lv_cpp_utils.h"
+#include "zone_summary.h"
+#include "zone_widgets.h"
 
 extern uint32_t dw_time[PUMP_AMOUNT]; // время полива грязной водой
 
-// Строка легенды цветов полосы зоны: цветовой образец и подпись.
-// Высота строки подстраивается под многострочную подпись.
-static lv_obj_t *create_zone_legend_entry(lv_obj_t *parent, uint32_t color, const char *text)
+namespace {
+
+constexpr uint32_t ZONE_PANEL_BG = 0x0C1216;
+constexpr uint32_t ZONE_PANEL_BORDER = 0x22313A;
+constexpr uint32_t ZONE_CARD_BG = 0x142026;
+constexpr uint32_t ZONE_CARD_BORDER = 0x273B46;
+constexpr uint32_t ZONE_CARD_ACTIVE_BG = 0x19303B;
+constexpr uint32_t ZONE_CARD_ACTIVE_BORDER = 0x42A5F5;
+constexpr uint32_t ZONE_CARD_TEXT_MUTED = 0x9FB3BD;
+constexpr uint32_t ZONE_CARD_EMPTY_HINT = 0x78909C;
+constexpr uint32_t ZONE_BAR_TRACK = 0x263238;
+
+constexpr int ZONE_CARD_WIDTH = 182;
+constexpr int ZONE_CARD_HEIGHT = 34;
+constexpr int ZONE_CARD_GAP_ROW = 6;
+constexpr int ZONE_CARD_GAP_COLUMN = 8;
+
+lv_obj_t *zone_cards[PUMP_AMOUNT];
+lv_obj_t *zone_bars[PUMP_AMOUNT];
+lv_obj_t *zone_time_labels[PUMP_AMOUNT];
+
+lv_obj_t *zone_program_summary = nullptr;
+lv_obj_t *zone_summary_count = nullptr;
+lv_obj_t *zone_summary_time = nullptr;
+lv_obj_t *zone_empty_hint = nullptr;
+
+int active_zone_card = -1;
+
+lv_obj_t *create_plain_container(lv_obj_t *parent)
 {
-    lv_obj_t *row = lv_obj_create(parent);
-    lv_obj_set_size(row, 190, LV_SIZE_CONTENT);
-    lv_obj_set_style_bg_opa(row, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_width(row, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_radius(row, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_shadow_width(row, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_left(row, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_right(row, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_top(row, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_bottom(row, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_layout(row, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_flow(row, LV_FLEX_FLOW_ROW, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_main_place(row, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_cross_place(row, LV_FLEX_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_column(row, 6, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_clickable(row, false);
-    lv_obj_set_scrollable(row, false);
-
-    lv_obj_t *swatch = lv_obj_create(row);
-    lv_obj_set_size(swatch, 18, 16);
-    lv_obj_set_style_bg_color(swatch, lv_color_hex(color), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_opa(swatch, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_color(swatch, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_width(swatch, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_opa(swatch, 100, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_radius(swatch, 3, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_shadow_width(swatch, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_clickable(swatch, false);
-    lv_obj_set_scrollable(swatch, false);
-
-    lv_obj_t *label = lv_label_create(row);
-    lv_obj_set_size(label, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-    lv_obj_set_style_text_color(label, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_label_set_text_static(label, text);
-    lv_obj_set_clickable(label, false);
-    lv_obj_set_scrollable(label, false);
-
-    return row;
+    lv_obj_t *obj = lv_obj_create(parent);
+    lv_obj_set_style_bg_opa(obj, LV_OPA_TRANSP, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_width(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_radius(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_width(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_all(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_clickable(obj, false);
+    lv_obj_set_scrollable(obj, false);
+    return obj;
 }
 
-static lv_obj_t *zone_program_summary = nullptr;
-
-// Обновляет блок сводки на вкладке «Программа» (создаётся ниже вместе
-// с легендой, чтобы не нарушать индексы полос зон 0..30).
-void set_zone_program_summary_text(const char *text)
-{
-    if (zone_program_summary != nullptr)
-        lv_label_set_text(zone_program_summary, text);
-}
-
-void set_zone_program_summary_visible(bool visible)
-{
-    if (zone_program_summary != nullptr)
-        lv_obj_set_hidden(zone_program_summary, !visible);
-}
-
-// Легенда размещается в свободной правой части панели,
-// чтобы не участвовать в flex-раскладке полос (индексы 0..30).
-static void create_zone_legend()
-{
-    lv_obj_t *legend = lv_obj_create(objects.bars_panel);
-    lv_obj_set_pos(legend, 370, 0);
-    lv_obj_set_size(legend, 190, LV_SIZE_CONTENT);
-    lv_obj_set_floating(legend, true);
-    lv_obj_set_style_bg_opa(legend, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_width(legend, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_radius(legend, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_shadow_width(legend, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_left(legend, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_right(legend, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_top(legend, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_bottom(legend, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_row(legend, 10, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_layout(legend, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_flow(legend, LV_FLEX_FLOW_COLUMN, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_main_place(legend, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_cross_place(legend, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_clickable(legend, false);
-    lv_obj_set_scrollable(legend, false);
-
-    lv_obj_t *title = lv_label_create(legend);
-    lv_obj_set_size(title, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-    lv_obj_set_style_text_color(title, lv_color_hex(0x9e9e9e), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_label_set_text_static(title, "Цвета полос");
-    lv_obj_set_clickable(title, false);
-    lv_obj_set_scrollable(title, false);
-
-    create_zone_legend_entry(legend, ZONE_BAR_COLOR_IDLE, "Полив");
-    create_zone_legend_entry(legend, ZONE_BAR_COLOR_DW, "Полив\nс подкормкой");
-
-    zone_program_summary = lv_label_create(legend);
-    lv_obj_set_size(zone_program_summary, 190, LV_SIZE_CONTENT);
-    lv_obj_set_style_text_color(zone_program_summary, lv_color_hex(0x2196f3), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_label_set_text_static(zone_program_summary, "Настроено 0 зон\nОбщее время:\n0 мин");
-    lv_obj_set_clickable(zone_program_summary, false);
-    lv_obj_set_scrollable(zone_program_summary, false);
-}
-
-void create_zone_bars()
-{
-    lv_obj_t *parent_obj = objects.bars_panel;
-    for (int i = 0; i < PUMP_AMOUNT; i++)
-    {
-        // bar_0
-        lv_obj_t *obj = lv_bar_create(parent_obj);
-        lv_obj_set_size(obj, 110, 19);
-        lv_obj_set_hidden(obj, true);
-        lv_obj_set_style_radius(obj, 3, LV_PART_INDICATOR);
-        lv_obj_set_style_radius(obj, 3, LV_STATE_DEFAULT);
-        lv_obj_set_style_radius(obj, 3, LV_PART_MAIN);
-
-        lv_obj_set_style_bg_color(obj, lv_color_hex(0x087343), LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_bg_opa(obj, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_text_color(obj, lv_color_hex(0x2196f3), LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_layout(obj, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_flex_track_place(obj, LV_FLEX_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_flex_main_place(obj, LV_FLEX_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_pad_bottom(obj, 2, LV_PART_MAIN | LV_STATE_DEFAULT);
-        {
-            lv_obj_t *parent_obj = obj;
-            lv_obj_t *obj = lv_label_create(parent_obj);
-            objects.obj1 = obj;
-            lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-            lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_label_set_text_fmt(obj, "ЗОНА  %d", i + 1);
-        }
-    }
-    create_zone_legend();
-}
-
-// Тёмный бейдж с номером зоны. Он одинаково выглядит в быстром запуске
-// и в настройке зон, поэтому номер не сливается с временем.
-static lv_obj_t *create_zone_number_badge(lv_obj_t *parent, int number, int y)
+lv_obj_t *create_zone_number_badge_sized(lv_obj_t *parent, int number, int x, int y, int size)
 {
     lv_obj_t *badge = lv_obj_create(parent);
-    lv_obj_set_pos(badge, 6, y);
-    lv_obj_set_size(badge, 38, 38);
+    lv_obj_set_pos(badge, x, y);
+    lv_obj_set_size(badge, size, size);
     lv_obj_set_style_bg_color(badge, lv_color_hex(0x0d3b25), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_opa(badge, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(badge, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_border_color(badge, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_border_width(badge, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_border_opa(badge, 70, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -167,6 +74,286 @@ static lv_obj_t *create_zone_number_badge(lv_obj_t *parent, int number, int y)
     lv_obj_set_style_text_color(label, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_label_set_text_fmt(label, "%d", number);
     return badge;
+}
+
+// Небольшой цветовой образец с подписью для легенды в заголовке панели.
+void create_zone_legend_entry(lv_obj_t *parent, uint32_t color, const char *text)
+{
+    lv_obj_t *entry = create_plain_container(parent);
+    lv_obj_set_size(entry, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+    lv_obj_set_style_layout(entry, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_flow(entry, LV_FLEX_FLOW_ROW, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_cross_place(entry, LV_FLEX_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_column(entry, 5, LV_PART_MAIN | LV_STATE_DEFAULT);
+
+    lv_obj_t *swatch = lv_obj_create(entry);
+    lv_obj_set_size(swatch, 12, 12);
+    lv_obj_set_style_bg_color(swatch, lv_color_hex(color), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(swatch, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_width(swatch, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_radius(swatch, 3, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_width(swatch, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_clickable(swatch, false);
+    lv_obj_set_scrollable(swatch, false);
+
+    lv_obj_t *label = lv_label_create(entry);
+    lv_obj_set_size(label, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+    lv_obj_set_style_text_color(label, lv_color_hex(ZONE_CARD_TEXT_MUTED), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_label_set_text_static(label, text);
+    lv_obj_set_clickable(label, false);
+    lv_obj_set_scrollable(label, false);
+}
+
+// Статистика в заголовке: приглушённая подпись и значение под ней.
+lv_obj_t *create_program_stat(lv_obj_t *parent, const char *caption, uint32_t value_color, lv_obj_t **value_out)
+{
+    lv_obj_t *block = create_plain_container(parent);
+    lv_obj_set_size(block, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+    lv_obj_set_style_layout(block, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_flow(block, LV_FLEX_FLOW_COLUMN, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_cross_place(block, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_row(block, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+
+    lv_obj_t *caption_label = lv_label_create(block);
+    lv_obj_set_size(caption_label, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+    lv_obj_set_style_text_color(caption_label, lv_color_hex(ZONE_CARD_TEXT_MUTED), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_label_set_text_static(caption_label, caption);
+
+    lv_obj_t *value_label = lv_label_create(block);
+    lv_obj_set_size(value_label, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+    lv_obj_set_style_text_color(value_label, lv_color_hex(value_color), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_label_set_text_static(value_label, "0");
+    *value_out = value_label;
+    return block;
+}
+
+void create_zone_program_header(lv_obj_t *parent)
+{
+    lv_obj_t *header = create_plain_container(parent);
+    lv_obj_set_width(header, LV_PCT(100));
+    lv_obj_set_height(header, 58);
+    lv_obj_set_style_pad_left(header, 16, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_right(header, 14, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_top(header, 4, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_bottom(header, 2, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_layout(header, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_flow(header, LV_FLEX_FLOW_ROW, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_main_place(header, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_cross_place(header, LV_FLEX_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_track_place(header, LV_FLEX_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_column(header, 8, LV_PART_MAIN | LV_STATE_DEFAULT);
+
+    zone_program_summary = create_plain_container(header);
+    lv_obj_set_size(zone_program_summary, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+    lv_obj_set_style_layout(zone_program_summary, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_flow(zone_program_summary, LV_FLEX_FLOW_ROW, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_main_place(zone_program_summary, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_cross_place(zone_program_summary, LV_FLEX_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_column(zone_program_summary, 24, LV_PART_MAIN | LV_STATE_DEFAULT);
+    create_program_stat(zone_program_summary, "Настроено", 0xffffff, &zone_summary_count);
+    create_program_stat(zone_program_summary, "Общее время", 0x42a5f5, &zone_summary_time);
+
+    lv_obj_t *spacer = create_plain_container(header);
+    lv_obj_set_height(spacer, 1);
+    lv_obj_set_flex_grow(spacer, 1);
+
+    lv_obj_t *legend = create_plain_container(header);
+    lv_obj_set_size(legend, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+    lv_obj_set_style_layout(legend, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_flow(legend, LV_FLEX_FLOW_ROW, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_main_place(legend, LV_FLEX_ALIGN_END, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_cross_place(legend, LV_FLEX_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_column(legend, 12, LV_PART_MAIN | LV_STATE_DEFAULT);
+    create_zone_legend_entry(legend, ZONE_BAR_COLOR_IDLE, "Полив");
+    create_zone_legend_entry(legend, ZONE_BAR_COLOR_DW, "Подкормка");
+}
+
+void create_zone_card(lv_obj_t *grid, int index)
+{
+    lv_obj_t *card = lv_obj_create(grid);
+    zone_cards[index] = card;
+    lv_obj_set_size(card, ZONE_CARD_WIDTH, ZONE_CARD_HEIGHT);
+    lv_obj_set_style_bg_color(card, lv_color_hex(ZONE_CARD_BG), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(card, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_color(card, lv_color_hex(ZONE_CARD_BORDER), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_width(card, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_opa(card, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_radius(card, 10, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_width(card, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_all(card, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_clickable(card, false);
+    lv_obj_set_scrollable(card, false);
+    lv_obj_set_hidden(card, true);
+
+    lv_obj_t *title = lv_label_create(card);
+    lv_obj_set_pos(title, 10, 1);
+    lv_obj_set_size(title, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+    lv_obj_set_style_text_color(title, lv_color_hex(0xeceff1), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_label_set_text_fmt(title, "Зона %d", index + 1);
+    lv_obj_set_clickable(title, false);
+    lv_obj_set_scrollable(title, false);
+
+    lv_obj_t *time_label = lv_label_create(card);
+    lv_obj_align(time_label, LV_ALIGN_TOP_RIGHT, -8, 1);
+    lv_obj_set_size(time_label, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+    lv_obj_set_style_text_color(time_label, lv_color_hex(ZONE_CARD_TEXT_MUTED), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_label_set_text_fmt(time_label, "%lu мин", (unsigned long)dw_time[index]);
+    zone_time_labels[index] = time_label;
+    lv_obj_set_clickable(time_label, false);
+    lv_obj_set_scrollable(time_label, false);
+
+    lv_obj_t *bar = lv_bar_create(card);
+    zone_bars[index] = bar;
+    lv_obj_set_pos(bar, 10, ZONE_CARD_HEIGHT - 8);
+    lv_obj_set_size(bar, ZONE_CARD_WIDTH - 20, 5);
+    lv_bar_set_value(bar, 0, LV_ANIM_OFF);
+    lv_obj_set_style_bg_color(bar, lv_color_hex(ZONE_BAR_TRACK), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(bar, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_radius(bar, 2, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_color(bar, lv_color_hex(ZONE_BAR_COLOR_IDLE), LV_PART_INDICATOR | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(bar, LV_OPA_COVER, LV_PART_INDICATOR | LV_STATE_DEFAULT);
+    lv_obj_set_style_radius(bar, 2, LV_PART_INDICATOR | LV_STATE_DEFAULT);
+    lv_obj_set_clickable(bar, false);
+    lv_obj_set_scrollable(bar, false);
+}
+
+} // namespace
+
+lv_obj_t *get_zone_bar(int zone)
+{
+    if (zone < 0 || zone >= PUMP_AMOUNT)
+        return nullptr;
+    return zone_bars[zone];
+}
+
+lv_obj_t *get_zone_card(int zone)
+{
+    if (zone < 0 || zone >= PUMP_AMOUNT)
+        return nullptr;
+    return zone_cards[zone];
+}
+
+void update_zone_card_time(int zone, uint32_t minutes)
+{
+    if (zone < 0 || zone >= PUMP_AMOUNT || zone_time_labels[zone] == nullptr)
+        return;
+    lv_label_set_text_fmt(zone_time_labels[zone], "%lu мин", (unsigned long)minutes);
+}
+
+void set_active_zone_card(int zone)
+{
+    if (zone == active_zone_card)
+        return;
+
+    if (active_zone_card >= 0 && active_zone_card < PUMP_AMOUNT)
+    {
+        lv_obj_t *previous = zone_cards[active_zone_card];
+        if (previous != nullptr)
+        {
+            lv_obj_set_style_bg_color(previous, lv_color_hex(ZONE_CARD_BG), LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_border_color(previous, lv_color_hex(ZONE_CARD_BORDER), LV_PART_MAIN | LV_STATE_DEFAULT);
+        }
+    }
+
+    active_zone_card = (zone >= 0 && zone < PUMP_AMOUNT) ? zone : -1;
+    if (active_zone_card >= 0 && zone_cards[active_zone_card] != nullptr)
+    {
+        lv_obj_t *current = zone_cards[active_zone_card];
+        lv_obj_set_style_bg_color(current, lv_color_hex(ZONE_CARD_ACTIVE_BG), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_border_color(current, lv_color_hex(ZONE_CARD_ACTIVE_BORDER), LV_PART_MAIN | LV_STATE_DEFAULT);
+        // При большом числе зон прокручиваем сетку к текущей зоне.
+        lv_obj_scroll_to_view(current, LV_ANIM_OFF);
+    }
+}
+
+void set_zone_program_summary(const ZoneSummary &summary)
+{
+    if (zone_summary_count != nullptr)
+    {
+        char count_buf[24];
+        format_zone_count(summary.configured, count_buf, sizeof(count_buf));
+        lv_label_set_text(zone_summary_count, count_buf);
+    }
+    if (zone_summary_time != nullptr)
+    {
+        char time_buf[32];
+        format_duration_minutes(summary.total_minutes, time_buf, sizeof(time_buf));
+        lv_label_set_text(zone_summary_time, time_buf);
+    }
+    if (zone_empty_hint != nullptr)
+        lv_obj_set_hidden(zone_empty_hint, summary.configured != 0);
+}
+
+void set_zone_program_summary_visible(bool visible)
+{
+    if (zone_program_summary != nullptr)
+        lv_obj_set_hidden(zone_program_summary, !visible);
+}
+
+void create_zone_bars()
+{
+    lv_obj_t *parent_obj = objects.bars_panel;
+
+    // Внешняя панель: заголовок со сводкой и легендой, под ним сетка карточек.
+    lv_obj_set_style_bg_color(parent_obj, lv_color_hex(ZONE_PANEL_BG), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(parent_obj, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_color(parent_obj, lv_color_hex(ZONE_PANEL_BORDER), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_width(parent_obj, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_opa(parent_obj, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_radius(parent_obj, 12, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_all(parent_obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_layout(parent_obj, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_flow(parent_obj, LV_FLEX_FLOW_COLUMN, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_main_place(parent_obj, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_cross_place(parent_obj, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_track_place(parent_obj, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_row(parent_obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_column(parent_obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_scrollable(parent_obj, false);
+
+    create_zone_program_header(parent_obj);
+
+    lv_obj_t *grid = lv_obj_create(parent_obj);
+    lv_obj_set_width(grid, LV_PCT(100));
+    lv_obj_set_flex_grow(grid, 1);
+    lv_obj_set_style_bg_opa(grid, LV_OPA_TRANSP, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_width(grid, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_radius(grid, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_width(grid, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_left(grid, 12, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_right(grid, 12, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_top(grid, 2, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_bottom(grid, 10, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_row(grid, ZONE_CARD_GAP_ROW, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_column(grid, ZONE_CARD_GAP_COLUMN, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_layout(grid, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_flow(grid, LV_FLEX_FLOW_ROW_WRAP, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_main_place(grid, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_cross_place(grid, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_track_place(grid, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_scrollable(grid, true);
+    lv_obj_set_scroll_dir(grid, LV_DIR_VER);
+    lv_obj_set_scrollbar_mode(grid, LV_SCROLLBAR_MODE_AUTO);
+
+    for (int i = 0; i < PUMP_AMOUNT; i++)
+        create_zone_card(grid, i);
+
+    zone_empty_hint = lv_label_create(parent_obj);
+    lv_obj_set_size(zone_empty_hint, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+    lv_obj_set_style_text_color(zone_empty_hint, lv_color_hex(ZONE_CARD_EMPTY_HINT), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_align(zone_empty_hint, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_line_space(zone_empty_hint, 6, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_label_set_text_static(zone_empty_hint, "Зоны не настроены\nУкажите время на вкладке\nНастройка зон");
+    lv_obj_set_floating(zone_empty_hint, true);
+    lv_obj_align(zone_empty_hint, LV_ALIGN_CENTER, 0, 18);
+    lv_obj_set_hidden(zone_empty_hint, true);
+}
+
+// Тёмный бейдж с номером зоны. Он одинаково выглядит в быстром запуске
+// и в настройке зон, поэтому номер не сливается с временем.
+static lv_obj_t *create_zone_number_badge(lv_obj_t *parent, int number, int y)
+{
+    return create_zone_number_badge_sized(parent, number, 6, y, 38);
 }
 
 void create_zone_selection()

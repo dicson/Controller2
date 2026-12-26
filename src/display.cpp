@@ -111,6 +111,16 @@ void setup_display()
     lv_init();
     lv_tick_set_cb(millis_cb);
 
+    // Основной статический пул LVGL в DRAM (LV_MEM_SIZE) почти полностью
+    // занят виджетами экранов. Добавляем запасной пул в PSRAM, чтобы
+    // хватало памяти на обновления интерфейса и временные объекты отрисовки.
+    constexpr size_t LV_PSRAM_POOL_SIZE = 256 * 1024;
+    void *lv_psram_pool = heap_caps_aligned_alloc(64, LV_PSRAM_POOL_SIZE, MALLOC_CAP_SPIRAM);
+    if (lv_psram_pool == nullptr || lv_mem_add_pool(lv_psram_pool, LV_PSRAM_POOL_SIZE) == nullptr)
+        Serial.println("Failed to add LVGL PSRAM pool!");
+    else
+        Serial.println("LVGL PSRAM pool ready.");
+
     uint32_t screenWidth = lcd.width();
     uint32_t screenHeight = lcd.height();
 
