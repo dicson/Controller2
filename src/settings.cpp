@@ -21,7 +21,7 @@ uint32_t k_dw_time = DEFAULT_K_DW_TIME; // коэффициент
 uint32_t pump_active_pct;               // процент работы насоса
 int minutes = DEFAULT_MINUTES;          // отладка
 int ROTATION = 0;                       // поворот экрана
-bool use_pult, use_pump_sensor, lora, esp_now, plant_food;
+bool use_pult, lora, esp_now, plant_food;
 extern void update_zone_list();
 
 Preferences settings;
@@ -52,7 +52,6 @@ void setup_settings()
     k_dw_time = settings.getLong("k_dw_time", DEFAULT_K_DW_TIME);
     pump_active_pct = settings.getLong("pump_active_pct", DEFAULT_PUMP_ACTIVE_PCT);
     use_pult = settings.getBool("use_pult");
-    use_pump_sensor = settings.getBool("use_pump_sensor");
     lora = settings.getBool("lora");
     esp_now = settings.getBool("esp_now", true);
     plant_food = settings.getBool("plant_food");

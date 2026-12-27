@@ -13,23 +13,19 @@
 #include "zone_summary.h"
 #include "zone_widgets.h"
 #include <freertos/task.h>
-#include <lgfx_user/LGFX_Sunton_ESP32-8048S070.h>
 #include <type_traits>
 
 #define RW_MODE false
 #define RO_MODE true
 
 extern Preferences settings;
-extern LGFX lcd;
 extern uint32_t GFX_BL_VALUE, GFX_BL_TIME;
-extern lv_obj_t *bar_list[PUMP_AMOUNT];
 extern int ROTATION;
 extern bool is_paused, tank_empty, hand_paused;
 extern void revert_display();
 extern void program_pause();
 extern void program_resume();
 uint32_t start_time, programm_time;
-int thisH, thisM, thisS;
 
 void set_tab_clickable(lv_obj_t *tabview, bool clickable)
 {
@@ -60,14 +56,6 @@ void save_setting(const char *key, T value)
     else if constexpr (std::is_same_v<T, uint32_t> || std::is_same_v<T, long>)
         settings.putLong(key, value);
     settings.end();
-}
-
-void millis_to_HMS(unsigned long ms)
-{
-    unsigned long allSeconds = ms / 1000;
-    thisH = (int)(allSeconds / 3600);      // Часы
-    thisM = (int)((allSeconds / 60) % 60); // Минуты
-    thisS = (int)(allSeconds % 60);        // Секунды
 }
 
 void set_k_buttons_visible(bool visible)
@@ -287,7 +275,6 @@ void calculate_program_time()
             programm_time += (uint64_t)dw_time[i] * MS_PER_SECOND * minutes * k_dw_time / 100;
         }
     }
-    millis_to_HMS(programm_time > 0 ? (uint32_t)programm_time : 0);
 }
 
 void action_start(lv_event_t *e)

@@ -9,7 +9,6 @@
 QueueHandle_t esp_now_queue;
 QueueHandle_t esp_now_queue_from_pult;
 QueueHandle_t esp_now_queue_to_pult;
-QueueHandle_t esp_now_queue_from_sensor;
 
 // Флаг: ESP-NOW полностью инициализирован и готов к работе
 static bool esp_now_ready = false;
@@ -54,25 +53,6 @@ void OnDataRecv(const esp_now_recv_info_t *info, const uint8_t *incomingData, in
         return;
     }
 
-    // Обработка сообщений от датчика насоса
-    if (memcmp(info->src_addr, pumpsensorAddress, 6) == 0)
-    {
-        // Игнорируем, если датчик тока запрещен в настройках
-        if (!use_pump_sensor || len != sizeof(struct_message_sensor))
-            return;
-
-        struct_message_sensor fromSensor;
-        memcpy(&fromSensor, incomingData, sizeof(fromSensor));
-        if (fromSensor.relay != 254)
-            return;
-
-        QueueSensorMessage qMsg;
-        qMsg.type = EnowMessage::PUMP_I;
-        qMsg.value = fromSensor.k_value;
-        xQueueSendFromISR(esp_now_queue_from_sensor, &qMsg, NULL);
-        return;
-    }
-
     // Пакеты от остальных узлов не обрабатываются
 }
 
@@ -99,7 +79,6 @@ void esp_now_setup()
     esp_now_queue = xQueueCreate(2, sizeof(EnowStatusMessage));
     esp_now_queue_from_pult = xQueueCreate(2, sizeof(QueuePultMessage));
     esp_now_queue_to_pult = xQueueCreate(2, sizeof(struct_message_pult));
-    esp_now_queue_from_sensor = xQueueCreate(2, sizeof(QueueSensorMessage));
 
     // Настройка устройства как Wi-Fi станции (обязательно для ESP-NOW)
     WiFi.mode(WIFI_STA);
@@ -148,13 +127,6 @@ void esp_now_setup()
     memset(&peerInfo, 0, sizeof(peerInfo));
     uint8_t broadcast_mac[6] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
     memcpy(peerInfo.peer_addr, broadcast_mac, 6);
-    peerInfo.channel = 0;
-    peerInfo.encrypt = false;
-
-    esp_now_add_peer(&peerInfo);
-    // Регистрация конкретного адреса датчика насоса
-    memset(&peerInfo, 0, sizeof(peerInfo));
-    memcpy(peerInfo.peer_addr, pumpsensorAddress, 6);
     peerInfo.channel = 0;
     peerInfo.encrypt = false;
 

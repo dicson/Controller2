@@ -10,7 +10,6 @@
 #include "lora.h"
 #include "auto_pumps.h"
 #include "zone_widgets.h"
-#include <lgfx_user/LGFX_Sunton_ESP32-8048S070.h>
 
 int current_zone = 255;
 bool pump_water_state;
@@ -18,12 +17,10 @@ bool system_error_state = false;
 bool is_paused = false;
 bool hand_paused = false;
 bool tank_empty = true;
-float pump_sensor = 0;
 uint32_t program_pause_timer;
 static uint32_t program_zones_total = 0;
 static uint32_t program_zones_done = 0;
 TaskHandle_t pultTaskHandle = NULL;
-extern LGFX lcd;
 
 void program_progress_start(uint32_t total_zones)
 {

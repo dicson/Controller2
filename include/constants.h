@@ -4,7 +4,6 @@
 constexpr int PUMP_RELAY{15};     // это реле, ведущее на насос
 constexpr int PUMP_AMOUNT{31};    // количество зон
 constexpr int SWITCH_LEVEL{0};    // реле: 1 - высокого уровня (или мосфет), 0 - низкого
-constexpr int MINIMAL_CURRENT{2}; // минимальный ток
 
 // Граница между блоками реле: зоны 0..RELAY_BLOCK_SPLIT-1 -> реле 1,
 // зоны RELAY_BLOCK_SPLIT.. -> реле 2 (со смещением на RELAY_BLOCK_SPLIT).
