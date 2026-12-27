@@ -11,39 +11,54 @@
 #include "auto_pumps.h"
 #include "zone_widgets.h"
 
-int current_zone = 255;
-bool pump_water_state;
-bool system_error_state = false;
-bool is_paused = false;
-bool hand_paused = false;
-bool tank_empty = true;
-uint32_t program_pause_timer;
-static uint32_t program_zones_total = 0;
-static uint32_t program_zones_done = 0;
-TaskHandle_t pultTaskHandle = NULL;
+// Общее состояние программы полива.
+int current_zone = 255;                  // Индекс активной зоны; 255 означает, что полив сейчас не идёт
+bool pump_water_state;                   // Состояние водяного насоса (включён/выключен)
+bool system_error_state = false;         // Авария связи с реле: логика полива остановлена
+bool is_paused = false;                  // Программа на паузе (автоматической или ручной)
+bool hand_paused = false;                // Пауза поставлена пользователем вручную
+bool tank_empty = true;                  // Результат последнего опроса датчика бака
+uint32_t program_pause_timer;            // Момент (millis), когда программа встала на паузу
+static uint32_t program_zones_total = 0; // Всего зон в текущей программе
+static uint32_t program_zones_done = 0;  // Сколько зон уже завершено
+TaskHandle_t pultTaskHandle = NULL;      // Дескриптор задачи отправки статусов на пульт
 
+/**
+ * @brief Инициализирует счётчик прогресса программы.
+ * @param total_zones Общее количество зон в программе.
+ */
 void program_progress_start(uint32_t total_zones)
 {
     program_zones_done = 0;
     program_zones_total = total_zones;
 }
 
+/**
+ * @brief Сбрасывает прогресс программы перед новым запуском.
+ */
 void program_progress_reset()
 {
     program_progress_start(0);
 }
 
+/**
+ * @brief Увеличивает общее количество зон в программе.
+ */
 void program_progress_add_zone()
 {
     ++program_zones_total;
 }
 
+/**
+ * @brief Отмечает завершение очередной зоны, не превышая общее их число.
+ */
 void program_progress_finish_zone()
 {
     if (program_zones_done < program_zones_total)
         ++program_zones_done;
 }
 
+// Предварительное объявление нужно, чтобы передать адрес задачи в xTaskCreatePinnedToCore().
 void send_message_to_pult(void *pvParameters);
 
 /**
@@ -56,12 +71,13 @@ static void anim_opa_cb(void *var, int32_t v)
     lv_obj_set_style_opa((lv_obj_t *)var, (lv_opa_t)v, LV_PART_MAIN);
 }
 
+// Флаг, что анимация мигания значка бака сейчас запущена.
+static bool tank_icon_animation_enabled = false;
+
 /**
  * @brief Запускает или останавливает мигание значка предупреждения о пустом баке.
  * @param enable Флаг включения (true) или выключения (false) анимации.
  */
-static bool tank_icon_animation_enabled = false;
-
 static void set_tank_icon_animation(bool enable)
 {
     if (enable)
@@ -103,6 +119,7 @@ void update_tank_card(bool visible, bool refilling)
     lv_obj_set_hidden(objects.tank_progress_row, !(visible && refilling));
     // При пустом баке запуск и продолжение полива недоступны.
     lv_obj_set_disabled(objects.pause_btn, tank_empty);
+    // Кнопка «Старт» также блокируется, пока программа выполняется (видна кнопка «Стоп»).
     lv_obj_set_disabled(objects.start, tank_empty || !lv_obj_is_hidden(objects.stop));
     set_tank_icon_animation(visible);
 }
@@ -163,19 +180,22 @@ void pump_off()
  */
 void pump_setup()
 {
-    // --------------------- КОНФИГУРИРУЕМ ПИНЫ ---------------------
+    // На старте все зоны считаются завершёнными, а реле — выключенными.
+    // Конкретные зоны программа пометит незавершёнными при старте полива.
     for (byte i = 0; i < PUMP_AMOUNT; i++)
-    { // пробегаем по всем помпам
+    {
         pump_finished[i] = true;
         pump_state[i] = !SWITCH_LEVEL;
     }
     update_zone_summary();
     pump_state[PUMP_RELAY] = !SWITCH_LEVEL; // выкл
 
+    // Сетевую отправку выносим в отдельную задачу, чтобы не блокировать основной цикл.
     xTaskCreatePinnedToCore(send_message_to_pult /*Функция задачи*/, "SendMessagesToPult" /* Имя*/,
                             2048 /*Размер стека*/, NULL /*Параметры*/, 1 /*Приоритет*/, &pultTaskHandle /*Дескриптор задачи*/, 0);
-    // Включаем внутренний подтягивающий резистор ESP32 к 3.3V
+    // Включаем внутренний подтягивающий резистор ESP32 к 3.3V.
     pinMode(LIMIT_SWITCH_PIN, INPUT_PULLUP);
+    // По логике update_tank_sensor_debounced() HIGH соответствует пустому баку.
     tank_empty = digitalRead(LIMIT_SWITCH_PIN);
     update_tank_card(tank_empty, false);
 }
@@ -197,16 +217,18 @@ uint32_t getDirtyWaterDurationMs(int zone)
  */
 void periodTick()
 {
+    // Ищем первую незавершённую зону с заданным временем. После включения
+    // now_pumping становится true, поэтому за один вызов стартует только одна зона.
     for (byte i = 0; i < PUMP_AMOUNT; i++)
-    {                            // пробегаем по всем помпам
-        if (dw_time[i] > 0       // если грязная вода не ноль
-            && !pump_finished[i] // если зона еще не поливалась
-            && !now_pumping)     // если никакая зона не включена
+    {
+        if (dw_time[i] > 0       // время полива зоны не ноль
+            && !pump_finished[i] // зона ещё не поливалась
+            && !now_pumping)     // никакая зона сейчас не включена
         {
-            current_zone = i;             //
-            pump_state[i] = SWITCH_LEVEL; // зона поливается в данный момент
-            pump_timers[i] = millis();    // сброс счетчика полива зоны
-            now_pumping = true;           // идет полив
+            current_zone = i;
+            pump_state[i] = SWITCH_LEVEL; // активный уровень реле: зона поливается
+            pump_timers[i] = millis();    // сброс счётчика времени полива зоны
+            now_pumping = true;           // идёт полив
             zone_on(i);
             log_addf(LOG_INFO, "Зона %d: старт", i + 1);
             update_progress_status(true);
@@ -218,36 +240,37 @@ void periodTick()
  * @brief Контролирует завершение полива зоны и переход к следующей.
  */
 void flowTick()
-{ // выключение зоны
+{
+    // Проверяем зоны, у которых истекло время полива.
     for (byte i = 0; i < PUMP_AMOUNT; i++)
     {
-        uint32_t dw_t = getDirtyWaterDurationMs(i); // пробегаем по всем помпам
-        if (dw_time[i] > 0                          // если время полива больше нуля
-            && millis() - pump_timers[i] >= dw_t    // если время полива вышло
-            && pump_state[i] == SWITCH_LEVEL)       // если зона поливается в данный момент
-        {                                           //
-            pump_state[i] = !SWITCH_LEVEL;          // зона не поливается в данный момент                                                    // выключить насос
-            zone_off(i);                            // выключить зону
-            now_pumping = false;                    // полив остановлен
-            zoneTimer = millis();                   // обнуляем таймер паузы между зонами
-            pump_finished[i] = true;                // зона помечается политой
+        uint32_t dw_t = getDirtyWaterDurationMs(i);
+        if (dw_time[i] > 0                       // время полива зоны задано
+            && millis() - pump_timers[i] >= dw_t // время полива вышло
+            && pump_state[i] == SWITCH_LEVEL)    // зона сейчас поливается
+        {
+            pump_state[i] = !SWITCH_LEVEL; // переводим реле в неактивное состояние
+            zone_off(i);
+            now_pumping = false;
+            zoneTimer = millis(); // фиксируем момент окончания зоны
+            pump_finished[i] = true;
             program_progress_finish_zone();
             update_zone_summary();
             log_addf(LOG_INFO, "Зона %d: финиш", i + 1);
 
-            // -----------------------------------------проверка на конец заданий--------------------------------------------
+            // Если больше не осталось зон с ненулевым временем, завершаем программу.
+            // Цикл доходит до последнего индекса только тогда, когда все зоны политы.
             for (byte n = 0; n < PUMP_AMOUNT; n++)
-            {                                            // пробегаем по всем помпам
-                if (!pump_finished[n] && dw_time[n] > 0) // если нашли не политую - выходим
-                    break;                               //
-                if (n == PUMP_AMOUNT - 1)                // если нет не политых
+            {
+                if (!pump_finished[n] && dw_time[n] > 0)
+                    break;
+                if (n == PUMP_AMOUNT - 1)
                 {
                     lv_bar_set_value(objects.prog_bar, programm_time, LV_ANIM_OFF);
                     update_bars();
                     action_stop(NULL);
                 }
             }
-            // ---------------------------------------------------------------------------------------------------------------
         }
     }
 }
@@ -260,12 +283,12 @@ void send_message_to_pult(void *pvParameters)
 {
     struct_message_pult message;
 
-    // Ждём стабилизации WiFi
+    // Даём WiFi и ESP-NOW время стабилизироваться после старта.
     vTaskDelay(pdMS_TO_TICKS(3000));
 
     while (true)
     {
-        // Ждем данные из очереди (блокировка до появления данных)
+        // Блокируемся на очереди: задача просыпается только при появлении нового статуса.
         if (xQueueReceive(esp_now_queue_to_pult, &message, portMAX_DELAY) == pdPASS)
         {
             if (esp_now)
@@ -286,10 +309,12 @@ void send_status_to_pult(struct_message_pult msg)
 
     if (!use_pult)
         return;
+    // Ограничиваем частоту отправки: не чаще одного сообщения в секунду.
     if (millis() - ping_timer < 1000)
         return;
 
     // Значения по умолчанию, если функция вызвана без аргументов
+    // (пустой time в сообщении служит признаком такой структуры).
     if (msg.sync == SYNC_WORD && msg.time == 0)
     {
         msg.state = false;
@@ -304,16 +329,21 @@ void send_status_to_pult(struct_message_pult msg)
 
 /**
  * @brief Настраивает 3-сегментный градиент индикатора зоны в зависимости от настроек.
+ * @param bar Индикатор зоны.
+ * @param zone Индекс зоны.
  */
 void update_zone_bar_style(lv_obj_t *bar, int zone)
 {
+    // LVGL хранит указатель на дескриптор градиента, поэтому для каждой зоны
+    // нужен свой статический объект, живущий всё время работы программы.
     static lv_grad_dsc_t bars_grads[PUMP_AMOUNT];
     lv_grad_dsc_t *grad = &bars_grads[zone];
 
     grad->dir = LV_GRAD_DIR_HOR;
     grad->stops_count = 6;
 
-    // Расчет границ сегментов в 255-масштабе LVGL
+    // Расчет границ сегментов в 255-масштабе LVGL:
+    // активная часть (работа насоса) располагается по центру индикатора.
     uint8_t active_len = (uint8_t)(255 * pump_active_pct / 100);
     uint8_t idle_len = (255 - active_len) / 2;
 
@@ -387,6 +417,10 @@ static bool has_unfinished_zones()
 
 /**
  * @brief Рассчитывает оставшееся время всей программы с учётом паузы.
+ *
+ * Суммирует длительности всех незавершённых зон и вычитает время, уже
+ * прошедшее в активной зоне. На паузе вместо текущего времени берётся
+ * момент постановки на паузу, чтобы обратный отсчёт не уменьшался.
  */
 static uint32_t get_program_remaining_ms()
 {
@@ -407,11 +441,15 @@ static uint32_t get_program_remaining_ms()
         total = elapsed >= total ? 0 : total - elapsed;
     }
 
+    // Насыщаем результат под uint32_t, чтобы не переполнить таймеры интерфейса.
     if (total > UINT32_MAX)
         total = UINT32_MAX;
     return (uint32_t)total;
 }
 
+/**
+ * @brief Форматирует длительность в строку вида Ч:ММ:СС.
+ */
 static void format_duration_ms(uint32_t duration_ms, char *buffer, size_t buffer_size)
 {
     uint32_t total_seconds = duration_ms / 1000;
@@ -422,13 +460,14 @@ static void format_duration_ms(uint32_t duration_ms, char *buffer, size_t buffer
              (unsigned long)hours, (unsigned long)minutes, (unsigned long)seconds);
 }
 
+// Единый снимок прогресса: из него одновременно обновляются шапка и строка статуса.
 struct ProgramProgressSnapshot
 {
-    ZoneProgramState state;
-    uint32_t active_position;
-    uint32_t total;
-    uint32_t remaining_minutes;
-    char status[64];
+    ZoneProgramState state;     // Состояние программы для индикатора в шапке
+    uint32_t active_position;   // Номер активной или следующей зоны (с 1)
+    uint32_t total;             // Всего зон в программе
+    uint32_t remaining_minutes; // Оставшееся время в минутах (округление вверх)
+    char status[64];            // Текстовая строка статуса
 };
 
 /**
@@ -436,8 +475,8 @@ struct ProgramProgressSnapshot
  */
 static ProgramProgressSnapshot build_program_progress_snapshot()
 {
-    const bool waiting_for_water = is_paused && !hand_paused;
-    const bool manually_paused = is_paused && hand_paused;
+    const bool waiting_for_water = is_paused && !hand_paused; // Автопауза из-за пустого бака
+    const bool manually_paused = is_paused && hand_paused;    // Пауза пользователя
     const bool has_active_zone = now_pumping && current_zone >= 0 && current_zone < PUMP_AMOUNT &&
                                  !pump_finished[current_zone];
     const uint32_t remaining_ms = get_program_remaining_ms();
@@ -446,6 +485,7 @@ static ProgramProgressSnapshot build_program_progress_snapshot()
     format_duration_ms(remaining_ms, remaining, sizeof(remaining));
 
     ProgramProgressSnapshot snapshot{};
+    // Состояние определяем по флагам паузы: ожидание воды или ручная пауза.
     if (waiting_for_water)
         snapshot.state = ZoneProgramState::WaitingForWater;
     else if (manually_paused)
@@ -453,6 +493,7 @@ static ProgramProgressSnapshot build_program_progress_snapshot()
     else
         snapshot.state = ZoneProgramState::Running;
 
+    // Пока программа не завершена, показываем следующую зону после завершённых.
     snapshot.active_position = program_zones_done < program_zones_total
                                    ? program_zones_done + 1
                                    : program_zones_total;
@@ -480,6 +521,7 @@ static ProgramProgressSnapshot build_program_progress_snapshot()
     }
     else
     {
+        // Программа запущена, но первая зона ещё не начала полив.
         strlcpy(snapshot.status, "Запуск...", sizeof(snapshot.status));
     }
 
@@ -494,9 +536,11 @@ void update_progress_status(bool force)
     static uint32_t last_status_update = 0;
     static char last_status[64] = "";
 
+    // Пока программа не запущена, кнопка «Стоп» скрыта — обновлять нечего.
     if (lv_obj_is_hidden(objects.stop))
         return;
 
+    // Плановое обновление не чаще раза в секунду; force обновляет сразу.
     if (!force && millis() - last_status_update < 1000)
         return;
     last_status_update = millis();
@@ -507,6 +551,7 @@ void update_progress_status(bool force)
                                  snapshot.total,
                                  snapshot.remaining_minutes);
 
+    // Текст метки меняем только при изменении, чтобы не вызывать лишнюю перерисовку.
     if (strcmp(snapshot.status, last_status) == 0)
         return;
     strlcpy(last_status, snapshot.status, sizeof(last_status));
@@ -515,26 +560,28 @@ void update_progress_status(bool force)
 
 /**
  * @brief Обновляет графические индикаторы (бары) зон и прогресса в UI, а также отправляет статус на пульт.
+ * @param resetFlag Сбросить запомненную зону со стилем градиента (вызывается при старте новой программы).
  */
 void update_bars(bool resetFlag)
 {
-    static int last_zone_styled = -1;
-    static uint32_t last_ui_update = 0;
+    static int last_zone_styled = -1;   // Зона, для которой градиент уже применён
+    static uint32_t last_ui_update = 0; // Момент последнего обновления интерфейса
 
-    // Если передан флаг сброса, обнуляем переменную
+    // Флаг сброса только стирает кэш стиля и не рисует кадр.
     if (resetFlag)
     {
         last_zone_styled = -1;
         return;
     }
 
-    // Ограничение частоты обновления UI (20 Гц)
+    // Ограничение частоты обновления UI (20 Гц), чтобы не перегружать отрисовку.
     if (millis() - last_ui_update < 50)
     {
         return;
     }
     last_ui_update = millis();
 
+    // Нет активной зоны или программа остановлена: обновляем только статус на пульте.
     if (current_zone >= PUMP_AMOUNT || lv_obj_is_hidden(objects.stop))
     {
         send_status_to_pult();
@@ -547,6 +594,7 @@ void update_bars(bool resetFlag)
         prog_pass = programm_time;
 
     uint32_t time = getDirtyWaterDurationMs(current_zone);
+    // Небольшой запас компенсирует шаг обновления, чтобы бар зоны успевал дойти до 100%.
     uint32_t time_pass = millis() - pump_timers[current_zone] + 50;
     if (time_pass > time)
         time_pass = time;
@@ -555,6 +603,7 @@ void update_bars(bool resetFlag)
     lv_obj_t *bar = get_zone_bar(current_zone);
     set_active_zone_card(current_zone);
 
+    // Градиент подкормки применяем один раз при смене активной зоны.
     if (current_zone != last_zone_styled && plant_food)
     {
         update_zone_bar_style(bar, current_zone);
@@ -567,6 +616,7 @@ void update_bars(bool resetFlag)
     // 3. Текстовая информация и синхронизация
     update_progress_status();
 
+    // Пакет статуса для пульта: активная зона и прогресс по зоне и программе.
     struct_message_pult message1 = {SYNC_WORD, 1, (uint8_t)pump_water_state, (uint8_t)!dryState, (int32_t)current_zone,
                                     time_pass, time, prog_pass, programm_time, k_dw_time};
     send_status_to_pult(message1);
@@ -577,17 +627,20 @@ void update_bars(bool resetFlag)
  */
 void handle_messages()
 {
+    // Неблокирующее чтение очереди результатов отправки ESP-NOW.
     EnowStatusMessage msg;
     if (xQueueReceive(esp_now_queue, &msg, 0) == pdPASS)
     {
         if (msg.status == EnowMessage::SEND_FAIL)
         {
-            // Уходим в ошибку только если не удалось достучаться до реле (игнорируем ошибки связи с пультом)
+            // Уходим в ошибку только если не удалось достучаться до реле (игнорируем ошибки связи с пультом).
             bool is_relay1 = (memcmp(msg.mac, relay1Address, 6) == 0);
             bool is_relay2 = (memcmp(msg.mac, relay2Address, 6) == 0);
 
+            // В отладочном режиме ошибки связи с реле не переводим систему в аварию.
             if ((is_relay1 || is_relay2) && minutes == REAL_TIME_MINUTES)
             {
+                // Реакцию на ошибку выполняем один раз, повторные отчёты игнорируем.
                 if (!system_error_state)
                 {
                     system_error_state = true;
@@ -601,6 +654,7 @@ void handle_messages()
         }
     }
 
+    // Команды от пульта принимаем только по ESP-NOW и при включённом пульте.
     QueuePultMessage qpMsg;
     if (xQueueReceive(esp_now_queue_from_pult, &qpMsg, 0) == pdPASS)
     {
@@ -621,9 +675,13 @@ void handle_messages()
 
 /**
  * @brief Контролирует включение и выключение насоса в зависимости от прогресса полива зоны.
+ *
+ * Насос работает только часть времени зоны (pump_active_pct), причём активная
+ * фаза расположена по центру: половина паузы до, работа, оставшаяся пауза после.
  */
 void pump_control_tick()
 {
+    // Подкормка выключена, полив не идёт или зона невалидна — насос должен быть выключен.
     if (!plant_food || !now_pumping || current_zone < 0 || current_zone >= PUMP_AMOUNT)
     {
         if (pump_water_state)
@@ -641,11 +699,13 @@ void pump_control_tick()
 
     uint32_t elapsed = millis() - pump_timers[current_zone];
 
-    // Расчет времени работы насоса на основе процента
+    // Расчет времени работы насоса на основе процента.
+    // 64-битное умножение защищает от переполнения при больших длительностях.
     uint32_t active_duration = (uint32_t)((uint64_t)total_t * pump_active_pct / 100);
     uint32_t off_duration_total = total_t - active_duration;
     uint32_t start_offset = off_duration_total / 2;
 
+    // Команду подаём только при смене состояния насоса, чтобы не спамить реле и журнал.
     if (elapsed >= start_offset && elapsed < (start_offset + active_duration))
     {
         if (!pump_water_state)
@@ -660,6 +720,9 @@ void pump_control_tick()
 
 /**
  * @brief Приостанавливает программу полива.
+ *
+ * Флаги is_paused/hand_paused выставляет вызывающий код; функция переводит
+ * оборудование и интерфейс в состояние паузы и запоминает её начало.
  */
 void program_pause()
 {
@@ -687,6 +750,8 @@ void program_resume()
     lv_label_set_text(objects.pause_btn_label, "Пауза");
     lv_obj_set_style_bg_color(objects.pause_btn, lv_color_hex(0x263238), LV_PART_MAIN);
     lv_obj_remove_local_style_prop(objects.prog_bar, LV_STYLE_BG_COLOR, LV_PART_INDICATOR);
+    // Сдвигаем отметки времени на длительность паузы, чтобы прогресс зоны
+    // и программы не учитывал время простоя.
     pump_timers[current_zone] = pump_timers[current_zone] + (millis() - program_pause_timer);
     start_time += (millis() - program_pause_timer);
     zone_on(current_zone);
@@ -720,10 +785,14 @@ bool update_tank_sensor_debounced()
 
 /**
  * @brief Обновление UI во время паузы (таймер).
+ * @param pause_ms Длительность паузы до следующей попытки продолжить полив.
+ * @param pause_pass Сколько времени паузы уже прошло.
+ * @param force Обновить UI немедленно, не дожидаясь секундного ограничения.
  */
 void update_tank_pause_ui(uint32_t pause_ms, uint32_t pause_pass, bool force = false)
 {
     static uint32_t last_label_update = 0;
+    // Обновляем таймер не чаще раза в секунду, кроме принудительного вызова.
     if (!force && millis() - last_label_update < 1000)
         return;
     last_label_update = millis();
@@ -736,6 +805,7 @@ void update_tank_pause_ui(uint32_t pause_ms, uint32_t pause_pass, bool force = f
     int S = (int)(allSeconds % 60);
     lv_label_set_text_fmt(objects.tank_time, "%d:%02d:%02d",
                           H, M, S);
+    // Прогресс-бар показывает прошедшую часть паузы.
     lv_bar_set_value(objects.pause_bar, pause_ms - remaining_ms, LV_ANIM_OFF);
 }
 
@@ -745,6 +815,8 @@ void update_tank_pause_ui(uint32_t pause_ms, uint32_t pause_pass, bool force = f
  */
 void handle_tank_pause(bool tank_is_empty)
 {
+    // Бак опустел во время активного полива — ставим автоматическую паузу.
+    // Ручную паузу не перехватываем: пользователь управляет ей сам.
     if (tank_is_empty)
     {
         if (now_pumping && !is_paused && !hand_paused)
@@ -757,6 +829,8 @@ void handle_tank_pause(bool tank_is_empty)
             log_add(LOG_WARN, "Бак пуст - полив на паузе");
         }
     }
+
+    // Автоматическая пауза из-за бака: ждём истечения water_pause и наполнения бака.
     if (is_paused && !hand_paused)
     {
         uint32_t pause_ms = (uint64_t)water_pause * MS_PER_SECOND * minutes;
@@ -771,11 +845,14 @@ void handle_tank_pause(bool tank_is_empty)
         }
         else
         {
+            // Пауза ещё идёт или бак всё ещё пуст: показываем обратный отсчёт.
             update_tank_card(true, true);
             update_tank_pause_ui(pause_ms, pause_pass);
         }
         return;
     }
+
+    // Программа не на автопаузе — просто показываем карточку по состоянию бака.
     update_tank_card(tank_is_empty, false);
 }
 
@@ -796,21 +873,30 @@ void check_tank_sensor()
 
 /**
  * @brief Основной цикл управления помпами. Выполняет логику полива, обновление UI и обработку сообщений.
+ *
+ * Вызывается из main loop. На паузе логика полива пропускается, но опрос
+ * бака и обработка сообщений с пульта продолжают работать, чтобы вовремя
+ * возобновить программу или остановить её.
  */
 void pump_loop()
 {
     if (system_error_state)
     {
-        // В состоянии ошибки разрешены только обновления интерфейса или критические проверки, логика насоса отключена
+        // В аварийном состоянии управление поливом полностью отключено;
+        // интерфейс продолжает обслуживаться в loop_display().
         return;
     }
     if (!is_paused)
     {
+        // Порядок важен: сначала выбираем/завершаем зону, затем управляем
+        // насосом подкормки и обновляем прогресс в UI.
         periodTick();
         flowTick();
         pump_control_tick();
         update_bars();
     }
+    // Состояние бака проверяем всегда — это источник автоматической паузы и возобновления.
     check_tank_sensor();
+    // Обрабатываем ошибки ESP-NOW и команды с пульта в конце итерации.
     handle_messages();
 }
