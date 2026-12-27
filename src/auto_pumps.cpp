@@ -223,7 +223,8 @@ void periodTick()
     {
         if (dw_time[i] > 0       // время полива зоны не ноль
             && !pump_finished[i] // зона ещё не поливалась
-            && !now_pumping)     // никакая зона сейчас не включена
+            && !now_pumping      // никакая зона сейчас не включена
+            && !tank_empty)      // пустой бак — старт запрещён
         {
             current_zone = i;
             pump_state[i] = SWITCH_LEVEL; // активный уровень реле: зона поливается
@@ -723,16 +724,17 @@ void pump_control_tick()
  *
  * Флаги is_paused/hand_paused выставляет вызывающий код; функция переводит
  * оборудование и интерфейс в состояние паузы и запоминает её начало.
+ * Если активной зоны нет (пауза между зонами), зону не выключаем:
+ * после возобновления следующую зону запустит periodTick().
  */
 void program_pause()
 {
-    if (!now_pumping)
-        return;
     lv_label_set_text(objects.pause_btn_label, "Продолжить");
     lv_obj_set_style_bg_color(objects.pause_btn, lv_palette_main(LV_PALETTE_ORANGE), LV_PART_MAIN);
     lv_obj_set_style_bg_color(objects.prog_bar, lv_palette_main(LV_PALETTE_ORANGE), LV_PART_INDICATOR);
     program_pause_timer = millis();
-    zone_off(current_zone);
+    if (now_pumping)
+        zone_off(current_zone);
     // Насос выключаем только если он реально работает, иначе не шлём лишнюю
     // команду и не пишем в журнал «подкормка стоп» при обычной паузе.
     if (pump_water_state)
@@ -745,16 +747,18 @@ void program_pause()
  */
 void program_resume()
 {
-    if (!now_pumping)
-        return;
     lv_label_set_text(objects.pause_btn_label, "Пауза");
     lv_obj_set_style_bg_color(objects.pause_btn, lv_color_hex(0x263238), LV_PART_MAIN);
     lv_obj_remove_local_style_prop(objects.prog_bar, LV_STYLE_BG_COLOR, LV_PART_INDICATOR);
     // Сдвигаем отметки времени на длительность паузы, чтобы прогресс зоны
     // и программы не учитывал время простоя.
-    pump_timers[current_zone] = pump_timers[current_zone] + (millis() - program_pause_timer);
-    start_time += (millis() - program_pause_timer);
-    zone_on(current_zone);
+    const uint32_t pause_duration = millis() - program_pause_timer;
+    start_time += pause_duration;
+    if (now_pumping)
+    {
+        pump_timers[current_zone] += pause_duration;
+        zone_on(current_zone);
+    }
     update_progress_status(true);
 }
 
@@ -815,11 +819,13 @@ void update_tank_pause_ui(uint32_t pause_ms, uint32_t pause_pass, bool force = f
  */
 void handle_tank_pause(bool tank_is_empty)
 {
-    // Бак опустел во время активного полива — ставим автоматическую паузу.
-    // Ручную паузу не перехватываем: пользователь управляет ей сам.
+    // Бак опустел при запущенной программе (в том числе между зонами) —
+    // ставим автоматическую паузу. Ручную паузу не перехватываем.
     if (tank_is_empty)
     {
-        if (now_pumping && !is_paused && !hand_paused)
+        // Кнопка «Стоп» видна всё время выполнения программы, в том числе
+        // в промежутке между зонами, поэтому по ней определяем запуск.
+        if (!is_paused && !hand_paused && !lv_obj_is_hidden(objects.stop))
         {
             is_paused = true;
             program_pause();
@@ -886,6 +892,9 @@ void pump_loop()
         // интерфейс продолжает обслуживаться в loop_display().
         return;
     }
+    // Состояние бака проверяем до выбора следующей зоны: при пустом баке
+    // автоматическая пауза должна сработать раньше periodTick().
+    check_tank_sensor();
     if (!is_paused)
     {
         // Порядок важен: сначала выбираем/завершаем зону, затем управляем
@@ -895,8 +904,6 @@ void pump_loop()
         pump_control_tick();
         update_bars();
     }
-    // Состояние бака проверяем всегда — это источник автоматической паузы и возобновления.
-    check_tank_sensor();
     // Обрабатываем ошибки ESP-NOW и команды с пульта в конце итерации.
     handle_messages();
 }
