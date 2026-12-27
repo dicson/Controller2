@@ -63,6 +63,13 @@ inline void format_duration_minutes(uint32_t minutes, char *buffer, size_t size)
         snprintf(buffer, size, "%lu ч %lu мин", (unsigned long)hours, (unsigned long)remaining);
 }
 
+// Остаток программы в минутах для шапки: округляем вверх,
+// чтобы 0:00:01 отображалась как 1 мин, а не 0 мин.
+inline uint32_t remaining_minutes_ceil(uint32_t remaining_ms)
+{
+    return (remaining_ms + 59999u) / 60000u;
+}
+
 inline void format_configured_zones(uint32_t count, char *buffer, size_t size)
 {
     const uint32_t mod10 = count % 10;

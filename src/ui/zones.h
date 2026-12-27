@@ -31,7 +31,6 @@ lv_obj_t *zone_cards[PUMP_AMOUNT];
 lv_obj_t *zone_bars[PUMP_AMOUNT];
 lv_obj_t *zone_time_labels[PUMP_AMOUNT];
 
-lv_obj_t *zone_program_summary = nullptr;
 lv_obj_t *zone_summary_count_caption = nullptr;
 lv_obj_t *zone_summary_time_caption = nullptr;
 lv_obj_t *zone_summary_count = nullptr;
@@ -113,12 +112,16 @@ void create_zone_legend_entry(lv_obj_t *parent, uint32_t color, const char *text
     lv_obj_set_scrollable(label, false);
 }
 
+struct ProgramStatLabels
+{
+    lv_obj_t *caption;
+    lv_obj_t *value;
+};
+
 // Статистика в заголовке: приглушённая подпись и значение под ней.
-lv_obj_t *create_program_stat(lv_obj_t *parent,
-                              const char *caption,
-                              uint32_t value_color,
-                              lv_obj_t **caption_out,
-                              lv_obj_t **value_out)
+ProgramStatLabels create_program_stat(lv_obj_t *parent,
+                                      const char *caption,
+                                      uint32_t value_color)
 {
     lv_obj_t *block = create_plain_container(parent);
     lv_obj_set_size(block, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
@@ -131,14 +134,13 @@ lv_obj_t *create_program_stat(lv_obj_t *parent,
     lv_obj_set_size(caption_label, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
     lv_obj_set_style_text_color(caption_label, lv_color_hex(ZONE_CARD_TEXT_MUTED), LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_label_set_text_static(caption_label, caption);
-    *caption_out = caption_label;
 
     lv_obj_t *value_label = lv_label_create(block);
     lv_obj_set_size(value_label, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
     lv_obj_set_style_text_color(value_label, lv_color_hex(value_color), LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_label_set_text_static(value_label, "0");
-    *value_out = value_label;
-    return block;
+
+    return {caption_label, value_label};
 }
 
 const char *program_state_caption(ZoneProgramState state)
@@ -155,27 +157,23 @@ const char *program_state_caption(ZoneProgramState state)
     }
 }
 
-void render_zone_program_header()
+void render_running_program_header()
 {
-    if (zone_summary_count == nullptr || zone_summary_time == nullptr)
-        return;
+    lv_label_set_text_static(zone_summary_count_caption, program_state_caption(zone_program_state));
+    char position_buf[24];
+    snprintf(position_buf, sizeof(position_buf), "%lu из %lu",
+             (unsigned long)zone_progress_position,
+             (unsigned long)zone_progress_total);
+    lv_label_set_text(zone_summary_count, position_buf);
 
-    if (zone_program_running)
-    {
-        lv_label_set_text_static(zone_summary_count_caption, program_state_caption(zone_program_state));
-        char position_buf[24];
-        snprintf(position_buf, sizeof(position_buf), "%lu из %lu",
-                 (unsigned long)zone_progress_position,
-                 (unsigned long)zone_progress_total);
-        lv_label_set_text(zone_summary_count, position_buf);
+    lv_label_set_text_static(zone_summary_time_caption, "Осталось");
+    char remaining_buf[32];
+    format_duration_minutes(zone_progress_remaining_minutes, remaining_buf, sizeof(remaining_buf));
+    lv_label_set_text(zone_summary_time, remaining_buf);
+}
 
-        lv_label_set_text_static(zone_summary_time_caption, "Осталось");
-        char remaining_buf[32];
-        format_duration_minutes(zone_progress_remaining_minutes, remaining_buf, sizeof(remaining_buf));
-        lv_label_set_text(zone_summary_time, remaining_buf);
-        return;
-    }
-
+void render_idle_program_header()
+{
     lv_label_set_text_static(zone_summary_count_caption, "Настроено");
     char count_buf[24];
     format_zone_count(zone_summary_cache.configured, count_buf, sizeof(count_buf));
@@ -185,6 +183,17 @@ void render_zone_program_header()
     char time_buf[32];
     format_duration_minutes(zone_summary_cache.total_minutes, time_buf, sizeof(time_buf));
     lv_label_set_text(zone_summary_time, time_buf);
+}
+
+void render_zone_program_header()
+{
+    if (zone_summary_count == nullptr || zone_summary_time == nullptr)
+        return;
+
+    if (zone_program_running)
+        render_running_program_header();
+    else
+        render_idle_program_header();
 }
 
 void create_zone_program_header(lv_obj_t *parent)
@@ -203,17 +212,21 @@ void create_zone_program_header(lv_obj_t *parent)
     lv_obj_set_style_flex_track_place(header, LV_FLEX_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_pad_column(header, 8, LV_PART_MAIN | LV_STATE_DEFAULT);
 
-    zone_program_summary = create_plain_container(header);
-    lv_obj_set_size(zone_program_summary, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-    lv_obj_set_style_layout(zone_program_summary, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_flow(zone_program_summary, LV_FLEX_FLOW_ROW, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_main_place(zone_program_summary, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_cross_place(zone_program_summary, LV_FLEX_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_column(zone_program_summary, 24, LV_PART_MAIN | LV_STATE_DEFAULT);
-    create_program_stat(zone_program_summary, "Настроено", 0xffffff,
-                        &zone_summary_count_caption, &zone_summary_count);
-    create_program_stat(zone_program_summary, "Общее время", 0x42a5f5,
-                        &zone_summary_time_caption, &zone_summary_time);
+    lv_obj_t *program_summary = create_plain_container(header);
+    lv_obj_set_size(program_summary, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+    lv_obj_set_style_layout(program_summary, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_flow(program_summary, LV_FLEX_FLOW_ROW, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_main_place(program_summary, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_flex_cross_place(program_summary, LV_FLEX_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_pad_column(program_summary, 24, LV_PART_MAIN | LV_STATE_DEFAULT);
+    const ProgramStatLabels count_labels =
+        create_program_stat(program_summary, "Настроено", 0xffffff);
+    zone_summary_count_caption = count_labels.caption;
+    zone_summary_count = count_labels.value;
+    const ProgramStatLabels time_labels =
+        create_program_stat(program_summary, "Общее время", 0x42a5f5);
+    zone_summary_time_caption = time_labels.caption;
+    zone_summary_time = time_labels.value;
 
     lv_obj_t *spacer = create_plain_container(header);
     lv_obj_set_height(spacer, 1);
@@ -358,8 +371,8 @@ void update_zone_program_progress(ZoneProgramState state,
         render_zone_program_header();
 }
 
-// Приводит правые панели главного экрана к палитре левой панели.
-void style_zone_panel(lv_obj_t *panel)
+// Приводит панели главного экрана к общей палитре.
+static void style_zone_panel(lv_obj_t *panel)
 {
     if (panel == nullptr)
         return;
@@ -386,12 +399,7 @@ void create_zone_bars()
     lv_obj_t *parent_obj = objects.bars_panel;
 
     // Внешняя панель: заголовок со сводкой и легендой, под ним сетка карточек.
-    lv_obj_set_style_bg_color(parent_obj, lv_color_hex(ZONE_PANEL_BG), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_opa(parent_obj, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_color(parent_obj, lv_color_hex(ZONE_PANEL_BORDER), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_width(parent_obj, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_opa(parent_obj, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_radius(parent_obj, 12, LV_PART_MAIN | LV_STATE_DEFAULT);
+    style_zone_panel(parent_obj);
     lv_obj_set_style_pad_all(parent_obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_layout(parent_obj, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_flex_flow(parent_obj, LV_FLEX_FLOW_COLUMN, LV_PART_MAIN | LV_STATE_DEFAULT);

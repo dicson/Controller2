@@ -20,10 +20,32 @@ bool hand_paused = false;
 bool tank_empty = true;
 float pump_sensor = 0;
 uint32_t program_pause_timer;
-uint32_t program_zones_total = 0;
-uint32_t program_zones_done = 0;
+static uint32_t program_zones_total = 0;
+static uint32_t program_zones_done = 0;
 TaskHandle_t pultTaskHandle = NULL;
 extern LGFX lcd;
+
+void program_progress_start(uint32_t total_zones)
+{
+    program_zones_done = 0;
+    program_zones_total = total_zones;
+}
+
+void program_progress_reset()
+{
+    program_progress_start(0);
+}
+
+void program_progress_add_zone()
+{
+    ++program_zones_total;
+}
+
+void program_progress_finish_zone()
+{
+    if (program_zones_done < program_zones_total)
+        ++program_zones_done;
+}
 
 void send_message_to_pult(void *pvParameters);
 
@@ -212,8 +234,7 @@ void flowTick()
             now_pumping = false;                    // полив остановлен
             zoneTimer = millis();                   // обнуляем таймер паузы между зонами
             pump_finished[i] = true;                // зона помечается политой
-            if (program_zones_done < program_zones_total)
-                ++program_zones_done;
+            program_progress_finish_zone();
             update_zone_summary();
             log_addf(LOG_INFO, "Зона %d: финиш", i + 1);
 
@@ -404,6 +425,70 @@ static void format_duration_ms(uint32_t duration_ms, char *buffer, size_t buffer
              (unsigned long)hours, (unsigned long)minutes, (unsigned long)seconds);
 }
 
+struct ProgramProgressSnapshot
+{
+    ZoneProgramState state;
+    uint32_t active_position;
+    uint32_t total;
+    uint32_t remaining_minutes;
+    char status[64];
+};
+
+/**
+ * @brief Рассчитывает снимок прогресса программы для шапки и строки статуса.
+ */
+static ProgramProgressSnapshot build_program_progress_snapshot()
+{
+    const bool waiting_for_water = is_paused && !hand_paused;
+    const bool manually_paused = is_paused && hand_paused;
+    const bool has_active_zone = now_pumping && current_zone >= 0 && current_zone < PUMP_AMOUNT &&
+                                 !pump_finished[current_zone];
+    const uint32_t remaining_ms = get_program_remaining_ms();
+
+    char remaining[16];
+    format_duration_ms(remaining_ms, remaining, sizeof(remaining));
+
+    ProgramProgressSnapshot snapshot{};
+    if (waiting_for_water)
+        snapshot.state = ZoneProgramState::WaitingForWater;
+    else if (manually_paused)
+        snapshot.state = ZoneProgramState::Paused;
+    else
+        snapshot.state = ZoneProgramState::Running;
+
+    snapshot.active_position = program_zones_done < program_zones_total
+                                   ? program_zones_done + 1
+                                   : program_zones_total;
+    snapshot.total = program_zones_total;
+    snapshot.remaining_minutes = remaining_minutes_ceil(remaining_ms);
+
+    if (waiting_for_water || manually_paused)
+    {
+        const char *phase = waiting_for_water ? "Ждём воду" : "Пауза";
+        if (has_active_zone)
+            snprintf(snapshot.status, sizeof(snapshot.status), "%s | зона %d | осталось %s",
+                     phase, current_zone + 1, remaining);
+        else
+            snprintf(snapshot.status, sizeof(snapshot.status), "%s | осталось %s",
+                     phase, remaining);
+    }
+    else if (!has_unfinished_zones())
+    {
+        strlcpy(snapshot.status, "Готово", sizeof(snapshot.status));
+    }
+    else if (has_active_zone)
+    {
+        snprintf(snapshot.status, sizeof(snapshot.status), "Зона %d | осталось %s",
+                 current_zone + 1, remaining);
+    }
+    else
+    {
+        strlcpy(snapshot.status, "Запуск...", sizeof(snapshot.status));
+    }
+
+    return snapshot;
+}
+
 /**
  * @brief Формирует и обновляет явный статус выполнения программы.
  */
@@ -419,50 +504,16 @@ void update_progress_status(bool force)
         return;
     last_status_update = millis();
 
-    bool waiting_for_water = is_paused && !hand_paused;
-    bool manually_paused = is_paused && hand_paused;
-    bool has_active_zone = now_pumping && current_zone >= 0 && current_zone < PUMP_AMOUNT &&
-                           !pump_finished[current_zone];
-    uint32_t remaining_ms = get_program_remaining_ms();
-    char remaining[16];
-    format_duration_ms(remaining_ms, remaining, sizeof(remaining));
-    char status[64];
+    const ProgramProgressSnapshot snapshot = build_program_progress_snapshot();
+    update_zone_program_progress(snapshot.state,
+                                 snapshot.active_position,
+                                 snapshot.total,
+                                 snapshot.remaining_minutes);
 
-    if (waiting_for_water || manually_paused)
-    {
-        if (has_active_zone)
-            snprintf(status, sizeof(status), "%s | зона %d | осталось %s",
-                     waiting_for_water ? "Ждём воду" : "Пауза", current_zone + 1, remaining);
-        else
-            snprintf(status, sizeof(status), "%s | осталось %s",
-                     waiting_for_water ? "Ждём воду" : "Пауза", remaining);
-    }
-    else if (!has_unfinished_zones())
-    {
-        strlcpy(status, "Готово", sizeof(status));
-    }
-    else if (has_active_zone)
-    {
-        snprintf(status, sizeof(status), "Зона %d | осталось %s", current_zone + 1, remaining);
-    }
-    else
-    {
-        strlcpy(status, "Запуск...", sizeof(status));
-    }
-
-    const uint32_t active_position = program_zones_done < program_zones_total
-                                         ? program_zones_done + 1
-                                         : program_zones_total;
-    uint32_t remaining_minutes = (remaining_ms + 59999u) / 60000u;
-    ZoneProgramState state = waiting_for_water
-                                 ? ZoneProgramState::WaitingForWater
-                                 : (manually_paused ? ZoneProgramState::Paused : ZoneProgramState::Running);
-    update_zone_program_progress(state, active_position, program_zones_total, remaining_minutes);
-
-    if (strcmp(status, last_status) == 0)
+    if (strcmp(snapshot.status, last_status) == 0)
         return;
-    strlcpy(last_status, status, sizeof(last_status));
-    lv_label_set_text(objects.bar_label, status);
+    strlcpy(last_status, snapshot.status, sizeof(last_status));
+    lv_label_set_text(objects.bar_label, snapshot.status);
 }
 
 /**

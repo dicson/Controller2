@@ -25,6 +25,12 @@ void update_progress_status(bool force = false);
 void update_tank_card(bool visible, bool refilling);
 void send_status_to_pult(struct_message_pult msg = {SYNC_WORD, 0, 0, 0, 0, 0, 0, 0, 0, 0});
 
+// Прогресс текущей программы: общее число зон и число завершённых зон
+void program_progress_reset();
+void program_progress_start(uint32_t total_zones);
+void program_progress_add_zone();
+void program_progress_finish_zone();
+
 // Вспомогательные функции
 void MessageToLog(String Message);
 uint32_t getDirtyWaterDurationMs(int zone);
@@ -33,7 +39,6 @@ uint32_t getDirtyWaterDurationMs(int zone);
 extern bool system_error_state;
 extern bool pump_water_state;
 extern int current_zone;
-extern uint32_t program_zones_total, program_zones_done;
 extern TaskHandle_t pultTaskHandle;
 
 // Глобальные переменные настроек и таймеров (определены в других файлах, например settings.cpp)
