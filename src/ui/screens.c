@@ -375,21 +375,81 @@ void create_screen_main() {
                             // message_box
                             lv_obj_t *obj = lv_obj_create(parent_obj);
                             objects.message_box = obj;
-                            lv_obj_set_pos(obj, 140, 133);
-                            lv_obj_set_size(obj, 271, 165);
+                            lv_obj_set_pos(obj, 55, 84);
+                            lv_obj_set_size(obj, 440, 188);
                             lv_obj_add_flag(obj, LV_OBJ_FLAG_HIDDEN);
-                            lv_obj_set_style_pad_top(obj, 10, LV_PART_MAIN | LV_STATE_DEFAULT);
-                            lv_obj_set_style_pad_bottom(obj, 10, LV_PART_MAIN | LV_STATE_DEFAULT);
-                            lv_obj_set_style_pad_left(obj, 10, LV_PART_MAIN | LV_STATE_DEFAULT);
-                            lv_obj_set_style_pad_right(obj, 10, LV_PART_MAIN | LV_STATE_DEFAULT);
-                            lv_obj_set_style_bg_opa(obj, 200, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
+                            lv_obj_set_style_bg_color(obj, lv_color_hex(0x211416), LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_bg_opa(obj, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_border_color(obj, lv_color_hex(0xef5350), LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_border_width(obj, 2, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_border_opa(obj, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_border_side(obj, LV_BORDER_SIDE_FULL, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_radius(obj, 12, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_top(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_bottom(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_left(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_right(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_shadow_width(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
                             {
                                 lv_obj_t *parent_obj = obj;
                                 {
-                                    lv_obj_t *obj = lv_label_create(parent_obj);
-                                    lv_obj_set_pos(obj, 1, 3);
+                                    // message_box_icon
+                                    lv_obj_t *obj = lv_image_create(parent_obj);
+                                    objects.message_box_icon = obj;
+                                    lv_obj_set_pos(obj, 18, 16);
                                     lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-                                    lv_label_set_text_static(obj, "");
+                                    lv_image_set_src(obj, &img_warning);
+                                    lv_image_set_inner_align(obj, LV_IMAGE_ALIGN_DEFAULT);
+                                }
+                                {
+                                    // message_box_title
+                                    lv_obj_t *obj = lv_label_create(parent_obj);
+                                    objects.message_box_title = obj;
+                                    lv_obj_set_pos(obj, 46, 14);
+                                    lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+                                    lv_obj_set_style_text_color(obj, lv_color_hex(0xff8a80), LV_PART_MAIN | LV_STATE_DEFAULT);
+                                    lv_obj_set_style_text_letter_space(obj, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                    lv_label_set_text_static(obj, "Связь потеряна");
+                                }
+                                {
+                                    // message_box_text
+                                    lv_obj_t *obj = lv_label_create(parent_obj);
+                                    objects.message_box_text = obj;
+                                    lv_obj_set_pos(obj, 18, 52);
+                                    lv_obj_set_size(obj, 404, 52);
+                                    lv_obj_set_style_text_color(obj, lv_color_hex(0xd6dee3), LV_PART_MAIN | LV_STATE_DEFAULT);
+                                    lv_obj_set_style_text_line_space(obj, 4, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                    lv_label_set_text_static(obj, "Блок реле не отвечает. Проверьте соединение и перезапустите систему.");
+                                }
+                                {
+                                    // message_box_restart_btn
+                                    lv_obj_t *obj = lv_button_create(parent_obj);
+                                    objects.message_box_restart_btn = obj;
+                                    lv_obj_set_pos(obj, 110, 130);
+                                    lv_obj_set_size(obj, 220, 44);
+                                    lv_obj_add_event_cb(obj, action_restart, LV_EVENT_RELEASED, (void *)0);
+                                    add_style_button(obj);
+                                    lv_obj_set_style_bg_color(obj, lv_color_hex(0xc62828), LV_PART_MAIN | LV_STATE_DEFAULT);
+                                    lv_obj_set_style_bg_opa(obj, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                    lv_obj_set_style_border_color(obj, lv_color_hex(0xef9a9a), LV_PART_MAIN | LV_STATE_DEFAULT);
+                                    lv_obj_set_style_border_width(obj, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                    lv_obj_set_style_border_opa(obj, 150, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                    lv_obj_set_style_radius(obj, 8, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                    lv_obj_set_style_shadow_width(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                    {
+                                        lv_obj_t *parent_obj = obj;
+                                        {
+                                            // message_box_restart_label
+                                            lv_obj_t *obj = lv_label_create(parent_obj);
+                                            objects.message_box_restart_label = obj;
+                                            lv_obj_set_pos(obj, 0, 0);
+                                            lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+                                            lv_obj_set_style_align(obj, LV_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                            lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
+                                            lv_label_set_text_static(obj, "Перезапустить");
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -1653,6 +1713,11 @@ void delete_screen_main() {
     objects.pause_bar = 0;
     objects.bars_panel = 0;
     objects.message_box = 0;
+    objects.message_box_icon = 0;
+    objects.message_box_title = 0;
+    objects.message_box_text = 0;
+    objects.message_box_restart_btn = 0;
+    objects.message_box_restart_label = 0;
     objects.k_panel = 0;
     objects.obj1 = 0;
     objects.k_dw_time = 0;

@@ -20,6 +20,21 @@ void set_active_zone_card(int zone);
 
 // Сводка по настроенным зонам в заголовке панели.
 void set_zone_program_summary(const ZoneSummary &summary);
-void set_zone_program_summary_visible(bool visible);
+
+// Состояние текущей программы в заголовке панели.
+enum class ZoneProgramState : uint8_t {
+    Running,
+    Paused,
+    WaitingForWater,
+};
+
+void set_zone_program_running(bool running);
+void update_zone_program_progress(ZoneProgramState state,
+                                  uint32_t position,
+                                  uint32_t total,
+                                  uint32_t remaining_minutes);
+
+// Карточка ошибки связи с блоком реле; сама карточка создаётся в EEZ Studio.
+void show_comm_error_card(const char *relay_name);
 
 #endif // ZONE_WIDGETS_H

@@ -45,6 +45,11 @@ typedef struct _objects_t {
     lv_obj_t *pause_bar;
     lv_obj_t *bars_panel;
     lv_obj_t *message_box;
+    lv_obj_t *message_box_icon;
+    lv_obj_t *message_box_title;
+    lv_obj_t *message_box_text;
+    lv_obj_t *message_box_restart_btn;
+    lv_obj_t *message_box_restart_label;
     lv_obj_t *k_panel;
     lv_obj_t *obj1;
     lv_obj_t *k_dw_time;

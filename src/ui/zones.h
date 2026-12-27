@@ -32,9 +32,18 @@ lv_obj_t *zone_bars[PUMP_AMOUNT];
 lv_obj_t *zone_time_labels[PUMP_AMOUNT];
 
 lv_obj_t *zone_program_summary = nullptr;
+lv_obj_t *zone_summary_count_caption = nullptr;
+lv_obj_t *zone_summary_time_caption = nullptr;
 lv_obj_t *zone_summary_count = nullptr;
 lv_obj_t *zone_summary_time = nullptr;
 lv_obj_t *zone_empty_hint = nullptr;
+
+ZoneSummary zone_summary_cache{};
+bool zone_program_running = false;
+ZoneProgramState zone_program_state = ZoneProgramState::Running;
+uint32_t zone_progress_position = 0;
+uint32_t zone_progress_total = 0;
+uint32_t zone_progress_remaining_minutes = 0;
 
 int active_zone_card = -1;
 
@@ -105,7 +114,11 @@ void create_zone_legend_entry(lv_obj_t *parent, uint32_t color, const char *text
 }
 
 // Статистика в заголовке: приглушённая подпись и значение под ней.
-lv_obj_t *create_program_stat(lv_obj_t *parent, const char *caption, uint32_t value_color, lv_obj_t **value_out)
+lv_obj_t *create_program_stat(lv_obj_t *parent,
+                              const char *caption,
+                              uint32_t value_color,
+                              lv_obj_t **caption_out,
+                              lv_obj_t **value_out)
 {
     lv_obj_t *block = create_plain_container(parent);
     lv_obj_set_size(block, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
@@ -118,6 +131,7 @@ lv_obj_t *create_program_stat(lv_obj_t *parent, const char *caption, uint32_t va
     lv_obj_set_size(caption_label, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
     lv_obj_set_style_text_color(caption_label, lv_color_hex(ZONE_CARD_TEXT_MUTED), LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_label_set_text_static(caption_label, caption);
+    *caption_out = caption_label;
 
     lv_obj_t *value_label = lv_label_create(block);
     lv_obj_set_size(value_label, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
@@ -125,6 +139,52 @@ lv_obj_t *create_program_stat(lv_obj_t *parent, const char *caption, uint32_t va
     lv_label_set_text_static(value_label, "0");
     *value_out = value_label;
     return block;
+}
+
+const char *program_state_caption(ZoneProgramState state)
+{
+    switch (state)
+    {
+    case ZoneProgramState::Paused:
+        return "Пауза";
+    case ZoneProgramState::WaitingForWater:
+        return "Ждём воду";
+    case ZoneProgramState::Running:
+    default:
+        return "В работе";
+    }
+}
+
+void render_zone_program_header()
+{
+    if (zone_summary_count == nullptr || zone_summary_time == nullptr)
+        return;
+
+    if (zone_program_running)
+    {
+        lv_label_set_text_static(zone_summary_count_caption, program_state_caption(zone_program_state));
+        char position_buf[24];
+        snprintf(position_buf, sizeof(position_buf), "%lu из %lu",
+                 (unsigned long)zone_progress_position,
+                 (unsigned long)zone_progress_total);
+        lv_label_set_text(zone_summary_count, position_buf);
+
+        lv_label_set_text_static(zone_summary_time_caption, "Осталось");
+        char remaining_buf[32];
+        format_duration_minutes(zone_progress_remaining_minutes, remaining_buf, sizeof(remaining_buf));
+        lv_label_set_text(zone_summary_time, remaining_buf);
+        return;
+    }
+
+    lv_label_set_text_static(zone_summary_count_caption, "Настроено");
+    char count_buf[24];
+    format_zone_count(zone_summary_cache.configured, count_buf, sizeof(count_buf));
+    lv_label_set_text(zone_summary_count, count_buf);
+
+    lv_label_set_text_static(zone_summary_time_caption, "Общее время");
+    char time_buf[32];
+    format_duration_minutes(zone_summary_cache.total_minutes, time_buf, sizeof(time_buf));
+    lv_label_set_text(zone_summary_time, time_buf);
 }
 
 void create_zone_program_header(lv_obj_t *parent)
@@ -150,8 +210,10 @@ void create_zone_program_header(lv_obj_t *parent)
     lv_obj_set_style_flex_main_place(zone_program_summary, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_flex_cross_place(zone_program_summary, LV_FLEX_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_pad_column(zone_program_summary, 24, LV_PART_MAIN | LV_STATE_DEFAULT);
-    create_program_stat(zone_program_summary, "Настроено", 0xffffff, &zone_summary_count);
-    create_program_stat(zone_program_summary, "Общее время", 0x42a5f5, &zone_summary_time);
+    create_program_stat(zone_program_summary, "Настроено", 0xffffff,
+                        &zone_summary_count_caption, &zone_summary_count);
+    create_program_stat(zone_program_summary, "Общее время", 0x42a5f5,
+                        &zone_summary_time_caption, &zone_summary_time);
 
     lv_obj_t *spacer = create_plain_container(header);
     lv_obj_set_height(spacer, 1);
@@ -268,26 +330,55 @@ void set_active_zone_card(int zone)
 
 void set_zone_program_summary(const ZoneSummary &summary)
 {
-    if (zone_summary_count != nullptr)
-    {
-        char count_buf[24];
-        format_zone_count(summary.configured, count_buf, sizeof(count_buf));
-        lv_label_set_text(zone_summary_count, count_buf);
-    }
-    if (zone_summary_time != nullptr)
-    {
-        char time_buf[32];
-        format_duration_minutes(summary.total_minutes, time_buf, sizeof(time_buf));
-        lv_label_set_text(zone_summary_time, time_buf);
-    }
+    zone_summary_cache = summary;
     if (zone_empty_hint != nullptr)
         lv_obj_set_hidden(zone_empty_hint, summary.configured != 0);
+    if (!zone_program_running)
+        render_zone_program_header();
 }
 
-void set_zone_program_summary_visible(bool visible)
+void set_zone_program_running(bool running)
 {
-    if (zone_program_summary != nullptr)
-        lv_obj_set_hidden(zone_program_summary, !visible);
+    if (zone_program_running == running)
+        return;
+    zone_program_running = running;
+    render_zone_program_header();
+}
+
+void update_zone_program_progress(ZoneProgramState state,
+                                  uint32_t position,
+                                  uint32_t total,
+                                  uint32_t remaining_minutes)
+{
+    zone_program_state = state;
+    zone_progress_position = position;
+    zone_progress_total = total;
+    zone_progress_remaining_minutes = remaining_minutes;
+    if (zone_program_running)
+        render_zone_program_header();
+}
+
+// Приводит правые панели главного экрана к палитре левой панели.
+void style_zone_panel(lv_obj_t *panel)
+{
+    if (panel == nullptr)
+        return;
+    lv_obj_set_style_bg_color(panel, lv_color_hex(ZONE_PANEL_BG), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(panel, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_color(panel, lv_color_hex(ZONE_PANEL_BORDER), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_width(panel, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_opa(panel, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_side(panel, LV_BORDER_SIDE_FULL, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_radius(panel, 12, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_shadow_width(panel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+}
+
+void show_comm_error_card(const char *relay_name)
+{
+    if (objects.message_box_title != nullptr && relay_name != nullptr)
+        lv_label_set_text_fmt(objects.message_box_title, "Связь потеряна: %s", relay_name);
+    if (objects.message_box != nullptr)
+        lv_obj_set_hidden(objects.message_box, false);
 }
 
 void create_zone_bars()
@@ -443,6 +534,8 @@ void create_zone_times_buttons()
 
 void create_zones_widgets()
 {
+    style_zone_panel(objects.obj0);
+    style_zone_panel(objects.k_panel);
     create_zone_times_buttons();
     create_zone_selection();
     create_zone_bars();

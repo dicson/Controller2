@@ -33,6 +33,7 @@ uint32_t getDirtyWaterDurationMs(int zone);
 extern bool system_error_state;
 extern bool pump_water_state;
 extern int current_zone;
+extern uint32_t program_zones_total, program_zones_done;
 extern TaskHandle_t pultTaskHandle;
 
 // Глобальные переменные настроек и таймеров (определены в других файлах, например settings.cpp)

@@ -309,12 +309,21 @@ void action_start(lv_event_t *e)
     if (programm_time <= 0)
         return;
 
+    program_zones_done = 0;
+    program_zones_total = 0;
+    for (byte i = 0; i < PUMP_AMOUNT; i++)
+    {
+        if (dw_time[i] > 0)
+            ++program_zones_total;
+    }
+
     update_zone_summary();
     lv_bar_set_range(objects.prog_bar, 0, programm_time);
     // Программа могла быть запущена с пульта при открытой другой вкладке:
     // переходим на «Программу», чтобы не остаться на скрытой странице
     lv_tabview_set_active(objects.tabview, 0, LV_ANIM_OFF);
     set_ui_pumping_state(true);
+    set_zone_program_running(true);
     lv_bar_set_value(objects.prog_bar, 0, LV_ANIM_OFF);
     log_add(LOG_INFO, "Старт программы");
     update_progress_status(true);
@@ -346,7 +355,9 @@ void action_stop(lv_event_t *e)
     set_ui_pumping_state(false);
     update_tank_card(tank_empty, false);
     update_zone_list();
-    set_zone_program_summary_visible(true);
+    set_zone_program_running(false);
+    program_zones_done = 0;
+    program_zones_total = 0;
     if (is_paused)
     {
         // Визуализация активного состояния
@@ -571,9 +582,18 @@ void action_zone_selected(lv_event_t *e)
 
     lv_obj_t *zone_button = lv_event_get_current_target_obj(e);
     int32_t zone_num = lv_obj_get_index(zone_button);
-    set_zone_button_in_program(zone_button, true);
 
-    pump_finished[zone_num] = false;
+    if (lv_obj_is_hidden(objects.stop))
+    {
+        program_zones_done = 0;
+        program_zones_total = 0;
+    }
+    if (pump_finished[zone_num])
+    {
+        pump_finished[zone_num] = false;
+        ++program_zones_total;
+    }
+    set_zone_button_in_program(zone_button, true);
 
     if (lv_obj_is_hidden(objects.stop))
     {
@@ -591,7 +611,7 @@ void action_zone_selected(lv_event_t *e)
 
     calculate_program_time();
     update_zone_summary();
-    set_zone_program_summary_visible(false);
+    set_zone_program_running(true);
 
     for (byte i = 0; i < PUMP_AMOUNT; i++)
     {
@@ -601,6 +621,12 @@ void action_zone_selected(lv_event_t *e)
 
     lv_bar_set_range(objects.prog_bar, 0, programm_time);
     update_progress_status(true);
+}
+
+void action_restart(lv_event_t *e)
+{
+    (void)e;
+    ESP.restart();
 }
 
 void action_input_cancel(lv_event_t *e)

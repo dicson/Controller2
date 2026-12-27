@@ -20,6 +20,8 @@ bool hand_paused = false;
 bool tank_empty = true;
 float pump_sensor = 0;
 uint32_t program_pause_timer;
+uint32_t program_zones_total = 0;
+uint32_t program_zones_done = 0;
 TaskHandle_t pultTaskHandle = NULL;
 extern LGFX lcd;
 
@@ -210,6 +212,8 @@ void flowTick()
             now_pumping = false;                    // полив остановлен
             zoneTimer = millis();                   // обнуляем таймер паузы между зонами
             pump_finished[i] = true;                // зона помечается политой
+            if (program_zones_done < program_zones_total)
+                ++program_zones_done;
             update_zone_summary();
             log_addf(LOG_INFO, "Зона %d: финиш", i + 1);
 
@@ -419,12 +423,13 @@ void update_progress_status(bool force)
     bool manually_paused = is_paused && hand_paused;
     bool has_active_zone = now_pumping && current_zone >= 0 && current_zone < PUMP_AMOUNT &&
                            !pump_finished[current_zone];
+    uint32_t remaining_ms = get_program_remaining_ms();
+    char remaining[16];
+    format_duration_ms(remaining_ms, remaining, sizeof(remaining));
     char status[64];
 
     if (waiting_for_water || manually_paused)
     {
-        char remaining[16];
-        format_duration_ms(get_program_remaining_ms(), remaining, sizeof(remaining));
         if (has_active_zone)
             snprintf(status, sizeof(status), "%s | зона %d | осталось %s",
                      waiting_for_water ? "Ждём воду" : "Пауза", current_zone + 1, remaining);
@@ -438,14 +443,21 @@ void update_progress_status(bool force)
     }
     else if (has_active_zone)
     {
-        char remaining[16];
-        format_duration_ms(get_program_remaining_ms(), remaining, sizeof(remaining));
         snprintf(status, sizeof(status), "Зона %d | осталось %s", current_zone + 1, remaining);
     }
     else
     {
         strlcpy(status, "Запуск...", sizeof(status));
     }
+
+    const uint32_t active_position = program_zones_done < program_zones_total
+                                         ? program_zones_done + 1
+                                         : program_zones_total;
+    uint32_t remaining_minutes = (remaining_ms + 59999u) / 60000u;
+    ZoneProgramState state = waiting_for_water
+                                 ? ZoneProgramState::WaitingForWater
+                                 : (manually_paused ? ZoneProgramState::Paused : ZoneProgramState::Running);
+    update_zone_program_progress(state, active_position, program_zones_total, remaining_minutes);
 
     if (strcmp(status, last_status) == 0)
         return;
@@ -533,15 +545,7 @@ void handle_messages()
                     system_error_state = true;
                     display_set_brightness(70); // Снижаем яркость подсветки
 
-                    // Пытаемся найти метку внутри контейнера message_box и обновить текст
-                    lv_obj_t *label = lv_obj_get_child(objects.message_box, 0);
-                    if (label)
-                    {
-                        lv_label_set_text_fmt(label, "Связь потеряна: %s\n\nПерезапустите систему.",
-                                              is_relay1 ? "реле 1" : "реле 2");
-                    }
-
-                    lv_obj_set_hidden(objects.message_box, false);
+                    show_comm_error_card(is_relay1 ? "реле 1" : "реле 2");
                     lv_obj_set_hidden(objects.stop, true);
                     log_addf(LOG_ERROR, "Ошибка связи с %s", is_relay1 ? "relay1" : "relay2");
                 }

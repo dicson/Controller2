@@ -97,6 +97,11 @@ ACTION_STUB(action_settings_cancel)
 #undef ACTION_STUB
 }
 
+void action_restart(lv_event_t *e)
+{
+    stub_action(e);
+}
+
 namespace {
 
 uint32_t sim_tick(void)
@@ -224,7 +229,7 @@ void prepare_pumping_screen(bool demo_zones, bool waiting_for_water = false)
     format_queue_summary(summary, buf, sizeof(buf));
     lv_label_set_text(objects.zone_summary, buf);
     set_zone_program_summary(summary);
-    set_zone_program_summary_visible(false);
+    set_zone_program_running(true);
 
     uint32_t program_ms = 0;
     uint32_t elapsed_ms = 0;
@@ -261,6 +266,16 @@ void prepare_pumping_screen(bool demo_zones, bool waiting_for_water = false)
     lv_label_set_text(objects.bar_label, status);
     lv_bar_set_range(objects.prog_bar, 0, program_ms);
     lv_bar_set_value(objects.prog_bar, elapsed_ms, LV_ANIM_OFF);
+
+    uint32_t active_position = 0;
+    for (const DemoZone &zone : DEMO_ZONES) {
+        if (zone.index <= 1)
+            ++active_position;
+    }
+    const uint32_t remaining_minutes = (remaining_ms + 59999u) / 60000u;
+    update_zone_program_progress(
+        waiting_for_water ? ZoneProgramState::WaitingForWater : ZoneProgramState::Running,
+        active_position, summary.configured, remaining_minutes);
 
     lv_tabview_set_active(objects.tabview, 0, LV_ANIM_OFF);
     apply_pumping_ui_state(true);
@@ -311,10 +326,7 @@ void prepare_comm_error_scene(bool demo_zones)
 {
     prepare_pumping_screen(demo_zones);
 
-    lv_obj_t *label = lv_obj_get_child(objects.message_box, 0);
-    if (label)
-        lv_label_set_text(label, "Связь потеряна: реле 1\n\nПерезапустите систему.");
-    lv_obj_set_hidden(objects.message_box, false);
+    show_comm_error_card("реле 1");
     lv_obj_set_hidden(objects.stop, true);
 }
 
