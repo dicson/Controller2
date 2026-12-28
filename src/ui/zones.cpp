@@ -1,7 +1,7 @@
 /**
  * @file zones.cpp
  * @brief Реализация виджетов и логики отображения зон полива в графическом интерфейсе LVGL.
- * 
+ *
  * Модуль отвечает за создание и обновление карточек зон, индикаторов прогресса полива,
  * заголовков программы орошения, а также кнопок выбора зон и настройки времени полива.
  */
@@ -15,348 +15,349 @@
 #include "zone_widgets.h"
 
 // Время полива грязной водой для каждой зоны (объявлено в другом модуле)
-extern uint32_t dw_time[PUMP_AMOUNT]; 
+extern uint32_t dw_time[PUMP_AMOUNT];
 
-namespace {
-
-// Цветовая палитра и геометрические параметры карточек и панелей зон
-constexpr uint32_t ZONE_PANEL_BG = 0x0C1216;          // Фон панели зон
-constexpr uint32_t ZONE_PANEL_BORDER = 0x22313A;      // Цвет границы панели зон
-constexpr uint32_t ZONE_CARD_BG = 0x142026;           // Фон обычной карточки зоны
-constexpr uint32_t ZONE_CARD_BORDER = 0x273B46;       // Граница обычной карточки зоны
-constexpr uint32_t ZONE_CARD_ACTIVE_BG = 0x19303B;    // Фон активной (выбранной/работающей) карточки зоны
-constexpr uint32_t ZONE_CARD_ACTIVE_BORDER = 0x42A5F5;// Граница активной карточки зоны
-constexpr uint32_t ZONE_CARD_TEXT_MUTED = 0x9FB3BD;   // Цвет приглушенного текста
-constexpr uint32_t ZONE_CARD_EMPTY_HINT = 0x78909C;   // Цвет подсказки об отсутствии настроенных зон
-constexpr uint32_t ZONE_BAR_TRACK = 0x263238;         // Цвет трека полосы прогресса
-
-// Размеры и отступы карточек зон
-constexpr int ZONE_CARD_WIDTH = 182;
-constexpr int ZONE_CARD_HEIGHT = 34;
-constexpr int ZONE_CARD_GAP_ROW = 6;
-constexpr int ZONE_CARD_GAP_COLUMN = 8;
-
-// Массивы указателей на элементы интерфейса зон
-lv_obj_t *zone_cards[PUMP_AMOUNT];
-lv_obj_t *zone_bars[PUMP_AMOUNT];
-lv_obj_t *zone_time_labels[PUMP_AMOUNT];
-
-// Элементы шапки сводки по зонам
-lv_obj_t *zone_summary_count_caption = nullptr;
-lv_obj_t *zone_summary_time_caption = nullptr;
-lv_obj_t *zone_summary_count = nullptr;
-lv_obj_t *zone_summary_time = nullptr;
-lv_obj_t *zone_empty_hint = nullptr;
-
-// Кэш и состояние программы полива зон
-ZoneSummary zone_summary_cache{};
-bool zone_program_running = false;
-ZoneProgramState zone_program_state = ZoneProgramState::Running;
-uint32_t zone_progress_position = 0;
-uint32_t zone_progress_total = 0;
-uint32_t zone_progress_remaining_minutes = 0;
-
-int active_zone_card = -1; // Индекс активной зоны (-1, если нет активной)
-
-/**
- * @brief Создает простой прозрачный контейнер-обертку без границ и тени.
- * @param parent Родительский объект LVGL.
- * @return Указатель на созданный контейнер.
- */
-lv_obj_t *create_plain_container(lv_obj_t *parent)
+namespace
 {
-    lv_obj_t *obj = lv_obj_create(parent);
-    lv_obj_set_style_bg_opa(obj, LV_OPA_TRANSP, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_width(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_radius(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_shadow_width(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_all(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_clickable(obj, false);
-    lv_obj_set_scrollable(obj, false);
-    return obj;
-}
 
-/**
- * @brief Создает значок (бейджик) с номером зоны заданного размера и позиции.
- * @param parent Родительский объект LVGL.
- * @param number Номер зоны (отображается внутри значка).
- * @param x Координата X.
- * @param y Координата Y.
- * @param size Размер значка (ширина и высота).
- * @return Указатель на созданный объект бейджика.
- */
-lv_obj_t *create_zone_number_badge_sized(lv_obj_t *parent, int number, int x, int y, int size)
-{
-    lv_obj_t *badge = lv_obj_create(parent);
-    lv_obj_set_pos(badge, x, y);
-    lv_obj_set_size(badge, size, size);
-    lv_obj_set_style_bg_color(badge, lv_color_hex(0x0d3b25), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_opa(badge, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_color(badge, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_width(badge, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_opa(badge, 70, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_radius(badge, 8, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_all(badge, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_shadow_width(badge, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_scrollable(badge, false);
-    lv_obj_set_clickable(badge, false);
+    // Цветовая палитра и геометрические параметры карточек и панелей зон
+    constexpr uint32_t ZONE_PANEL_BG = 0x0C1216;           // Фон панели зон
+    constexpr uint32_t ZONE_PANEL_BORDER = 0x22313A;       // Цвет границы панели зон
+    constexpr uint32_t ZONE_CARD_BG = 0x142026;            // Фон обычной карточки зоны
+    constexpr uint32_t ZONE_CARD_BORDER = 0x273B46;        // Граница обычной карточки зоны
+    constexpr uint32_t ZONE_CARD_ACTIVE_BG = 0x19303B;     // Фон активной (выбранной/работающей) карточки зоны
+    constexpr uint32_t ZONE_CARD_ACTIVE_BORDER = 0x42A5F5; // Граница активной карточки зоны
+    constexpr uint32_t ZONE_CARD_TEXT_MUTED = 0x9FB3BD;    // Цвет приглушенного текста
+    constexpr uint32_t ZONE_CARD_EMPTY_HINT = 0x78909C;    // Цвет подсказки об отсутствии настроенных зон
+    constexpr uint32_t ZONE_BAR_TRACK = 0x263238;          // Цвет трека полосы прогресса
 
-    lv_obj_t *label = lv_label_create(badge);
-    lv_obj_set_size(label, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-    lv_obj_set_style_align(label, LV_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_text_font(label, &ui_font_ubuntu_20, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_text_color(label, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_label_set_text_fmt(label, "%d", number);
-    return badge;
-}
+    // Размеры и отступы карточек зон
+    constexpr int ZONE_CARD_WIDTH = 182;
+    constexpr int ZONE_CARD_HEIGHT = 34;
+    constexpr int ZONE_CARD_GAP_ROW = 6;
+    constexpr int ZONE_CARD_GAP_COLUMN = 8;
 
-/**
- * @brief Создает элемент легенды для индикаторов зон (цветовой маркер и текст).
- * @param parent Родительский объект LVGL.
- * @param color Цвет маркера в формате HEX.
- * @param text Описание назначения цвета.
- */
-void create_zone_legend_entry(lv_obj_t *parent, uint32_t color, const char *text)
-{
-    lv_obj_t *entry = create_plain_container(parent);
-    lv_obj_set_size(entry, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-    lv_obj_set_style_layout(entry, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_flow(entry, LV_FLEX_FLOW_ROW, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_cross_place(entry, LV_FLEX_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_column(entry, 5, LV_PART_MAIN | LV_STATE_DEFAULT);
+    // Массивы указателей на элементы интерфейса зон
+    lv_obj_t *zone_cards[PUMP_AMOUNT];
+    lv_obj_t *zone_bars[PUMP_AMOUNT];
+    lv_obj_t *zone_time_labels[PUMP_AMOUNT];
 
-    lv_obj_t *swatch = lv_obj_create(entry);
-    lv_obj_set_size(swatch, 12, 12);
-    lv_obj_set_style_bg_color(swatch, lv_color_hex(color), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_opa(swatch, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_width(swatch, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_radius(swatch, 3, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_shadow_width(swatch, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_clickable(swatch, false);
-    lv_obj_set_scrollable(swatch, false);
+    // Элементы шапки сводки по зонам
+    lv_obj_t *zone_summary_count_caption = nullptr;
+    lv_obj_t *zone_summary_time_caption = nullptr;
+    lv_obj_t *zone_summary_count = nullptr;
+    lv_obj_t *zone_summary_time = nullptr;
+    lv_obj_t *zone_empty_hint = nullptr;
 
-    lv_obj_t *label = lv_label_create(entry);
-    lv_obj_set_size(label, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-    lv_obj_set_style_text_color(label, lv_color_hex(ZONE_CARD_TEXT_MUTED), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_label_set_text_static(label, text);
-    lv_obj_set_clickable(label, false);
-    lv_obj_set_scrollable(label, false);
-}
+    // Кэш и состояние программы полива зон
+    ZoneSummary zone_summary_cache{};
+    bool zone_program_running = false;
+    ZoneProgramState zone_program_state = ZoneProgramState::Running;
+    uint32_t zone_progress_position = 0;
+    uint32_t zone_progress_total = 0;
+    uint32_t zone_progress_remaining_minutes = 0;
 
-/**
- * @brief Структура для хранения ссылок на подписи статистики программы.
- */
-struct ProgramStatLabels
-{
-    lv_obj_t *caption;
-    lv_obj_t *value;
-};
+    int active_zone_card = -1; // Индекс активной зоны (-1, если нет активной)
 
-/**
- * @brief Создает блок статистического показателя программы (подпись и значение).
- * @param parent Родительский объект LVGL.
- * @param caption Текст подписи (название параметра).
- * @param value_color Цвет текста значения.
- * @return Структура с указателями на метки подписи и значения.
- */
-ProgramStatLabels create_program_stat(lv_obj_t *parent,
-                                      const char *caption,
-                                      uint32_t value_color)
-{
-    lv_obj_t *block = create_plain_container(parent);
-    lv_obj_set_size(block, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-    lv_obj_set_style_layout(block, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_flow(block, LV_FLEX_FLOW_COLUMN, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_cross_place(block, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_row(block, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-
-    lv_obj_t *caption_label = lv_label_create(block);
-    lv_obj_set_size(caption_label, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-    lv_obj_set_style_text_color(caption_label, lv_color_hex(ZONE_CARD_TEXT_MUTED), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_label_set_text_static(caption_label, caption);
-
-    lv_obj_t *value_label = lv_label_create(block);
-    lv_obj_set_size(value_label, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-    lv_obj_set_style_text_color(value_label, lv_color_hex(value_color), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_label_set_text_static(value_label, "0");
-
-    return {caption_label, value_label};
-}
-
-/**
- * @brief Возвращает текстовое описание для текущего состояния программы полива.
- * @param state Состояние программы (ZoneProgramState).
- * @return Строка с описанием состояния на русском языке.
- */
-const char *program_state_caption(ZoneProgramState state)
-{
-    switch (state)
+    /**
+     * @brief Создает простой прозрачный контейнер-обертку без границ и тени.
+     * @param parent Родительский объект LVGL.
+     * @return Указатель на созданный контейнер.
+     */
+    lv_obj_t *create_plain_container(lv_obj_t *parent)
     {
-    case ZoneProgramState::Paused:
-        return "Пауза";
-    case ZoneProgramState::WaitingForWater:
-        return "Ждём воду";
-    case ZoneProgramState::Running:
-    default:
-        return "В работе";
+        lv_obj_t *obj = lv_obj_create(parent);
+        lv_obj_set_style_bg_opa(obj, LV_OPA_TRANSP, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_border_width(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_radius(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_shadow_width(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_pad_all(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_clickable(obj, false);
+        lv_obj_set_scrollable(obj, false);
+        return obj;
     }
-}
 
-/**
- * @brief Обновляет шапку сводки при запущенной программе полива.
- */
-void render_running_program_header()
-{
-    lv_label_set_text_static(zone_summary_count_caption, program_state_caption(zone_program_state));
-    char position_buf[24];
-    snprintf(position_buf, sizeof(position_buf), "%lu из %lu",
-             (unsigned long)zone_progress_position,
-             (unsigned long)zone_progress_total);
-    lv_label_set_text(zone_summary_count, position_buf);
+    /**
+     * @brief Создает значок (бейджик) с номером зоны заданного размера и позиции.
+     * @param parent Родительский объект LVGL.
+     * @param number Номер зоны (отображается внутри значка).
+     * @param x Координата X.
+     * @param y Координата Y.
+     * @param size Размер значка (ширина и высота).
+     * @return Указатель на созданный объект бейджика.
+     */
+    lv_obj_t *create_zone_number_badge_sized(lv_obj_t *parent, int number, int x, int y, int size)
+    {
+        lv_obj_t *badge = lv_obj_create(parent);
+        lv_obj_set_pos(badge, x, y);
+        lv_obj_set_size(badge, size, size);
+        lv_obj_set_style_bg_color(badge, lv_color_hex(0x0d3b25), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_bg_opa(badge, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_border_color(badge, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_border_width(badge, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_border_opa(badge, 70, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_radius(badge, 8, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_pad_all(badge, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_shadow_width(badge, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_scrollable(badge, false);
+        lv_obj_set_clickable(badge, false);
 
-    lv_label_set_text_static(zone_summary_time_caption, "Осталось");
-    char remaining_buf[32];
-    format_duration_minutes(zone_progress_remaining_minutes, remaining_buf, sizeof(remaining_buf));
-    lv_label_set_text(zone_summary_time, remaining_buf);
-}
+        lv_obj_t *label = lv_label_create(badge);
+        lv_obj_set_size(label, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+        lv_obj_set_style_align(label, LV_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_text_font(label, &ui_font_ubuntu_20, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_text_color(label, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_label_set_text_fmt(label, "%d", number);
+        return badge;
+    }
 
-/**
- * @brief Обновляет шапку сводки в режиме ожидания (программа не запущенна).
- */
-void render_idle_program_header()
-{
-    lv_label_set_text_static(zone_summary_count_caption, "Настроено");
-    char count_buf[24];
-    format_zone_count(zone_summary_cache.configured, count_buf, sizeof(count_buf));
-    lv_label_set_text(zone_summary_count, count_buf);
+    /**
+     * @brief Создает элемент легенды для индикаторов зон (цветовой маркер и текст).
+     * @param parent Родительский объект LVGL.
+     * @param color Цвет маркера в формате HEX.
+     * @param text Описание назначения цвета.
+     */
+    void create_zone_legend_entry(lv_obj_t *parent, uint32_t color, const char *text)
+    {
+        lv_obj_t *entry = create_plain_container(parent);
+        lv_obj_set_size(entry, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+        lv_obj_set_style_layout(entry, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_flex_flow(entry, LV_FLEX_FLOW_ROW, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_flex_cross_place(entry, LV_FLEX_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_pad_column(entry, 5, LV_PART_MAIN | LV_STATE_DEFAULT);
 
-    lv_label_set_text_static(zone_summary_time_caption, "Общее время");
-    char time_buf[32];
-    format_duration_minutes(zone_summary_cache.total_minutes, time_buf, sizeof(time_buf));
-    lv_label_set_text(zone_summary_time, time_buf);
-}
+        lv_obj_t *swatch = lv_obj_create(entry);
+        lv_obj_set_size(swatch, 12, 12);
+        lv_obj_set_style_bg_color(swatch, lv_color_hex(color), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_bg_opa(swatch, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_border_width(swatch, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_radius(swatch, 3, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_shadow_width(swatch, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_clickable(swatch, false);
+        lv_obj_set_scrollable(swatch, false);
 
-/**
- * @brief Рендерит шапку сводки программы полива в зависимости от состояния работы.
- */
-void render_zone_program_header()
-{
-    if (zone_summary_count == nullptr || zone_summary_time == nullptr)
-        return;
+        lv_obj_t *label = lv_label_create(entry);
+        lv_obj_set_size(label, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+        lv_obj_set_style_text_color(label, lv_color_hex(ZONE_CARD_TEXT_MUTED), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_label_set_text_static(label, text);
+        lv_obj_set_clickable(label, false);
+        lv_obj_set_scrollable(label, false);
+    }
 
-    if (zone_program_running)
-        render_running_program_header();
-    else
-        render_idle_program_header();
-}
+    /**
+     * @brief Структура для хранения ссылок на подписи статистики программы.
+     */
+    struct ProgramStatLabels
+    {
+        lv_obj_t *caption;
+        lv_obj_t *value;
+    };
 
-/**
- * @brief Создает верхнюю панель сводки программы полива и легенду.
- * @param parent Родительский объект LVGL.
- */
-void create_zone_program_header(lv_obj_t *parent)
-{
-    lv_obj_t *header = create_plain_container(parent);
-    lv_obj_set_width(header, LV_PCT(100));
-    lv_obj_set_height(header, 58);
-    lv_obj_set_style_pad_left(header, 16, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_right(header, 14, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_top(header, 4, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_bottom(header, 2, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_layout(header, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_flow(header, LV_FLEX_FLOW_ROW, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_main_place(header, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_cross_place(header, LV_FLEX_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_track_place(header, LV_FLEX_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_column(header, 8, LV_PART_MAIN | LV_STATE_DEFAULT);
+    /**
+     * @brief Создает блок статистического показателя программы (подпись и значение).
+     * @param parent Родительский объект LVGL.
+     * @param caption Текст подписи (название параметра).
+     * @param value_color Цвет текста значения.
+     * @return Структура с указателями на метки подписи и значения.
+     */
+    ProgramStatLabels create_program_stat(lv_obj_t *parent,
+                                          const char *caption,
+                                          uint32_t value_color)
+    {
+        lv_obj_t *block = create_plain_container(parent);
+        lv_obj_set_size(block, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+        lv_obj_set_style_layout(block, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_flex_flow(block, LV_FLEX_FLOW_COLUMN, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_flex_cross_place(block, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_pad_row(block, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
 
-    lv_obj_t *program_summary = create_plain_container(header);
-    lv_obj_set_size(program_summary, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-    lv_obj_set_style_layout(program_summary, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_flow(program_summary, LV_FLEX_FLOW_ROW, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_main_place(program_summary, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_cross_place(program_summary, LV_FLEX_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_column(program_summary, 24, LV_PART_MAIN | LV_STATE_DEFAULT);
-    const ProgramStatLabels count_labels =
-        create_program_stat(program_summary, "Настроено", 0xffffff);
-    zone_summary_count_caption = count_labels.caption;
-    zone_summary_count = count_labels.value;
-    const ProgramStatLabels time_labels =
-        create_program_stat(program_summary, "Общее время", 0x42a5f5);
-    zone_summary_time_caption = time_labels.caption;
-    zone_summary_time = time_labels.value;
+        lv_obj_t *caption_label = lv_label_create(block);
+        lv_obj_set_size(caption_label, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+        lv_obj_set_style_text_color(caption_label, lv_color_hex(ZONE_CARD_TEXT_MUTED), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_label_set_text_static(caption_label, caption);
 
-    lv_obj_t *spacer = create_plain_container(header);
-    lv_obj_set_height(spacer, 1);
-    lv_obj_set_flex_grow(spacer, 1);
+        lv_obj_t *value_label = lv_label_create(block);
+        lv_obj_set_size(value_label, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+        lv_obj_set_style_text_color(value_label, lv_color_hex(value_color), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_label_set_text_static(value_label, "0");
 
-    lv_obj_t *legend = create_plain_container(header);
-    lv_obj_set_size(legend, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-    lv_obj_set_style_layout(legend, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_flow(legend, LV_FLEX_FLOW_ROW, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_main_place(legend, LV_FLEX_ALIGN_END, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_cross_place(legend, LV_FLEX_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_column(legend, 12, LV_PART_MAIN | LV_STATE_DEFAULT);
-    create_zone_legend_entry(legend, ZONE_BAR_COLOR_IDLE, "Полив");
-    create_zone_legend_entry(legend, ZONE_BAR_COLOR_DW, "Подкормка");
-}
+        return {caption_label, value_label};
+    }
 
-/**
- * @brief Создает карточку отдельной зоны полива с названием, меткой времени и полосой прогресса.
- * @param grid Родительский контейнер (сетка карточек).
- * @param index Индекс зоны (от 0 до PUMP_AMOUNT - 1).
- */
-void create_zone_card(lv_obj_t *grid, int index)
-{
-    lv_obj_t *card = lv_obj_create(grid);
-    zone_cards[index] = card;
-    lv_obj_set_size(card, ZONE_CARD_WIDTH, ZONE_CARD_HEIGHT);
-    lv_obj_set_style_bg_color(card, lv_color_hex(ZONE_CARD_BG), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_opa(card, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_color(card, lv_color_hex(ZONE_CARD_BORDER), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_width(card, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_opa(card, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_radius(card, 10, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_shadow_width(card, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_all(card, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_clickable(card, false);
-    lv_obj_set_scrollable(card, false);
-    lv_obj_set_hidden(card, true);
+    /**
+     * @brief Возвращает текстовое описание для текущего состояния программы полива.
+     * @param state Состояние программы (ZoneProgramState).
+     * @return Строка с описанием состояния на русском языке.
+     */
+    const char *program_state_caption(ZoneProgramState state)
+    {
+        switch (state)
+        {
+        case ZoneProgramState::Paused:
+            return "Пауза";
+        case ZoneProgramState::WaitingForWater:
+            return "Ждём воду";
+        case ZoneProgramState::Running:
+        default:
+            return "В работе";
+        }
+    }
 
-    // Метка с названием зоны (например, "Зона 1")
-    lv_obj_t *title = lv_label_create(card);
-    lv_obj_set_pos(title, 10, 1);
-    lv_obj_set_size(title, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-    lv_obj_set_style_text_color(title, lv_color_hex(0xeceff1), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_label_set_text_fmt(title, "Зона %d", index + 1);
-    lv_obj_set_clickable(title, false);
-    lv_obj_set_scrollable(title, false);
+    /**
+     * @brief Обновляет шапку сводки при запущенной программе полива.
+     */
+    void render_running_program_header()
+    {
+        lv_label_set_text_static(zone_summary_count_caption, program_state_caption(zone_program_state));
+        char position_buf[24];
+        snprintf(position_buf, sizeof(position_buf), "%lu из %lu",
+                 (unsigned long)zone_progress_position,
+                 (unsigned long)zone_progress_total);
+        lv_label_set_text(zone_summary_count, position_buf);
 
-    // Метка времени полива для зоны
-    lv_obj_t *time_label = lv_label_create(card);
-    lv_obj_align(time_label, LV_ALIGN_TOP_RIGHT, -8, 1);
-    lv_obj_set_size(time_label, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-    lv_obj_set_style_text_color(time_label, lv_color_hex(ZONE_CARD_TEXT_MUTED), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_label_set_text_fmt(time_label, "%lu мин", (unsigned long)dw_time[index]);
-    zone_time_labels[index] = time_label;
-    lv_obj_set_clickable(time_label, false);
-    lv_obj_set_scrollable(time_label, false);
+        lv_label_set_text_static(zone_summary_time_caption, "Осталось");
+        char remaining_buf[32];
+        format_duration_minutes(zone_progress_remaining_minutes, remaining_buf, sizeof(remaining_buf));
+        lv_label_set_text(zone_summary_time, remaining_buf);
+    }
 
-    // Полоса прогресса (индикатор выполнения полива)
-    lv_obj_t *bar = lv_bar_create(card);
-    zone_bars[index] = bar;
-    lv_obj_set_pos(bar, 10, ZONE_CARD_HEIGHT - 8);
-    lv_obj_set_size(bar, ZONE_CARD_WIDTH - 20, 5);
-    lv_bar_set_value(bar, 0, LV_ANIM_OFF);
-    lv_obj_set_style_bg_color(bar, lv_color_hex(ZONE_BAR_TRACK), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_opa(bar, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_radius(bar, 2, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_color(bar, lv_color_hex(ZONE_BAR_COLOR_IDLE), LV_PART_INDICATOR | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_opa(bar, LV_OPA_COVER, LV_PART_INDICATOR | LV_STATE_DEFAULT);
-    lv_obj_set_style_radius(bar, 2, LV_PART_INDICATOR | LV_STATE_DEFAULT);
-    lv_obj_set_clickable(bar, false);
-    lv_obj_set_scrollable(bar, false);
-}
+    /**
+     * @brief Обновляет шапку сводки в режиме ожидания (программа не запущенна).
+     */
+    void render_idle_program_header()
+    {
+        lv_label_set_text_static(zone_summary_count_caption, "Настроено");
+        char count_buf[24];
+        format_zone_count(zone_summary_cache.configured, count_buf, sizeof(count_buf));
+        lv_label_set_text(zone_summary_count, count_buf);
+
+        lv_label_set_text_static(zone_summary_time_caption, "Общее время");
+        char time_buf[32];
+        format_duration_minutes(zone_summary_cache.total_minutes, time_buf, sizeof(time_buf));
+        lv_label_set_text(zone_summary_time, time_buf);
+    }
+
+    /**
+     * @brief Рендерит шапку сводки программы полива в зависимости от состояния работы.
+     */
+    void render_zone_program_header()
+    {
+        if (zone_summary_count == nullptr || zone_summary_time == nullptr)
+            return;
+
+        if (zone_program_running)
+            render_running_program_header();
+        else
+            render_idle_program_header();
+    }
+
+    /**
+     * @brief Создает верхнюю панель сводки программы полива и легенду.
+     * @param parent Родительский объект LVGL.
+     */
+    void create_zone_program_header(lv_obj_t *parent)
+    {
+        lv_obj_t *header = create_plain_container(parent);
+        lv_obj_set_width(header, LV_PCT(100));
+        lv_obj_set_height(header, 58);
+        lv_obj_set_style_pad_left(header, 16, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_pad_right(header, 14, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_pad_top(header, 4, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_pad_bottom(header, 2, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_layout(header, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_flex_flow(header, LV_FLEX_FLOW_ROW, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_flex_main_place(header, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_flex_cross_place(header, LV_FLEX_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_flex_track_place(header, LV_FLEX_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_pad_column(header, 8, LV_PART_MAIN | LV_STATE_DEFAULT);
+
+        lv_obj_t *program_summary = create_plain_container(header);
+        lv_obj_set_size(program_summary, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+        lv_obj_set_style_layout(program_summary, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_flex_flow(program_summary, LV_FLEX_FLOW_ROW, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_flex_main_place(program_summary, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_flex_cross_place(program_summary, LV_FLEX_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_pad_column(program_summary, 24, LV_PART_MAIN | LV_STATE_DEFAULT);
+        const ProgramStatLabels count_labels =
+            create_program_stat(program_summary, "Настроено", 0xffffff);
+        zone_summary_count_caption = count_labels.caption;
+        zone_summary_count = count_labels.value;
+        const ProgramStatLabels time_labels =
+            create_program_stat(program_summary, "Общее время", 0x42a5f5);
+        zone_summary_time_caption = time_labels.caption;
+        zone_summary_time = time_labels.value;
+
+        lv_obj_t *spacer = create_plain_container(header);
+        lv_obj_set_height(spacer, 1);
+        lv_obj_set_flex_grow(spacer, 1);
+
+        lv_obj_t *legend = create_plain_container(header);
+        lv_obj_set_size(legend, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+        lv_obj_set_style_layout(legend, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_flex_flow(legend, LV_FLEX_FLOW_ROW, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_flex_main_place(legend, LV_FLEX_ALIGN_END, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_flex_cross_place(legend, LV_FLEX_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_pad_column(legend, 12, LV_PART_MAIN | LV_STATE_DEFAULT);
+        create_zone_legend_entry(legend, ZONE_BAR_COLOR_IDLE, "Полив");
+        create_zone_legend_entry(legend, ZONE_BAR_COLOR_DW, "Подкормка");
+    }
+
+    /**
+     * @brief Создает карточку отдельной зоны полива с названием, меткой времени и полосой прогресса.
+     * @param grid Родительский контейнер (сетка карточек).
+     * @param index Индекс зоны (от 0 до PUMP_AMOUNT - 1).
+     */
+    void create_zone_card(lv_obj_t *grid, int index)
+    {
+        lv_obj_t *card = lv_obj_create(grid);
+        zone_cards[index] = card;
+        lv_obj_set_size(card, ZONE_CARD_WIDTH, ZONE_CARD_HEIGHT);
+        lv_obj_set_style_bg_color(card, lv_color_hex(ZONE_CARD_BG), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_bg_opa(card, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_border_color(card, lv_color_hex(ZONE_CARD_BORDER), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_border_width(card, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_border_opa(card, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_radius(card, 10, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_shadow_width(card, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_pad_all(card, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_clickable(card, false);
+        lv_obj_set_scrollable(card, false);
+        lv_obj_set_hidden(card, true);
+
+        // Метка с названием зоны (например, "Зона 1")
+        lv_obj_t *title = lv_label_create(card);
+        lv_obj_set_pos(title, 10, 1);
+        lv_obj_set_size(title, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+        lv_obj_set_style_text_color(title, lv_color_hex(0xeceff1), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_label_set_text_fmt(title, "Зона %d", index + 1);
+        lv_obj_set_clickable(title, false);
+        lv_obj_set_scrollable(title, false);
+
+        // Метка времени полива для зоны
+        lv_obj_t *time_label = lv_label_create(card);
+        lv_obj_align(time_label, LV_ALIGN_TOP_RIGHT, -8, 1);
+        lv_obj_set_size(time_label, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+        lv_obj_set_style_text_color(time_label, lv_color_hex(ZONE_CARD_TEXT_MUTED), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_label_set_text_fmt(time_label, "%lu мин", (unsigned long)dw_time[index]);
+        zone_time_labels[index] = time_label;
+        lv_obj_set_clickable(time_label, false);
+        lv_obj_set_scrollable(time_label, false);
+
+        // Полоса прогресса (индикатор выполнения полива)
+        lv_obj_t *bar = lv_bar_create(card);
+        zone_bars[index] = bar;
+        lv_obj_set_pos(bar, 10, ZONE_CARD_HEIGHT - 8);
+        lv_obj_set_size(bar, ZONE_CARD_WIDTH - 20, 5);
+        lv_bar_set_value(bar, 0, LV_ANIM_OFF);
+        lv_obj_set_style_bg_color(bar, lv_color_hex(ZONE_BAR_TRACK), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_bg_opa(bar, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_radius(bar, 2, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_bg_color(bar, lv_color_hex(ZONE_BAR_COLOR_IDLE), LV_PART_INDICATOR | LV_STATE_DEFAULT);
+        lv_obj_set_style_bg_opa(bar, LV_OPA_COVER, LV_PART_INDICATOR | LV_STATE_DEFAULT);
+        lv_obj_set_style_radius(bar, 2, LV_PART_INDICATOR | LV_STATE_DEFAULT);
+        lv_obj_set_clickable(bar, false);
+        lv_obj_set_scrollable(bar, false);
+    }
 
 } // namespace
 
@@ -417,7 +418,7 @@ void set_active_zone_card(int zone)
     }
 
     active_zone_card = (zone >= 0 && zone < PUMP_AMOUNT) ? zone : -1;
-    
+
     // Выделяем новую активную карточку и прокручиваем к ней
     if (active_zone_card >= 0 && zone_cards[active_zone_card] != nullptr)
     {
