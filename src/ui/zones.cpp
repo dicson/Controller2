@@ -1,3 +1,11 @@
+/**
+ * @file zones.cpp
+ * @brief Реализация виджетов и логики отображения зон полива в графическом интерфейсе LVGL.
+ * 
+ * Модуль отвечает за создание и обновление карточек зон, индикаторов прогресса полива,
+ * заголовков программы орошения, а также кнопок выбора зон и настройки времени полива.
+ */
+
 #include "zones.h"
 #include "screens.h"
 #include "fonts.h"
@@ -6,35 +14,41 @@
 #include "lv_cpp_utils.h"
 #include "zone_widgets.h"
 
-extern uint32_t dw_time[PUMP_AMOUNT]; // время полива грязной водой
+// Время полива грязной водой для каждой зоны (объявлено в другом модуле)
+extern uint32_t dw_time[PUMP_AMOUNT]; 
 
 namespace {
 
-constexpr uint32_t ZONE_PANEL_BG = 0x0C1216;
-constexpr uint32_t ZONE_PANEL_BORDER = 0x22313A;
-constexpr uint32_t ZONE_CARD_BG = 0x142026;
-constexpr uint32_t ZONE_CARD_BORDER = 0x273B46;
-constexpr uint32_t ZONE_CARD_ACTIVE_BG = 0x19303B;
-constexpr uint32_t ZONE_CARD_ACTIVE_BORDER = 0x42A5F5;
-constexpr uint32_t ZONE_CARD_TEXT_MUTED = 0x9FB3BD;
-constexpr uint32_t ZONE_CARD_EMPTY_HINT = 0x78909C;
-constexpr uint32_t ZONE_BAR_TRACK = 0x263238;
+// Цветовая палитра и геометрические параметры карточек и панелей зон
+constexpr uint32_t ZONE_PANEL_BG = 0x0C1216;          // Фон панели зон
+constexpr uint32_t ZONE_PANEL_BORDER = 0x22313A;      // Цвет границы панели зон
+constexpr uint32_t ZONE_CARD_BG = 0x142026;           // Фон обычной карточки зоны
+constexpr uint32_t ZONE_CARD_BORDER = 0x273B46;       // Граница обычной карточки зоны
+constexpr uint32_t ZONE_CARD_ACTIVE_BG = 0x19303B;    // Фон активной (выбранной/работающей) карточки зоны
+constexpr uint32_t ZONE_CARD_ACTIVE_BORDER = 0x42A5F5;// Граница активной карточки зоны
+constexpr uint32_t ZONE_CARD_TEXT_MUTED = 0x9FB3BD;   // Цвет приглушенного текста
+constexpr uint32_t ZONE_CARD_EMPTY_HINT = 0x78909C;   // Цвет подсказки об отсутствии настроенных зон
+constexpr uint32_t ZONE_BAR_TRACK = 0x263238;         // Цвет трека полосы прогресса
 
+// Размеры и отступы карточек зон
 constexpr int ZONE_CARD_WIDTH = 182;
 constexpr int ZONE_CARD_HEIGHT = 34;
 constexpr int ZONE_CARD_GAP_ROW = 6;
 constexpr int ZONE_CARD_GAP_COLUMN = 8;
 
+// Массивы указателей на элементы интерфейса зон
 lv_obj_t *zone_cards[PUMP_AMOUNT];
 lv_obj_t *zone_bars[PUMP_AMOUNT];
 lv_obj_t *zone_time_labels[PUMP_AMOUNT];
 
+// Элементы шапки сводки по зонам
 lv_obj_t *zone_summary_count_caption = nullptr;
 lv_obj_t *zone_summary_time_caption = nullptr;
 lv_obj_t *zone_summary_count = nullptr;
 lv_obj_t *zone_summary_time = nullptr;
 lv_obj_t *zone_empty_hint = nullptr;
 
+// Кэш и состояние программы полива зон
 ZoneSummary zone_summary_cache{};
 bool zone_program_running = false;
 ZoneProgramState zone_program_state = ZoneProgramState::Running;
@@ -42,8 +56,13 @@ uint32_t zone_progress_position = 0;
 uint32_t zone_progress_total = 0;
 uint32_t zone_progress_remaining_minutes = 0;
 
-int active_zone_card = -1;
+int active_zone_card = -1; // Индекс активной зоны (-1, если нет активной)
 
+/**
+ * @brief Создает простой прозрачный контейнер-обертку без границ и тени.
+ * @param parent Родительский объект LVGL.
+ * @return Указатель на созданный контейнер.
+ */
 lv_obj_t *create_plain_container(lv_obj_t *parent)
 {
     lv_obj_t *obj = lv_obj_create(parent);
@@ -57,6 +76,15 @@ lv_obj_t *create_plain_container(lv_obj_t *parent)
     return obj;
 }
 
+/**
+ * @brief Создает значок (бейджик) с номером зоны заданного размера и позиции.
+ * @param parent Родительский объект LVGL.
+ * @param number Номер зоны (отображается внутри значка).
+ * @param x Координата X.
+ * @param y Координата Y.
+ * @param size Размер значка (ширина и высота).
+ * @return Указатель на созданный объект бейджика.
+ */
 lv_obj_t *create_zone_number_badge_sized(lv_obj_t *parent, int number, int x, int y, int size)
 {
     lv_obj_t *badge = lv_obj_create(parent);
@@ -82,6 +110,12 @@ lv_obj_t *create_zone_number_badge_sized(lv_obj_t *parent, int number, int x, in
     return badge;
 }
 
+/**
+ * @brief Создает элемент легенды для индикаторов зон (цветовой маркер и текст).
+ * @param parent Родительский объект LVGL.
+ * @param color Цвет маркера в формате HEX.
+ * @param text Описание назначения цвета.
+ */
 void create_zone_legend_entry(lv_obj_t *parent, uint32_t color, const char *text)
 {
     lv_obj_t *entry = create_plain_container(parent);
@@ -109,12 +143,22 @@ void create_zone_legend_entry(lv_obj_t *parent, uint32_t color, const char *text
     lv_obj_set_scrollable(label, false);
 }
 
+/**
+ * @brief Структура для хранения ссылок на подписи статистики программы.
+ */
 struct ProgramStatLabels
 {
     lv_obj_t *caption;
     lv_obj_t *value;
 };
 
+/**
+ * @brief Создает блок статистического показателя программы (подпись и значение).
+ * @param parent Родительский объект LVGL.
+ * @param caption Текст подписи (название параметра).
+ * @param value_color Цвет текста значения.
+ * @return Структура с указателями на метки подписи и значения.
+ */
 ProgramStatLabels create_program_stat(lv_obj_t *parent,
                                       const char *caption,
                                       uint32_t value_color)
@@ -139,6 +183,11 @@ ProgramStatLabels create_program_stat(lv_obj_t *parent,
     return {caption_label, value_label};
 }
 
+/**
+ * @brief Возвращает текстовое описание для текущего состояния программы полива.
+ * @param state Состояние программы (ZoneProgramState).
+ * @return Строка с описанием состояния на русском языке.
+ */
 const char *program_state_caption(ZoneProgramState state)
 {
     switch (state)
@@ -153,6 +202,9 @@ const char *program_state_caption(ZoneProgramState state)
     }
 }
 
+/**
+ * @brief Обновляет шапку сводки при запущенной программе полива.
+ */
 void render_running_program_header()
 {
     lv_label_set_text_static(zone_summary_count_caption, program_state_caption(zone_program_state));
@@ -168,6 +220,9 @@ void render_running_program_header()
     lv_label_set_text(zone_summary_time, remaining_buf);
 }
 
+/**
+ * @brief Обновляет шапку сводки в режиме ожидания (программа не запущенна).
+ */
 void render_idle_program_header()
 {
     lv_label_set_text_static(zone_summary_count_caption, "Настроено");
@@ -181,6 +236,9 @@ void render_idle_program_header()
     lv_label_set_text(zone_summary_time, time_buf);
 }
 
+/**
+ * @brief Рендерит шапку сводки программы полива в зависимости от состояния работы.
+ */
 void render_zone_program_header()
 {
     if (zone_summary_count == nullptr || zone_summary_time == nullptr)
@@ -192,6 +250,10 @@ void render_zone_program_header()
         render_idle_program_header();
 }
 
+/**
+ * @brief Создает верхнюю панель сводки программы полива и легенду.
+ * @param parent Родительский объект LVGL.
+ */
 void create_zone_program_header(lv_obj_t *parent)
 {
     lv_obj_t *header = create_plain_container(parent);
@@ -239,6 +301,11 @@ void create_zone_program_header(lv_obj_t *parent)
     create_zone_legend_entry(legend, ZONE_BAR_COLOR_DW, "Подкормка");
 }
 
+/**
+ * @brief Создает карточку отдельной зоны полива с названием, меткой времени и полосой прогресса.
+ * @param grid Родительский контейнер (сетка карточек).
+ * @param index Индекс зоны (от 0 до PUMP_AMOUNT - 1).
+ */
 void create_zone_card(lv_obj_t *grid, int index)
 {
     lv_obj_t *card = lv_obj_create(grid);
@@ -256,6 +323,7 @@ void create_zone_card(lv_obj_t *grid, int index)
     lv_obj_set_scrollable(card, false);
     lv_obj_set_hidden(card, true);
 
+    // Метка с названием зоны (например, "Зона 1")
     lv_obj_t *title = lv_label_create(card);
     lv_obj_set_pos(title, 10, 1);
     lv_obj_set_size(title, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
@@ -264,6 +332,7 @@ void create_zone_card(lv_obj_t *grid, int index)
     lv_obj_set_clickable(title, false);
     lv_obj_set_scrollable(title, false);
 
+    // Метка времени полива для зоны
     lv_obj_t *time_label = lv_label_create(card);
     lv_obj_align(time_label, LV_ALIGN_TOP_RIGHT, -8, 1);
     lv_obj_set_size(time_label, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
@@ -273,6 +342,7 @@ void create_zone_card(lv_obj_t *grid, int index)
     lv_obj_set_clickable(time_label, false);
     lv_obj_set_scrollable(time_label, false);
 
+    // Полоса прогресса (индикатор выполнения полива)
     lv_obj_t *bar = lv_bar_create(card);
     zone_bars[index] = bar;
     lv_obj_set_pos(bar, 10, ZONE_CARD_HEIGHT - 8);
@@ -290,6 +360,11 @@ void create_zone_card(lv_obj_t *grid, int index)
 
 } // namespace
 
+/**
+ * @brief Возвращает объект полосы прогресса (lv_bar_t) для указанной зоны.
+ * @номер зоны (0-indexed).
+ * @return Указатель на объект полосы прогресса или nullptr при неверном индексе.
+ */
 lv_obj_t *get_zone_bar(int zone)
 {
     if (zone < 0 || zone >= PUMP_AMOUNT)
@@ -297,6 +372,11 @@ lv_obj_t *get_zone_bar(int zone)
     return zone_bars[zone];
 }
 
+/**
+ * @brief Возвращает объект карточки указанной зоны.
+ * @param zone Номер зоны (0-indexed).
+ * @return Указатель на объект карточки или nullptr при неверном индексе.
+ */
 lv_obj_t *get_zone_card(int zone)
 {
     if (zone < 0 || zone >= PUMP_AMOUNT)
@@ -304,6 +384,11 @@ lv_obj_t *get_zone_card(int zone)
     return zone_cards[zone];
 }
 
+/**
+ * @brief Обновляет отображаемое время полива на карточке конкретной зоны.
+ * @param zone Номер зоны (0-indexed).
+ * @param minutes Время полива в минутах.
+ */
 void update_zone_card_time(int zone, uint32_t minutes)
 {
     if (zone < 0 || zone >= PUMP_AMOUNT || zone_time_labels[zone] == nullptr)
@@ -311,11 +396,16 @@ void update_zone_card_time(int zone, uint32_t minutes)
     lv_label_set_text_fmt(zone_time_labels[zone], "%lu мин", (unsigned long)minutes);
 }
 
+/**
+ * @brief Устанавливает активную карточку зоны (подсвечивает её и сбрасывает подсветку с предыдущей).
+ * @param zone Индекс активной зоны (-1 для снятия активности со всех).
+ */
 void set_active_zone_card(int zone)
 {
     if (zone == active_zone_card)
         return;
 
+    // Снимаем выделение с предыдущей активной карточки
     if (active_zone_card >= 0 && active_zone_card < PUMP_AMOUNT)
     {
         lv_obj_t *previous = zone_cards[active_zone_card];
@@ -327,6 +417,8 @@ void set_active_zone_card(int zone)
     }
 
     active_zone_card = (zone >= 0 && zone < PUMP_AMOUNT) ? zone : -1;
+    
+    // Выделяем новую активную карточку и прокручиваем к ней
     if (active_zone_card >= 0 && zone_cards[active_zone_card] != nullptr)
     {
         lv_obj_t *current = zone_cards[active_zone_card];
@@ -336,6 +428,10 @@ void set_active_zone_card(int zone)
     }
 }
 
+/**
+ * @brief Устанавливает кэш сводки программы полива и управляет видимостью подсказки о пустых зонах.
+ * @param summary Структура с данными сводки (ZoneSummary).
+ */
 void set_zone_program_summary(const ZoneSummary &summary)
 {
     zone_summary_cache = summary;
@@ -345,6 +441,10 @@ void set_zone_program_summary(const ZoneSummary &summary)
         render_zone_program_header();
 }
 
+/**
+ * @brief Устанавливает флаг активности программы полива и обновляет шапку.
+ * @param running True, если программа запущена; false в противном случае.
+ */
 void set_zone_program_running(bool running)
 {
     if (zone_program_running == running)
@@ -353,6 +453,13 @@ void set_zone_program_running(bool running)
     render_zone_program_header();
 }
 
+/**
+ * @brief Обновляет информацию о прогрессе выполнения программы полива.
+ * @param state Состояние программы (ZoneProgramState).
+ * @param position Текущий шаг/зона.
+ * @param total Общее количество шагов/зон.
+ * @param remaining_minutes Оставшееся время в минутах.
+ */
 void update_zone_program_progress(ZoneProgramState state,
                                   uint32_t position,
                                   uint32_t total,
@@ -366,6 +473,10 @@ void update_zone_program_progress(ZoneProgramState state,
         render_zone_program_header();
 }
 
+/**
+ * @brief Применяет стандартные стили панелей зон (фон, граница, скругления, тень).
+ * @param panel Указатель на объект панели LVGL.
+ */
 static void style_zone_panel(lv_obj_t *panel)
 {
     if (panel == nullptr)
@@ -380,6 +491,10 @@ static void style_zone_panel(lv_obj_t *panel)
     lv_obj_set_style_shadow_width(panel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
 }
 
+/**
+ * @brief Отображает карточку/модальное окно с сообщением о потере связи с релейным блоком.
+ * @param relay_name Название релейного блока, с которым потеряна связь.
+ */
 void show_comm_error_card(const char *relay_name)
 {
     if (objects.message_box_title != nullptr && relay_name != nullptr)
@@ -388,6 +503,9 @@ void show_comm_error_card(const char *relay_name)
         lv_obj_set_hidden(objects.message_box, false);
 }
 
+/**
+ * @brief Создает и инициализирует панель полос прогресса зон, шапку программы и сетку карточек.
+ */
 void create_zone_bars()
 {
     lv_obj_t *parent_obj = objects.bars_panel;
@@ -403,8 +521,10 @@ void create_zone_bars()
     lv_obj_set_style_pad_column(parent_obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_scrollable(parent_obj, false);
 
+    // Создаем заголовок сводки программы
     create_zone_program_header(parent_obj);
 
+    // Создаем контейнер-сетку для карточек зон
     lv_obj_t *grid = lv_obj_create(parent_obj);
     lv_obj_set_width(grid, LV_PCT(100));
     lv_obj_set_flex_grow(grid, 1);
@@ -427,9 +547,11 @@ void create_zone_bars()
     lv_obj_set_scroll_dir(grid, LV_DIR_VER);
     lv_obj_set_scrollbar_mode(grid, LV_SCROLLBAR_MODE_AUTO);
 
+    // Создаем карточки для всех зон
     for (int i = 0; i < PUMP_AMOUNT; i++)
         create_zone_card(grid, i);
 
+    // Создаем плавающую подсказку, если зоны не настроены
     zone_empty_hint = lv_label_create(parent_obj);
     lv_obj_set_size(zone_empty_hint, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
     lv_obj_set_style_text_color(zone_empty_hint, lv_color_hex(ZONE_CARD_EMPTY_HINT), LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -441,11 +563,21 @@ void create_zone_bars()
     lv_obj_set_hidden(zone_empty_hint, true);
 }
 
+/**
+ * @brief Хелпер для создания стандартного бейджика с номером зоны фиксированного размера.
+ * @param parent Родительский объект.
+ * @param number Номер зоны.
+ * @param y Координата Y.
+ * @return Указатель на созданный бейдж.
+ */
 static lv_obj_t *create_zone_number_badge(lv_obj_t *parent, int number, int y)
 {
     return create_zone_number_badge_sized(parent, number, 6, y, 38);
 }
 
+/**
+ * @brief Создает кнопки выбора зон для ручного управления или обзора.
+ */
 void create_zone_selection()
 {
     lv_obj_t *parent_obj = objects.zone_selection;
@@ -481,6 +613,9 @@ void create_zone_selection()
     }
 }
 
+/**
+ * @brief Создает интерактивные кнопки настройки времени полива для каждой зоны.
+ */
 void create_zone_times_buttons()
 {
     lv_obj_t *parent_obj = objects.zone_times;
@@ -516,6 +651,7 @@ void create_zone_times_buttons()
         lv_obj_set_style_text_font(edit_icon, &lv_font_montserrat_14, LV_PART_MAIN | LV_STATE_DEFAULT);
         lv_label_set_text_static(edit_icon, LV_SYMBOL_EDIT);
 
+        // Устанавливаем прозрачность кнопки в зависимости от того, задано ли время полива
         if (dw_time[i] != 0)
             lv_obj_set_style_bg_opa(obj, FULL_OPACITY, LV_PART_MAIN);
         else
@@ -523,6 +659,9 @@ void create_zone_times_buttons()
     }
 }
 
+/**
+ * @brief Инициализирует виджеты зон, применяя стили к панелям и создавая кнопки настройки и выбора.
+ */
 void create_zones_widgets()
 {
     style_zone_panel(objects.obj0);
