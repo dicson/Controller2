@@ -1292,6 +1292,7 @@
                                 "conditionalStyles": [],
                                 "childStyles": []
                               },
+                              "hiddenInEditor": false,
                               "timeline": [],
                               "eventHandlers": [],
                               "identifier": "tank_title_row",
@@ -1316,8 +1317,10 @@
                                     "conditionalStyles": [],
                                     "childStyles": []
                                   },
+                                  "hiddenInEditor": false,
                                   "timeline": [],
                                   "eventHandlers": [],
+                                  "identifier": "tank_icon",
                                   "leftUnit": "px",
                                   "topUnit": "px",
                                   "widthUnit": "content",
@@ -1348,9 +1351,7 @@
                                   "sizeMode": "VIRTUAL",
                                   "value": 0,
                                   "valueType": "literal",
-                                  "previewValue": 0,
-                                  "identifier": "tank_icon",
-                                  "hiddenInEditor": false
+                                  "previewValue": 0
                                 },
                                 {
                                   "objID": "f47ac78d-ef17-4936-ac6a-154a2bcdc227",
@@ -1368,8 +1369,10 @@
                                     "conditionalStyles": [],
                                     "childStyles": []
                                   },
+                                  "hiddenInEditor": false,
                                   "timeline": [],
                                   "eventHandlers": [],
+                                  "identifier": "tank_empty_label",
                                   "leftUnit": "px",
                                   "topUnit": "px",
                                   "widthUnit": "content",
@@ -1401,9 +1404,7 @@
                                   "textType": "literal",
                                   "longMode": "WRAP",
                                   "recolor": false,
-                                  "useStaticText": true,
-                                  "identifier": "tank_empty_label",
-                                  "hiddenInEditor": false
+                                  "useStaticText": true
                                 }
                               ],
                               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -1440,8 +1441,7 @@
                                 }
                               },
                               "group": "",
-                              "groupIndex": 0,
-                              "hiddenInEditor": false
+                              "groupIndex": 0
                             },
                             {
                               "objID": "f01d1cfb-aa6c-4777-b268-daba51ee1db1",
@@ -1459,14 +1459,17 @@
                                 "conditionalStyles": [],
                                 "childStyles": []
                               },
+                              "hiddenInEditor": false,
                               "timeline": [],
                               "eventHandlers": [],
+                              "identifier": "tank_refill_label",
                               "leftUnit": "px",
                               "topUnit": "px",
                               "widthUnit": "content",
                               "heightUnit": "content",
                               "children": [],
                               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                              "hiddenFlag": true,
                               "hiddenFlagType": "literal",
                               "clickableFlagType": "literal",
                               "flagScrollbarMode": "",
@@ -1492,10 +1495,7 @@
                               "textType": "literal",
                               "longMode": "WRAP",
                               "recolor": false,
-                              "useStaticText": true,
-                              "identifier": "tank_refill_label",
-                              "hiddenFlag": true,
-                              "hiddenInEditor": false
+                              "useStaticText": true
                             },
                             {
                               "objID": "fadb47d1-2208-45f4-bf38-62f8da0fc5d6",
@@ -1513,6 +1513,7 @@
                                 "conditionalStyles": [],
                                 "childStyles": []
                               },
+                              "hiddenInEditor": false,
                               "timeline": [],
                               "eventHandlers": [],
                               "identifier": "tank_progress_row",
@@ -1537,6 +1538,7 @@
                                     "conditionalStyles": [],
                                     "childStyles": []
                                   },
+                                  "hiddenInEditor": false,
                                   "timeline": [],
                                   "eventHandlers": [],
                                   "identifier": "tank_time",
@@ -1572,8 +1574,7 @@
                                   "textType": "literal",
                                   "longMode": "WRAP",
                                   "recolor": false,
-                                  "useStaticText": true,
-                                  "hiddenInEditor": false
+                                  "useStaticText": true
                                 },
                                 {
                                   "objID": "7a6b4f9d-5d23-44d9-f4a2-5da41de5d45b",
@@ -1647,6 +1648,7 @@
                                 }
                               ],
                               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                              "hiddenFlag": true,
                               "hiddenFlagType": "literal",
                               "clickableFlag": false,
                               "clickableFlagType": "literal",
@@ -1680,9 +1682,7 @@
                                 }
                               },
                               "group": "",
-                              "groupIndex": 0,
-                              "hiddenFlag": true,
-                              "hiddenInEditor": false
+                              "groupIndex": 0
                             }
                           ],
                           "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
@@ -1789,10 +1789,10 @@
                         {
                           "objID": "d1e2f3a4-b5c6-7890-abcd-ef0123456789",
                           "type": "LVGLContainerWidget",
-                          "left": 0,
-                          "top": 0,
+                          "left": 20,
+                          "top": -144,
                           "width": 100,
-                          "height": 100,
+                          "height": 336,
                           "customInputs": [],
                           "customOutputs": [],
                           "style": {
@@ -1811,6 +1811,7 @@
                           "heightUnit": "px",
                           "children": [],
                           "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                          "hiddenFlag": false,
                           "hiddenFlagType": "literal",
                           "clickableFlag": true,
                           "clickableFlagType": "literal",
@@ -1867,7 +1868,7 @@
                           "MAIN": {
                             "DEFAULT": {
                               "layout": "FLEX",
-                              "flex_flow": "COLUMN",
+                              "flex_flow": "COLUMN_REVERSE",
                               "pad_top": 0,
                               "pad_row": 0,
                               "flex_main_place": "START",
@@ -1924,8 +1925,10 @@
                             "conditionalStyles": [],
                             "childStyles": []
                           },
+                          "hiddenInEditor": false,
                           "timeline": [],
                           "eventHandlers": [],
+                          "identifier": "message_box_icon",
                           "leftUnit": "px",
                           "topUnit": "px",
                           "widthUnit": "content",
@@ -1956,16 +1959,14 @@
                           "sizeMode": "VIRTUAL",
                           "value": 0,
                           "valueType": "literal",
-                          "previewValue": 0,
-                          "identifier": "message_box_icon",
-                          "hiddenInEditor": false
+                          "previewValue": 0
                         },
                         {
                           "objID": "a21cd84c-2f32-43b1-a8b5-0c2ab1b37a50",
                           "type": "LVGLLabelWidget",
                           "left": 46,
                           "top": 14,
-                          "width": 0,
+                          "width": 153,
                           "height": 22,
                           "customInputs": [],
                           "customOutputs": [],
@@ -1976,8 +1977,10 @@
                             "conditionalStyles": [],
                             "childStyles": []
                           },
+                          "hiddenInEditor": false,
                           "timeline": [],
                           "eventHandlers": [],
+                          "identifier": "message_box_title",
                           "leftUnit": "px",
                           "topUnit": "px",
                           "widthUnit": "content",
@@ -2010,9 +2013,7 @@
                           "textType": "literal",
                           "longMode": "WRAP",
                           "recolor": false,
-                          "useStaticText": true,
-                          "identifier": "message_box_title",
-                          "hiddenInEditor": false
+                          "useStaticText": true
                         },
                         {
                           "objID": "eaccf75d-edc3-4c72-b205-d1bcfd049783",
@@ -2030,8 +2031,10 @@
                             "conditionalStyles": [],
                             "childStyles": []
                           },
+                          "hiddenInEditor": false,
                           "timeline": [],
                           "eventHandlers": [],
+                          "identifier": "message_box_text",
                           "leftUnit": "px",
                           "topUnit": "px",
                           "widthUnit": "px",
@@ -2064,9 +2067,7 @@
                           "textType": "literal",
                           "longMode": "WRAP",
                           "recolor": false,
-                          "useStaticText": true,
-                          "identifier": "message_box_text",
-                          "hiddenInEditor": false
+                          "useStaticText": true
                         },
                         {
                           "objID": "5074d5ae-d953-47bb-8bd7-0bdbee3be4f1",
@@ -2106,7 +2107,7 @@
                               "type": "LVGLLabelWidget",
                               "left": 0,
                               "top": 0,
-                              "width": 30,
+                              "width": 130,
                               "height": 22,
                               "customInputs": [],
                               "customOutputs": [],
@@ -2120,6 +2121,7 @@
                               "hiddenInEditor": false,
                               "timeline": [],
                               "eventHandlers": [],
+                              "identifier": "message_box_restart_label",
                               "leftUnit": "px",
                               "topUnit": "px",
                               "widthUnit": "content",
@@ -2152,8 +2154,7 @@
                               "textType": "literal",
                               "longMode": "WRAP",
                               "recolor": false,
-                              "useStaticText": true,
-                              "identifier": "message_box_restart_label"
+                              "useStaticText": true
                             }
                           ],
                           "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_ON_FOCUS|SCROLL_WITH_ARROW|SNAPPABLE",
