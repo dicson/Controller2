@@ -4,6 +4,7 @@
 #include "constants.h"
 #include "instruction_text.h"
 #include "ui/zones.h"
+#include "ui/screens.h"
 
 #define RW_MODE false
 #define RO_MODE true
