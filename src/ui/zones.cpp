@@ -494,28 +494,8 @@ void create_zone_bars()
     // Создаем заголовок сводки программы
     create_zone_program_header(parent_obj);
 
-    // Создаем контейнер-сетку для карточек зон
-    lv_obj_t *grid = lv_obj_create(parent_obj);
-    lv_obj_set_width(grid, LV_PCT(100));
-    lv_obj_set_flex_grow(grid, 1);
-    lv_obj_set_style_bg_opa(grid, LV_OPA_TRANSP, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_width(grid, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_radius(grid, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_shadow_width(grid, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_left(grid, 12, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_right(grid, 12, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_top(grid, 2, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_bottom(grid, 10, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_row(grid, ZONE_CARD_GAP_ROW, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_column(grid, ZONE_CARD_GAP_COLUMN, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_layout(grid, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_flow(grid, LV_FLEX_FLOW_ROW_WRAP, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_main_place(grid, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_cross_place(grid, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_track_place(grid, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_scrollable(grid, true);
-    lv_obj_set_scroll_dir(grid, LV_DIR_VER);
-    lv_obj_set_scrollbar_mode(grid, LV_SCROLLBAR_MODE_AUTO);
+    // Получаем созданную в EEZ Studio сетку карточек зон
+    lv_obj_t *grid = objects.zone_bars_grid;
 
     // Создаем карточки для всех зон
     for (int i = 0; i < PUMP_AMOUNT; i++)

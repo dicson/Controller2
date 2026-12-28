@@ -43,6 +43,7 @@ typedef struct _objects_t {
     lv_obj_t *tank_time;
     lv_obj_t *pause_bar;
     lv_obj_t *bars_panel;
+    lv_obj_t *zone_bars_grid;
     lv_obj_t *message_box;
     lv_obj_t *message_box_icon;
     lv_obj_t *message_box_title;

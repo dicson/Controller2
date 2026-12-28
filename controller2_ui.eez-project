@@ -1785,7 +1785,70 @@
                       "topUnit": "px",
                       "widthUnit": "px",
                       "heightUnit": "px",
-                      "children": [],
+                      "children": [
+                        {
+                          "objID": "d1e2f3a4-b5c6-7890-abcd-ef0123456789",
+                          "type": "LVGLContainerWidget",
+                          "left": 0,
+                          "top": 0,
+                          "width": 100,
+                          "height": 100,
+                          "customInputs": [],
+                          "customOutputs": [],
+                          "style": {
+                            "isStateStyle": false,
+                            "objID": "0882257b-a426-42ce-8bf5-bf06a777bad6",
+                            "useStyle": "default",
+                            "conditionalStyles": [],
+                            "childStyles": []
+                          },
+                          "timeline": [],
+                          "eventHandlers": [],
+                          "identifier": "zone_bars_grid",
+                          "leftUnit": "px",
+                          "topUnit": "px",
+                          "widthUnit": "%",
+                          "heightUnit": "px",
+                          "children": [],
+                          "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                          "hiddenFlagType": "literal",
+                          "clickableFlag": true,
+                          "clickableFlagType": "literal",
+                          "flagScrollbarMode": "AUTO",
+                          "flagScrollDirection": "VER",
+                          "scrollSnapX": "",
+                          "scrollSnapY": "",
+                          "checkedStateType": "literal",
+                          "disabledStateType": "literal",
+                          "states": "",
+                          "localStyles": {
+                            "objID": "f1b2c3d4-e5f6-7890-abcd-ef0123456789",
+                            "definition": {
+                              "MAIN": {
+                                "DEFAULT": {
+                                  "layout": "FLEX",
+                                  "flex_flow": "ROW_WRAP",
+                                  "flex_main_place": "START",
+                                  "flex_cross_place": "START",
+                                  "flex_track_place": "START",
+                                  "pad_left": 12,
+                                  "pad_right": 12,
+                                  "pad_top": 2,
+                                  "pad_bottom": 10,
+                                  "pad_row": 6,
+                                  "pad_column": 8,
+                                  "bg_opa": 0,
+                                  "border_width": 0,
+                                  "radius": 0,
+                                  "shadow_width": 0
+                                }
+                              }
+                            }
+                          },
+                          "group": "",
+                          "groupIndex": 0
+                        }
+                      ],
                       "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_MOMENTUM|SNAPPABLE|SCROLL_CHAIN_HOR|SCROLL_WITH_ARROW",
                       "hiddenFlag": false,
                       "hiddenFlagType": "literal",
