@@ -20,9 +20,7 @@ extern uint32_t dw_time[PUMP_AMOUNT];
 namespace
 {
 
-    // Цветовая палитра и геометрические параметры карточек и панелей зон
-    constexpr uint32_t ZONE_PANEL_BG = 0x0C1216;           // Фон панели зон
-    constexpr uint32_t ZONE_PANEL_BORDER = 0x22313A;       // Цвет границы панели зон
+    // Цветовая палитра и геометрические параметры карточек зон
     constexpr uint32_t ZONE_CARD_BG = 0x142026;            // Фон обычной карточки зоны
     constexpr uint32_t ZONE_CARD_BORDER = 0x273B46;        // Граница обычной карточки зоны
     constexpr uint32_t ZONE_CARD_ACTIVE_BG = 0x19303B;     // Фон активной (выбранной/работающей) карточки зоны
@@ -475,24 +473,6 @@ void update_zone_program_progress(ZoneProgramState state,
 }
 
 /**
- * @brief Применяет стандартные стили панелей зон (фон, граница, скругления, тень).
- * @param panel Указатель на объект панели LVGL.
- */
-static void style_zone_panel(lv_obj_t *panel)
-{
-    if (panel == nullptr)
-        return;
-    lv_obj_set_style_bg_color(panel, lv_color_hex(ZONE_PANEL_BG), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_opa(panel, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_color(panel, lv_color_hex(ZONE_PANEL_BORDER), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_width(panel, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_opa(panel, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_side(panel, LV_BORDER_SIDE_FULL, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_radius(panel, 12, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_shadow_width(panel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-}
-
-/**
  * @brief Отображает карточку/модальное окно с сообщением о потере связи с релейным блоком.
  * @param relay_name Название релейного блока, с которым потеряна связь.
  */
@@ -510,17 +490,6 @@ void show_comm_error_card(const char *relay_name)
 void create_zone_bars()
 {
     lv_obj_t *parent_obj = objects.bars_panel;
-
-    style_zone_panel(parent_obj);
-    lv_obj_set_style_pad_all(parent_obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_layout(parent_obj, LV_LAYOUT_FLEX, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_flow(parent_obj, LV_FLEX_FLOW_COLUMN, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_main_place(parent_obj, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_cross_place(parent_obj, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_flex_track_place(parent_obj, LV_FLEX_ALIGN_START, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_row(parent_obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_pad_column(parent_obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_scrollable(parent_obj, false);
 
     // Создаем заголовок сводки программы
     create_zone_program_header(parent_obj);
@@ -661,12 +630,10 @@ void create_zone_times_buttons()
 }
 
 /**
- * @brief Инициализирует виджеты зон, применяя стили к панелям и создавая кнопки настройки и выбора.
+ * @brief Инициализирует виджеты зон, создавая кнопки настройки и выбора.
  */
 void create_zones_widgets()
 {
-    style_zone_panel(objects.obj0);
-    style_zone_panel(objects.k_panel);
     create_zone_times_buttons();
     create_zone_selection();
     create_zone_bars();
