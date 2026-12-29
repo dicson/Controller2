@@ -12,7 +12,12 @@ void setup()
   Serial.begin(115200);
   delay(500); // Короткая задержка для готовности последовательного порта
   setup_settings();
-  setup_display();
+  if (!setup_display())
+  {
+    Serial.println("Display setup failed");
+    while (true)
+      delay(1000);
+  }
   fill_widgets();
   esp_now_setup();
   pump_setup();
