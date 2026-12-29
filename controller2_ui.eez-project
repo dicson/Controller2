@@ -12324,7 +12324,23 @@
               "disabledStateType": "literal",
               "states": "",
               "localStyles": {
-                "objID": "b18adb37-8d32-44ae-91b9-e53f9aabed2d"
+                "objID": "b18adb37-8d32-44ae-91b9-e53f9aabed2d",
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "layout": "FLEX",
+                      "flex_flow": "COLUMN",
+                      "flex_main_place": "START",
+                      "flex_cross_place": "START",
+                      "flex_track_place": "START",
+                      "pad_left": 6,
+                      "pad_right": 6,
+                      "pad_top": 6,
+                      "pad_bottom": 6,
+                      "pad_row": 2
+                    }
+                  }
+                }
               },
               "group": "",
               "groupIndex": 0

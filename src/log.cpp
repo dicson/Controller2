@@ -220,14 +220,6 @@ void log_screen_refresh()
     lv_obj_clean(objects.log_list);
     objects.log_empty = nullptr;
 
-    lv_obj_set_layout(objects.log_list, LV_LAYOUT_FLEX);
-    lv_obj_set_flex_flow(objects.log_list, LV_FLEX_FLOW_COLUMN);
-    lv_obj_set_flex_align(objects.log_list, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START,
-                          LV_FLEX_ALIGN_START);
-    lv_obj_set_style_pad_all(objects.log_list, 6, LV_PART_MAIN);
-    lv_obj_set_style_pad_row(objects.log_list, 2, LV_PART_MAIN);
-    lv_obj_set_scrollable(objects.log_list, true);
-
     if (log_count() == 0)
     {
         lv_obj_t *label = lv_label_create(objects.log_list);
