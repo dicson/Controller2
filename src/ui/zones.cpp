@@ -3,7 +3,7 @@
  * @brief Реализация виджетов и логики отображения зон полива в графическом интерфейсе LVGL.
  *
  * Модуль отвечает за создание и обновление карточек зон, индикаторов прогресса полива,
- * заголовков программы орошения, а также кнопок выбора зон и настройки времени полива.
+ * кнопок выбора зон и настройки времени, а также текстов сводки программы полива.
  */
 
 #include "zones.h"
@@ -28,11 +28,19 @@ namespace
     constexpr uint32_t ZONE_CARD_TEXT_MUTED = 0x9FB3BD;    // Цвет приглушенного текста
     constexpr uint32_t ZONE_BAR_TRACK = 0x263238;          // Цвет трека полосы прогресса
 
-    // Размеры и отступы карточек зон
+    // Размеры карточек зон
     constexpr int ZONE_CARD_WIDTH = 182;
     constexpr int ZONE_CARD_HEIGHT = 34;
-    constexpr int ZONE_CARD_GAP_ROW = 6;
-    constexpr int ZONE_CARD_GAP_COLUMN = 8;
+
+    // Общие размеры и цвета кнопок и бейджей зон
+    constexpr int ZONE_BUTTON_WIDTH = 185;
+    constexpr int ZONE_BUTTON_HEIGHT = 45;
+    constexpr int ZONE_BUTTON_RADIUS = 6;
+    constexpr uint32_t ZONE_BUTTON_BG = 0x1c6a44;
+    constexpr uint32_t ZONE_TEXT_LIGHT = 0xffffff;
+    constexpr int ZONE_BADGE_X = 6;
+    constexpr int ZONE_BADGE_Y = 3;
+    constexpr int ZONE_BADGE_SIZE = 38;
 
     // Массивы указателей на элементы интерфейса зон
     lv_obj_t *zone_cards[PUMP_AMOUNT];
@@ -49,20 +57,22 @@ namespace
 
     int active_zone_card = -1; // Индекс активной зоны (-1, если нет активной)
 
+    void set_minutes_label_text(lv_obj_t *label, uint32_t minutes)
+    {
+        lv_label_set_text_fmt(label, "%lu мин", (unsigned long)minutes);
+    }
+
     /**
-     * @brief Создает значок (бейджик) с номером зоны заданного размера и позиции.
+     * @brief Создает бейдж с номером зоны.
      * @param parent Родительский объект LVGL.
-     * @param number Номер зоны (отображается внутри значка).
-     * @param x Координата X.
-     * @param y Координата Y.
-     * @param size Размер значка (ширина и высота).
-     * @return Указатель на созданный объект бейджика.
+     * @param number Номер зоны (отображается внутри бейджа).
+     * @return Указатель на созданный бейдж.
      */
-    lv_obj_t *create_zone_number_badge_sized(lv_obj_t *parent, int number, int x, int y, int size)
+    lv_obj_t *create_zone_number_badge(lv_obj_t *parent, int number)
     {
         lv_obj_t *badge = lv_obj_create(parent);
-        lv_obj_set_pos(badge, x, y);
-        lv_obj_set_size(badge, size, size);
+        lv_obj_set_pos(badge, ZONE_BADGE_X, ZONE_BADGE_Y);
+        lv_obj_set_size(badge, ZONE_BADGE_SIZE, ZONE_BADGE_SIZE);
         lv_obj_set_style_bg_color(badge, lv_color_hex(0x0d3b25), LV_PART_MAIN | LV_STATE_DEFAULT);
         lv_obj_set_style_bg_opa(badge, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
         lv_obj_set_style_border_color(badge, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -78,7 +88,7 @@ namespace
         lv_obj_set_size(label, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
         lv_obj_set_style_align(label, LV_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
         lv_obj_set_style_text_font(label, &ui_font_ubuntu_20, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_text_color(label, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_text_color(label, lv_color_hex(ZONE_TEXT_LIGHT), LV_PART_MAIN | LV_STATE_DEFAULT);
         lv_label_set_text_fmt(label, "%d", number);
         return badge;
     }
@@ -121,7 +131,7 @@ namespace
     }
 
     /**
-     * @brief Обновляет шапку сводки в режиме ожидания (программа не запущенна).
+     * @brief Обновляет шапку сводки в режиме ожидания (программа не запущена).
      */
     void render_idle_program_header()
     {
@@ -141,7 +151,10 @@ namespace
      */
     void render_zone_program_header()
     {
-        if (objects.zone_summary_count == nullptr || objects.zone_summary_time == nullptr)
+        if (objects.zone_summary_count_caption == nullptr ||
+            objects.zone_summary_count == nullptr ||
+            objects.zone_summary_time_caption == nullptr ||
+            objects.zone_summary_time == nullptr)
             return;
 
         if (zone_program_running)
@@ -186,7 +199,7 @@ namespace
         lv_obj_align(time_label, LV_ALIGN_TOP_RIGHT, -8, 1);
         lv_obj_set_size(time_label, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
         lv_obj_set_style_text_color(time_label, lv_color_hex(ZONE_CARD_TEXT_MUTED), LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_label_set_text_fmt(time_label, "%lu мин", (unsigned long)dw_time[index]);
+        set_minutes_label_text(time_label, dw_time[index]);
         zone_time_labels[index] = time_label;
         lv_obj_set_clickable(time_label, false);
         lv_obj_set_scrollable(time_label, false);
@@ -211,7 +224,7 @@ namespace
 
 /**
  * @brief Возвращает объект полосы прогресса (lv_bar_t) для указанной зоны.
- * @номер зоны (0-indexed).
+ * @param zone Номер зоны (0-indexed).
  * @return Указатель на объект полосы прогресса или nullptr при неверном индексе.
  */
 lv_obj_t *get_zone_bar(int zone)
@@ -242,7 +255,7 @@ void update_zone_card_time(int zone, uint32_t minutes)
 {
     if (zone < 0 || zone >= PUMP_AMOUNT || zone_time_labels[zone] == nullptr)
         return;
-    lv_label_set_text_fmt(zone_time_labels[zone], "%lu мин", (unsigned long)minutes);
+    set_minutes_label_text(zone_time_labels[zone], minutes);
 }
 
 /**
@@ -334,114 +347,102 @@ void show_comm_error_card(const char *relay_name)
         lv_obj_set_hidden(objects.message_box, false);
 }
 
-/**
- * @brief Создает карточки зон в подготовленной в EEZ Studio сетке.
- */
-void create_zone_bars()
+namespace
 {
-    // Получаем созданную в EEZ Studio сетку карточек зон
-    lv_obj_t *grid = objects.zone_bars_grid;
-
-    // Создаем карточки для всех зон
-    for (int i = 0; i < PUMP_AMOUNT; i++)
-        create_zone_card(grid, i);
-}
-
-/**
- * @brief Хелпер для создания стандартного бейджика с номером зоны фиксированного размера.
- * @param parent Родительский объект.
- * @param number Номер зоны.
- * @param y Координата Y.
- * @return Указатель на созданный бейдж.
- */
-static lv_obj_t *create_zone_number_badge(lv_obj_t *parent, int number, int y)
-{
-    return create_zone_number_badge_sized(parent, number, 6, y, 38);
-}
-
-/**
- * @brief Создает кнопки выбора зон для ручного управления или обзора.
- */
-void create_zone_selection()
-{
-    lv_obj_t *parent_obj = objects.zone_selection;
-    for (int i = 0; i < PUMP_AMOUNT; i++)
+    /**
+     * @brief Применяет общие размер и оформление кнопки зоны.
+     */
+    void style_zone_button(lv_obj_t *button)
     {
-        lv_obj_t *zone_button = lv_button_create(parent_obj);
-        lv_obj_set_size(zone_button, 185, 45);
-        lv_obj_add_event_cb(zone_button, action_zone_selected, LV_EVENT_CLICKED, (void *)0);
-        lv_obj_set_clickable(zone_button, true);
-        add_style_button(zone_button);
-        lv_obj_set_style_bg_color(zone_button, lv_color_hex(0x1c6a44), LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_radius(zone_button, 6, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_max_width(zone_button, 536870911, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_pad_top(zone_button, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_pad_bottom(zone_button, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_pad_left(zone_button, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_pad_right(zone_button, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-
-        lv_obj_t *zone_label = lv_label_create(zone_button);
-        lv_obj_set_pos(zone_label, 64, 0);
-        lv_obj_set_size(zone_label, 116, 22);
-        lv_obj_set_style_text_color(zone_label, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_label_set_text_fmt(zone_label, "%lu мин", dw_time[i]);
-
-        create_zone_number_badge(zone_button, i + 1, 3);
-
-        lv_obj_t *action_label = lv_label_create(zone_button);
-        lv_obj_set_pos(action_label, 64, 22);
-        lv_obj_set_size(action_label, 116, 22);
-        lv_obj_set_style_text_color(action_label, lv_color_hex(0xb7e4c7), LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_label_set_text_static(action_label, "Полить");
-        lv_obj_set_user_data(zone_button, action_label);
+        lv_obj_set_size(button, ZONE_BUTTON_WIDTH, ZONE_BUTTON_HEIGHT);
+        add_style_button(button);
+        lv_obj_set_style_bg_color(button, lv_color_hex(ZONE_BUTTON_BG), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_radius(button, ZONE_BUTTON_RADIUS, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_pad_top(button, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_pad_bottom(button, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_pad_left(button, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_pad_right(button, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     }
-}
 
-/**
- * @brief Создает интерактивные кнопки настройки времени полива для каждой зоны.
- */
-void create_zone_times_buttons()
-{
-    lv_obj_t *parent_obj = objects.zone_times;
-    for (int i = 0; i < PUMP_AMOUNT; i++)
+    /**
+     * @brief Создает карточки зон в подготовленной в EEZ Studio сетке.
+     */
+    void create_zone_cards()
     {
-        lv_obj_t *obj = lv_button_create(parent_obj);
-        lv_obj_set_size(obj, 185, 45);
-        lv_obj_add_event_cb(obj, action_zone_time_clicked, LV_EVENT_RELEASED, (void *)0);
-        lv_obj_set_checkable(obj, false);
-        add_style_button(obj);
-        lv_obj_set_style_bg_color(obj, lv_color_hex(0x1c6a44), LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_radius(obj, 6, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_pad_top(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_pad_bottom(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_pad_left(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_pad_right(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-
-        create_zone_number_badge(obj, i + 1, 3);
-
-        lv_obj_t *time_label = lv_label_create(obj);
-        lv_obj_set_pos(time_label, 64, 10);
-        lv_obj_set_size(time_label, 92, 26);
-        lv_obj_set_event_bubble(time_label, true);
-        lv_obj_set_clickable(time_label, true);
-        lv_obj_set_style_text_color(time_label, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_label_set_text_fmt(time_label, "%lu мин", dw_time[i]);
-        lv_obj_set_ext_click_area(time_label, EXT_CLICK_AREA_SMALL);
-
-        lv_obj_t *edit_icon = lv_label_create(obj);
-        lv_obj_set_size(edit_icon, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-        lv_obj_align(edit_icon, LV_ALIGN_RIGHT_MID, -6, 0);
-        lv_obj_set_style_text_color(edit_icon, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_text_font(edit_icon, &lv_font_montserrat_14, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_label_set_text_static(edit_icon, LV_SYMBOL_EDIT);
-
-        // Устанавливаем прозрачность кнопки в зависимости от того, задано ли время полива
-        if (dw_time[i] != 0)
-            lv_obj_set_style_bg_opa(obj, FULL_OPACITY, LV_PART_MAIN);
-        else
-            lv_obj_set_style_bg_opa(obj, LOW_OPACITY, LV_PART_MAIN);
+        lv_obj_t *grid = objects.zone_bars_grid;
+        for (int i = 0; i < PUMP_AMOUNT; i++)
+            create_zone_card(grid, i);
     }
-}
+
+    /**
+     * @brief Создает кнопки выбора зон для ручного управления или обзора.
+     */
+    void create_zone_selection()
+    {
+        lv_obj_t *parent_obj = objects.zone_selection;
+        for (int i = 0; i < PUMP_AMOUNT; i++)
+        {
+            lv_obj_t *zone_button = lv_button_create(parent_obj);
+            lv_obj_add_event_cb(zone_button, action_zone_selected, LV_EVENT_CLICKED, (void *)0);
+            lv_obj_set_clickable(zone_button, true);
+            style_zone_button(zone_button);
+
+            lv_obj_t *zone_label = lv_label_create(zone_button);
+            lv_obj_set_pos(zone_label, 64, 0);
+            lv_obj_set_size(zone_label, 116, 22);
+            lv_obj_set_style_text_color(zone_label, lv_color_hex(ZONE_TEXT_LIGHT), LV_PART_MAIN | LV_STATE_DEFAULT);
+            set_minutes_label_text(zone_label, dw_time[i]);
+
+            create_zone_number_badge(zone_button, i + 1);
+
+            lv_obj_t *action_label = lv_label_create(zone_button);
+            lv_obj_set_pos(action_label, 64, 22);
+            lv_obj_set_size(action_label, 116, 22);
+            lv_obj_set_style_text_color(action_label, lv_color_hex(0xb7e4c7), LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_label_set_text_static(action_label, "Полить");
+            lv_obj_set_user_data(zone_button, action_label);
+        }
+    }
+
+    /**
+     * @brief Создает интерактивные кнопки настройки времени полива для каждой зоны.
+     */
+    void create_zone_times_buttons()
+    {
+        lv_obj_t *parent_obj = objects.zone_times;
+        for (int i = 0; i < PUMP_AMOUNT; i++)
+        {
+            lv_obj_t *obj = lv_button_create(parent_obj);
+            lv_obj_add_event_cb(obj, action_zone_time_clicked, LV_EVENT_RELEASED, (void *)0);
+            lv_obj_set_checkable(obj, false);
+            style_zone_button(obj);
+
+            create_zone_number_badge(obj, i + 1);
+
+            lv_obj_t *time_label = lv_label_create(obj);
+            lv_obj_set_pos(time_label, 64, 10);
+            lv_obj_set_size(time_label, 92, 26);
+            lv_obj_set_event_bubble(time_label, true);
+            lv_obj_set_clickable(time_label, true);
+            lv_obj_set_style_text_color(time_label, lv_color_hex(ZONE_TEXT_LIGHT), LV_PART_MAIN | LV_STATE_DEFAULT);
+            set_minutes_label_text(time_label, dw_time[i]);
+            lv_obj_set_ext_click_area(time_label, EXT_CLICK_AREA_SMALL);
+
+            lv_obj_t *edit_icon = lv_label_create(obj);
+            lv_obj_set_size(edit_icon, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+            lv_obj_align(edit_icon, LV_ALIGN_RIGHT_MID, -6, 0);
+            lv_obj_set_style_text_color(edit_icon, lv_color_hex(ZONE_TEXT_LIGHT), LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_text_font(edit_icon, &lv_font_montserrat_14, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_label_set_text_static(edit_icon, LV_SYMBOL_EDIT);
+
+            // Прозрачность кнопки зависит от того, задано ли время полива зоны.
+            if (dw_time[i] != 0)
+                lv_obj_set_style_bg_opa(obj, FULL_OPACITY, LV_PART_MAIN);
+            else
+                lv_obj_set_style_bg_opa(obj, LOW_OPACITY, LV_PART_MAIN);
+        }
+    }
+} // namespace
 
 /**
  * @brief Инициализирует виджеты зон, создавая кнопки настройки и выбора.
@@ -450,5 +451,5 @@ void create_zones_widgets()
 {
     create_zone_times_buttons();
     create_zone_selection();
-    create_zone_bars();
+    create_zone_cards();
 }

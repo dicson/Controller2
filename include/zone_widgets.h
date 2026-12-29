@@ -7,7 +7,7 @@
 #include "zone_summary.h"
 
 // Доступ к элементам карточек зон на главном экране.
-// Карточки создаются в рукописном src/ui/zones.h, поэтому обращения
+// Карточки создаются в рукописном src/ui/zones.cpp, поэтому обращения
 // из логики идут через эти функции, а не по индексу в bars_panel.
 lv_obj_t *get_zone_bar(int zone);
 lv_obj_t *get_zone_card(int zone);
