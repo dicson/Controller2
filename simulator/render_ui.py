@@ -40,6 +40,8 @@ SCREENS = [
     ("18_main_comm_error", "main", ["--comm-error"]),
     ("19_main_time_input", "main", ["--time-input"]),
     ("20_main_tank_pause", "main", ["--tank-pause"]),
+    ("21_main_program_finished", "main", ["--program-finished"]),
+    ("22_main_program_stopped", "main", ["--program-stopped"]),
 ]
 
 

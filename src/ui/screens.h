@@ -44,6 +44,12 @@ typedef struct _objects_t {
     lv_obj_t *pause_bar;
     lv_obj_t *bars_panel;
     lv_obj_t *zone_bars_grid;
+    lv_obj_t *zone_program_result;
+    lv_obj_t *zone_program_result_title_row;
+    lv_obj_t *zone_program_result_dot;
+    lv_obj_t *zone_program_result_title;
+    lv_obj_t *zone_program_result_details;
+    lv_obj_t *zone_program_result_hint;
     lv_obj_t *zone_program_header;
     lv_obj_t *zone_program_summary;
     lv_obj_t *zone_summary_count_block;

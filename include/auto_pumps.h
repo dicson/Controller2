@@ -25,11 +25,13 @@ void update_progress_status(bool force = false);
 void update_tank_card(bool visible, bool refilling);
 void send_status_to_pult(struct_message_pult msg = {SYNC_WORD, 0, 0, 0, 0, 0, 0, 0, 0, 0});
 
-// Прогресс текущей программы: общее число зон и число завершённых зон
+// Прогресс текущей программы: состав зон, общее число и число завершённых зон
 void program_progress_reset();
-void program_progress_start(uint32_t total_zones);
-void program_progress_add_zone();
+void program_progress_add_zone(uint8_t zone);
 void program_progress_finish_zone();
+bool program_progress_is_complete();
+bool program_progress_zone_included(uint8_t zone);
+uint32_t program_progress_total();
 
 // Вспомогательные функции
 void MessageToLog(String Message);

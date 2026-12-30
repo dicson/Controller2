@@ -297,13 +297,14 @@ void action_start(lv_event_t *e)
     if (programm_time <= 0)
         return;
 
-    uint32_t configured_zones = 0;
+    hide_zone_program_result();
+
+    program_progress_reset();
     for (byte i = 0; i < PUMP_AMOUNT; i++)
     {
         if (dw_time[i] > 0)
-            ++configured_zones;
+            program_progress_add_zone(i);
     }
-    program_progress_start(configured_zones);
 
     update_zone_summary();
     lv_bar_set_range(objects.prog_bar, 0, programm_time);
@@ -320,6 +321,20 @@ void action_start(lv_event_t *e)
 void action_stop(lv_event_t *e)
 {
     handle_messages();
+    const bool was_running = !lv_obj_is_hidden(objects.stop);
+    const bool completed = was_running && program_progress_is_complete();
+    const uint32_t program_zones_total = program_progress_total();
+
+    uint32_t finished_zones = 0;
+    uint32_t finished_minutes = 0;
+    for (byte i = 0; i < PUMP_AMOUNT; i++)
+    {
+        if (!program_progress_zone_included(i) || !pump_finished[i])
+            continue;
+        ++finished_zones;
+        finished_minutes += dw_time[i];
+    }
+
     // Защита от невалидного current_zone (по умолчанию 255) до назначения зоны в periodTick()
     if (current_zone < PUMP_AMOUNT && !pump_finished[current_zone])
     {
@@ -354,6 +369,12 @@ void action_stop(lv_event_t *e)
         is_paused = !is_paused;
     }
     log_add(LOG_INFO, "Программа остановлена");
+
+    if (was_running)
+        show_zone_program_result(completed,
+                                 finished_zones,
+                                 program_zones_total,
+                                 scale_summary_minutes(finished_minutes, k_dw_time));
 }
 
 void action_log_open(lv_event_t *e)
@@ -572,11 +593,14 @@ void action_zone_selected(lv_event_t *e)
 
     const bool starting_program = lv_obj_is_hidden(objects.stop);
     if (starting_program)
+    {
+        hide_zone_program_result();
         program_progress_reset();
+    }
     if (pump_finished[zone_num])
     {
         pump_finished[zone_num] = false;
-        program_progress_add_zone();
+        program_progress_add_zone((uint8_t)zone_num);
     }
     set_zone_button_in_program(zone_button, true);
 
@@ -709,6 +733,7 @@ void action_input_done(lv_event_t *e)
     time_input_zone = -1;
 
     lv_obj_set_hidden(objects.time_input_overlay, true);
+    hide_zone_program_result();
 
     const uint32_t minutes = (uint32_t)strtoul(time_input_text, nullptr, 10);
 

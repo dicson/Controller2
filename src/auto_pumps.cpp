@@ -21,31 +21,28 @@ bool tank_empty = true;                  // Результат последне�
 uint32_t program_pause_timer;            // Момент (millis), когда программа встала на паузу
 static uint32_t program_zones_total = 0; // Всего зон в текущей программе
 static uint32_t program_zones_done = 0;  // Сколько зон уже завершено
+static uint32_t program_zones_mask = 0;  // Маска зон, участвующих в текущей программе
 TaskHandle_t pultTaskHandle = NULL;      // Дескриптор задачи отправки статусов на пульт
-
-/**
- * @brief Инициализирует счётчик прогресса программы.
- * @param total_zones Общее количество зон в программе.
- */
-void program_progress_start(uint32_t total_zones)
-{
-    program_zones_done = 0;
-    program_zones_total = total_zones;
-}
 
 /**
  * @brief Сбрасывает прогресс программы перед новым запуском.
  */
 void program_progress_reset()
 {
-    program_progress_start(0);
+    program_zones_done = 0;
+    program_zones_total = 0;
+    program_zones_mask = 0;
 }
 
 /**
- * @brief Увеличивает общее количество зон в программе.
+ * @brief Добавляет зону в текущую программу и увеличивает их общее количество.
+ * @param zone Номер зоны.
  */
-void program_progress_add_zone()
+void program_progress_add_zone(uint8_t zone)
 {
+    if (zone >= PUMP_AMOUNT)
+        return;
+    program_zones_mask |= (1UL << zone);
     ++program_zones_total;
 }
 
@@ -56,6 +53,33 @@ void program_progress_finish_zone()
 {
     if (program_zones_done < program_zones_total)
         ++program_zones_done;
+}
+
+/**
+ * @brief Проверяет, что все зоны текущей программы завершены.
+ */
+bool program_progress_is_complete()
+{
+    return program_zones_total > 0 && program_zones_done >= program_zones_total;
+}
+
+/**
+ * @brief Проверяет, участвует ли зона в текущей программе.
+ * @param zone Номер зоны.
+ */
+bool program_progress_zone_included(uint8_t zone)
+{
+    if (zone >= PUMP_AMOUNT)
+        return false;
+    return (program_zones_mask & (1UL << zone)) != 0;
+}
+
+/**
+ * @brief Возвращает общее количество зон в текущей программе.
+ */
+uint32_t program_progress_total()
+{
+    return program_zones_total;
 }
 
 // Предварительное объявление нужно, чтобы передать адрес задачи в xTaskCreatePinnedToCore().
