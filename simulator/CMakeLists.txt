@@ -36,7 +36,10 @@ add_executable(render_ui
     ../src/ui/screens.c
     ../src/ui/styles.c
     ../src/ui/images.c
-    ../src/ui/ui_font_ubuntu_20.c
+    ../src/ui/ui_font_roboto_16.c
+    ../src/ui/ui_font_roboto_20.c
+    ../src/ui/ui_font_roboto_medium_20.c
+    ../src/ui/ui_font_roboto_bold_24.c
     ../src/ui/ui_image_back.c
     ../src/ui/ui_image_revers.c
     ../src/ui/ui_image_warning.c

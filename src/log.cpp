@@ -91,7 +91,7 @@ void render_entry(int index)
 
     lv_obj_t *label = lv_label_create(objects.log_list);
     lv_obj_set_width(label, lv_pct(100));
-    lv_obj_set_style_text_font(label, &ui_font_ubuntu_20, LV_PART_MAIN);
+    lv_obj_set_style_text_font(label, &ui_font_roboto_20, LV_PART_MAIN);
     lv_obj_set_style_text_color(label, color_for(entry.level), LV_PART_MAIN);
     lv_label_set_text(label, line);
 }
@@ -216,18 +216,26 @@ void log_screen_refresh()
     if (objects.log_list == nullptr)
         return;
 
-    // lv_obj_clean() удаляет и метку-заглушку, поэтому указатель обнуляем.
-    lv_obj_clean(objects.log_list);
-    objects.log_empty = nullptr;
-
-    if (log_count() == 0)
+    // Удаляем только строки записей: сгенерированная метка пустого журнала
+    // остаётся в контейнере и переиспользуется.
+    const uint32_t child_count = lv_obj_get_child_count(objects.log_list);
+    for (uint32_t i = child_count; i > 0; i--)
     {
-        lv_obj_t *label = lv_label_create(objects.log_list);
-        lv_obj_set_style_text_font(label, &ui_font_ubuntu_20, LV_PART_MAIN);
-        lv_obj_set_style_text_color(label, lv_color_hex(0x808080), LV_PART_MAIN);
-        lv_label_set_text_static(label, "Журнал пуст");
+        lv_obj_t *child = lv_obj_get_child(objects.log_list, (int32_t)i - 1);
+        if (child != objects.log_empty)
+            lv_obj_delete(child);
     }
-    else
+
+    const bool empty = log_count() == 0;
+    if (objects.log_empty != nullptr)
+        lv_obj_set_hidden(objects.log_empty, !empty);
+    if (objects.log_clear_btn != nullptr)
+    {
+        lv_obj_set_hidden(objects.log_clear_btn, empty);
+        lv_obj_set_disabled(objects.log_clear_btn, empty);
+    }
+
+    if (!empty)
     {
         for (int i = 0; i < log_count(); i++)
             render_entry(i);

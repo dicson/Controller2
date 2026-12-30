@@ -87,7 +87,7 @@ namespace
         lv_obj_t *label = lv_label_create(badge);
         lv_obj_set_size(label, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
         lv_obj_set_style_align(label, LV_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_text_font(label, &ui_font_ubuntu_20, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_text_font(label, &ui_font_roboto_medium_20, LV_PART_MAIN | LV_STATE_DEFAULT);
         lv_obj_set_style_text_color(label, lv_color_hex(ZONE_TEXT_LIGHT), LV_PART_MAIN | LV_STATE_DEFAULT);
         lv_label_set_text_fmt(label, "%d", number);
         return badge;
@@ -343,6 +343,8 @@ void show_comm_error_card(const char *relay_name)
 {
     if (objects.message_box_title != nullptr && relay_name != nullptr)
         lv_label_set_text_fmt(objects.message_box_title, "Связь потеряна: %s", relay_name);
+    if (objects.comm_error_overlay != nullptr)
+        lv_obj_set_hidden(objects.comm_error_overlay, false);
     if (objects.message_box != nullptr)
         lv_obj_set_hidden(objects.message_box, false);
 }
