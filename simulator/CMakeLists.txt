@@ -40,6 +40,8 @@ add_executable(render_ui
     ../src/ui/ui_font_roboto_20.c
     ../src/ui/ui_font_roboto_medium_20.c
     ../src/ui/ui_font_roboto_bold_24.c
+    ../src/ui/ui_font_roboto_bold_40.c
+    ../src/ui/ui_font_roboto_bold_72.c
     ../src/ui/ui_image_back.c
     ../src/ui/ui_image_revers.c
     ../src/ui/ui_image_warning.c

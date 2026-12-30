@@ -11,6 +11,8 @@ extern const lv_font_t ui_font_roboto_16;
 extern const lv_font_t ui_font_roboto_20;
 extern const lv_font_t ui_font_roboto_medium_20;
 extern const lv_font_t ui_font_roboto_bold_24;
+extern const lv_font_t ui_font_roboto_bold_40;
+extern const lv_font_t ui_font_roboto_bold_72;
 
 #ifndef EXT_FONT_DESC_T
 #define EXT_FONT_DESC_T

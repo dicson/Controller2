@@ -18,7 +18,7 @@ python3 simulator/render_ui.py
 - экраны обновления дисплея, выбора обновления, обновления реле, журнала и
   подтверждения очистки журнала;
 - состояния интерфейса: активный полив, пустой бак, пауза при наполнении
-  бака, ошибка связи и открытая клавиатура настройки времени зоны.
+  бака, ошибка связи и модальное окно ввода времени зоны.
 
 Отдельные состояния можно отрендерить вручную:
 
@@ -27,7 +27,7 @@ simulator/build/render_ui main /tmp/pumping.ppm --pumping
 simulator/build/render_ui main /tmp/tank-empty.ppm --tank-empty
 simulator/build/render_ui main /tmp/tank-pause.ppm --tank-pause
 simulator/build/render_ui main /tmp/comm-error.ppm --comm-error
-simulator/build/render_ui main /tmp/keyboard.ppm --keyboard
+simulator/build/render_ui main /tmp/time-input.ppm --time-input
 ```
 
 Другие способы запуска:
@@ -70,7 +70,7 @@ cmake -S simulator -B simulator/build -DLVGL_DIR=/path/to/lvgl
 - Скрытие вкладок и другие изменения, которые делает `fill_widgets()` во время
   запуска, намеренно не воспроизводятся для обычных экранов: предпросмотр
   показывает все вкладки. Состояния `--pumping`, `--tank-empty`, `--tank-pause`,
-  `--comm-error` и `--keyboard` воспроизводят соответствующие изменения виджетов
+  `--comm-error` и `--time-input` воспроизводят соответствующие изменения виджетов
   вручную. Журнал отображается пустым.
 - Проверять загрузку, работу коммуникаций, аварийные состояния и фактический
   экран нужно на стендовой плате с помощью `scripts/board.py`.

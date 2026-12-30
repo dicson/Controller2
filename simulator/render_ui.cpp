@@ -92,6 +92,7 @@ ACTION_STUB(action_log_clear_confirm)
 ACTION_STUB(action_log_clear_cancel)
 ACTION_STUB(action_log_back)
 ACTION_STUB(action_input_cancel)
+ACTION_STUB(action_time_input_key)
 ACTION_STUB(action_settings_cancel)
 
 #undef ACTION_STUB
@@ -330,21 +331,13 @@ void prepare_comm_error_scene(bool demo_zones)
     lv_obj_set_hidden(objects.stop, true);
 }
 
-void prepare_keyboard_scene()
+void prepare_time_input_scene()
 {
     lv_tabview_set_active(objects.tabview, 2, LV_ANIM_OFF);
 
-    lv_obj_t *zone_btn = lv_obj_get_child(objects.zone_times, 1);
-    if (zone_btn) {
-        lv_obj_set_style_border_color(zone_btn, lv_color_hex(0xffc107), LV_PART_MAIN);
-        lv_obj_set_style_border_width(zone_btn, 3, LV_PART_MAIN);
-        lv_obj_set_style_border_opa(zone_btn, LV_OPA_COVER, LV_PART_MAIN);
-    }
-
-    lv_textarea_set_text(objects.input_area, "10");
-    lv_obj_set_hidden(objects.input_area, false);
-    lv_obj_set_hidden(objects.keyboard, false);
-    lv_keyboard_set_textarea(objects.keyboard, objects.input_area);
+    lv_label_set_text(objects.time_input_title, "Зона 2");
+    lv_label_set_text(objects.time_input_value, "10");
+    lv_obj_set_hidden(objects.time_input_overlay, false);
 }
 
 lv_obj_t *screen_object(enum ScreensEnum screen)
@@ -411,7 +404,7 @@ void print_usage(const char *name)
 {
     std::fprintf(stderr,
                  "usage: %s <screen> <output.ppm> [--tab N] [--subtab N] [--empty-zones] "
-                 "[--clear-confirm] [--pumping] [--tank-empty] [--tank-pause] [--comm-error] [--keyboard]\n"
+                 "[--clear-confirm] [--pumping] [--tank-empty] [--tank-pause] [--comm-error] [--time-input]\n"
                  "screens: main, update_display, update_selector, update_relay, log\n",
                  name);
 }
@@ -435,7 +428,7 @@ int main(int argc, char **argv)
     bool tank_empty = false;
     bool tank_pause = false;
     bool comm_error = false;
-    bool keyboard_open = false;
+    bool time_input_open = false;
 
     for (int i = 3; i < argc; ++i) {
         if (std::strcmp(argv[i], "--tab") == 0 && i + 1 < argc) {
@@ -454,8 +447,8 @@ int main(int argc, char **argv)
             tank_pause = true;
         } else if (std::strcmp(argv[i], "--comm-error") == 0) {
             comm_error = true;
-        } else if (std::strcmp(argv[i], "--keyboard") == 0) {
-            keyboard_open = true;
+        } else if (std::strcmp(argv[i], "--time-input") == 0) {
+            time_input_open = true;
         } else {
             print_usage(argv[0]);
             return 2;
@@ -497,8 +490,8 @@ int main(int argc, char **argv)
             prepare_tank_pause_scene(demo_zones);
         if (comm_error)
             prepare_comm_error_scene(demo_zones);
-        if (keyboard_open)
-            prepare_keyboard_scene();
+        if (time_input_open)
+            prepare_time_input_scene();
     }
     if (screen == SCREEN_ID_LOG && clear_confirm)
         lv_obj_set_hidden(objects.log_clear_confirm, false);

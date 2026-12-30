@@ -14,6 +14,8 @@
     "ui_font_roboto_16.c",
     "ui_font_roboto_20.c",
     "ui_font_roboto_bold_24.c",
+    "ui_font_roboto_bold_40.c",
+    "ui_font_roboto_bold_72.c",
     "ui_font_roboto_medium_20.c",
     "ui_image_back.c",
     "ui_image_revers.c",

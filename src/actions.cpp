@@ -13,6 +13,7 @@
 #include "zone_summary.h"
 #include "zone_widgets.h"
 #include <freertos/task.h>
+#include <string.h>
 #include <type_traits>
 
 #define RW_MODE false
@@ -614,76 +615,116 @@ void action_restart(lv_event_t *e)
     ESP.restart();
 }
 
+namespace
+{
+    constexpr int TIME_INPUT_MAX_DIGITS = 2;
+    constexpr uint32_t TIME_INPUT_MAX_MINUTES = 99;
+    constexpr int TIME_INPUT_KEY_CLEAR = 10;
+    constexpr int TIME_INPUT_KEY_BACKSPACE = 11;
+
+    int time_input_zone = -1; // номер редактируемой зоны, -1 — окно закрыто
+    char time_input_text[TIME_INPUT_MAX_DIGITS + 1] = "0";
+
+    void update_time_input_value()
+    {
+        lv_label_set_text(objects.time_input_value, time_input_text);
+    }
+} // namespace
+
 void action_input_cancel(lv_event_t *e)
 {
-    lv_obj_set_hidden(objects.keyboard, true);
-    lv_obj_set_hidden(objects.input_area, true);
-    lv_textarea_set_text(objects.input_area, "");
-    lv_obj_set_user_data(objects.input_area, NULL);
-}
-
-static void highlight_zone(lv_obj_t *selected)
-{
-    uint32_t child_count = lv_obj_get_child_count(objects.zone_times);
-    for (uint32_t i = 0; i < child_count; i++)
-    {
-        lv_obj_t *zone_btn = lv_obj_get_child(objects.zone_times, i);
-        lv_obj_remove_local_style_prop(zone_btn, LV_STYLE_BORDER_COLOR, LV_PART_MAIN);
-        lv_obj_remove_local_style_prop(zone_btn, LV_STYLE_BORDER_WIDTH, LV_PART_MAIN);
-        lv_obj_remove_local_style_prop(zone_btn, LV_STYLE_BORDER_OPA, LV_PART_MAIN);
-    }
-
-    lv_obj_set_style_border_color(selected, lv_color_hex(0xffc107), LV_PART_MAIN);
-    lv_obj_set_style_border_width(selected, 3, LV_PART_MAIN);
-    lv_obj_set_style_border_opa(selected, FULL_OPACITY, LV_PART_MAIN);
+    (void)e;
+    time_input_zone = -1;
+    lv_obj_set_hidden(objects.time_input_overlay, true);
 }
 
 void action_zone_time_clicked(lv_event_t *e)
 {
-    // Клавиатура не знает, какая зона была выбрана, поэтому сохраняем
-    // ссылку на подпись времени в контексте поля ввода.
     lv_obj_t *zone_btn = lv_event_get_current_target_obj(e);
-    highlight_zone(zone_btn);
+    const int zone_num = (int)lv_obj_get_index(zone_btn);
+    if (zone_num < 0 || zone_num >= PUMP_AMOUNT)
+        return;
 
-    lv_obj_t *time_label = lv_obj_get_child(zone_btn, TIME_INPUT_INDEX);
-    lv_obj_set_user_data(objects.input_area, time_label);
+    time_input_zone = zone_num;
 
-    if (lv_obj_is_hidden(objects.keyboard))
+    const uint32_t minutes = dw_time[zone_num] > TIME_INPUT_MAX_MINUTES ? TIME_INPUT_MAX_MINUTES : dw_time[zone_num];
+    snprintf(time_input_text, sizeof(time_input_text), "%lu", (unsigned long)minutes);
+    update_time_input_value();
+    lv_label_set_text_fmt(objects.time_input_title, "Зона %d", zone_num + 1);
+    lv_obj_set_hidden(objects.time_input_overlay, false);
+}
+
+void action_time_input_key(lv_event_t *e)
+{
+    if (time_input_zone < 0)
+        return;
+
+    const int key = (int)(intptr_t)lv_event_get_user_data(e);
+    const size_t len = strlen(time_input_text);
+
+    if (key >= 0 && key <= 9)
     {
-        lv_obj_set_hidden(objects.keyboard, false);
-        lv_obj_set_hidden(objects.input_area, false);
-        lv_obj_set_focused(objects.input_area, true);
+        // Первая цифра заменяет исходный ноль, далее число растёт до двух разрядов.
+        if (len == 1 && time_input_text[0] == '0')
+        {
+            time_input_text[0] = (char)('0' + key);
+        }
+        else if (len < TIME_INPUT_MAX_DIGITS)
+        {
+            time_input_text[len] = (char)('0' + key);
+            time_input_text[len + 1] = '\0';
+        }
+        else
+        {
+            return;
+        }
     }
+    else if (key == TIME_INPUT_KEY_CLEAR)
+    {
+        time_input_text[0] = '0';
+        time_input_text[1] = '\0';
+    }
+    else if (key == TIME_INPUT_KEY_BACKSPACE)
+    {
+        if (len > 1)
+            time_input_text[len - 1] = '\0';
+        else
+            time_input_text[0] = '0';
+    }
+    else
+    {
+        return;
+    }
+
+    update_time_input_value();
 }
 
 void action_input_done(lv_event_t *e)
 {
-    lv_obj_t *time_label = (lv_obj_t *)lv_obj_get_user_data(objects.input_area);
-    if (time_label == NULL)
+    (void)e;
+    if (time_input_zone < 0)
         return;
 
-    lv_obj_t *zone_btn = lv_obj_get_parent(time_label);
-    const char *txt = lv_textarea_get_text(objects.input_area);
-    long minutes = (txt == NULL || txt[0] == '\0') ? 0 : atol(txt);
+    const int zone_num = time_input_zone;
+    time_input_zone = -1;
 
-    lv_obj_set_hidden(objects.keyboard, true);
-    lv_obj_set_hidden(objects.input_area, true);
+    lv_obj_set_hidden(objects.time_input_overlay, true);
+
+    const uint32_t minutes = (uint32_t)strtoul(time_input_text, nullptr, 10);
 
     settings.begin("Settings", RW_MODE);
-    int zone_num = (int)lv_obj_get_index(zone_btn);
-
     dw_time[zone_num] = minutes;
     settings.putBytes("dw_time", dw_time, sizeof(dw_time));
     settings.end();
 
-    lv_label_set_text_fmt(time_label, "%ld мин", minutes);
-    lv_textarea_set_text(objects.input_area, "");
+    lv_obj_t *zone_btn = lv_obj_get_child(objects.zone_times, zone_num);
+    if (zone_btn != nullptr)
+    {
+        lv_obj_t *time_label = lv_obj_get_child(zone_btn, TIME_INPUT_INDEX);
+        if (time_label != nullptr)
+            lv_label_set_text_fmt(time_label, "%lu мин", (unsigned long)minutes);
+        lv_obj_set_style_bg_opa(zone_btn, minutes == 0 ? LOW_OPACITY : FULL_OPACITY, LV_PART_MAIN);
+    }
 
-    if (dw_time[zone_num] == 0)
-        lv_obj_set_style_bg_opa(zone_btn, LOW_OPACITY, LV_PART_MAIN);
-    else
-        lv_obj_set_style_bg_opa(zone_btn, FULL_OPACITY, LV_PART_MAIN);
-
-    lv_obj_set_user_data(objects.input_area, NULL);
     update_zone_list();
 }
