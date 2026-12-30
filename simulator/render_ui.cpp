@@ -122,8 +122,8 @@ void flush_cb(lv_display_t *disp, const lv_area_t *area, uint8_t *px_map)
 
 /**
  * Adds the widgets that the firmware creates in fill_widgets(): zone cards,
- * quick-start buttons, zone time buttons and the zone summary/legend. Static
- * values are filled in to make the preview representative.
+ * quick-start buttons, zone time buttons and the zone summary. Static values
+ * are filled in to make the preview representative.
  */
 void prepare_main_screen(bool demo_zones)
 {
@@ -245,11 +245,14 @@ void prepare_pumping_screen(bool demo_zones, bool waiting_for_water = false)
             progress = 100;
             ++finished_zones;
             elapsed_ms += zone_ms;
+            set_zone_card_finished(zone.index);
         } else if (zone.index == 1) {
             progress = 40;
             has_active_zone = true;
             elapsed_ms += zone_ms * progress / 100;
             set_active_zone_card(zone.index);
+            const uint32_t zone_remaining_ms = zone_ms - zone_ms * progress / 100;
+            update_zone_card_remaining(zone.index, zone_remaining_ms);
         }
         lv_bar_set_value(get_zone_bar(zone.index), progress, LV_ANIM_OFF);
     }

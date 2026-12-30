@@ -23,9 +23,20 @@ namespace
     // Цветовая палитра и геометрические параметры карточек зон
     constexpr uint32_t ZONE_CARD_BG = 0x142026;            // Фон обычной карточки зоны
     constexpr uint32_t ZONE_CARD_BORDER = 0x273B46;        // Граница обычной карточки зоны
+    constexpr uint32_t ZONE_CARD_TITLE = 0xECEFF1;         // Цвет названия обычной карточки
+    constexpr uint32_t ZONE_CARD_TEXT_MUTED = 0x9FB3BD;    // Цвет приглушенного текста
     constexpr uint32_t ZONE_CARD_ACTIVE_BG = 0x19303B;     // Фон активной (выбранной/работающей) карточки зоны
     constexpr uint32_t ZONE_CARD_ACTIVE_BORDER = 0x42A5F5; // Граница активной карточки зоны
-    constexpr uint32_t ZONE_CARD_TEXT_MUTED = 0x9FB3BD;    // Цвет приглушенного текста
+    constexpr uint32_t ZONE_CARD_ACTIVE_TIME = 0x90CAF9;   // Цвет оставшегося времени активной зоны
+    constexpr uint32_t ZONE_CARD_QUEUED_BG = 0x101B21;     // Фон ожидающей зоны
+    constexpr uint32_t ZONE_CARD_QUEUED_BORDER = 0x1F2F37; // Граница ожидающей зоны
+    constexpr uint32_t ZONE_CARD_QUEUED_TITLE = 0x9FB3BD;  // Цвет названия ожидающей зоны
+    constexpr uint32_t ZONE_CARD_QUEUED_TIME = 0x78909C;   // Цвет времени ожидающей зоны
+    constexpr uint32_t ZONE_CARD_DONE_BG = 0x10251B;       // Фон завершённой зоны
+    constexpr uint32_t ZONE_CARD_DONE_BORDER = 0x2E7D32;   // Граница завершённой зоны
+    constexpr uint32_t ZONE_CARD_DONE_TITLE = 0xD6DEE3;    // Цвет названия завершённой зоны
+    constexpr uint32_t ZONE_CARD_DONE_TIME = 0xA5D6A7;     // Цвет времени завершённой зоны
+    constexpr uint32_t ZONE_CARD_DONE_ICON = 0x4CAF50;     // Цвет галочки завершённой зоны
     constexpr uint32_t ZONE_BAR_TRACK = 0x263238;          // Цвет трека полосы прогресса
 
     // Оформление карточки итога программы: успешное завершение и остановка.
@@ -57,7 +68,19 @@ namespace
     // Массивы указателей на элементы интерфейса зон
     lv_obj_t *zone_cards[PUMP_AMOUNT];
     lv_obj_t *zone_bars[PUMP_AMOUNT];
+    lv_obj_t *zone_titles[PUMP_AMOUNT];
     lv_obj_t *zone_time_labels[PUMP_AMOUNT];
+    lv_obj_t *zone_check_icons[PUMP_AMOUNT];
+
+    enum class ZoneCardState : uint8_t
+    {
+        Idle,
+        Queued,
+        Active,
+        Finished,
+    };
+    ZoneCardState zone_card_states[PUMP_AMOUNT] = {};
+    uint32_t zone_active_remaining[PUMP_AMOUNT] = {};
 
     // Кэш и состояние программы полива зон
     ZoneSummary zone_summary_cache{};
@@ -72,6 +95,84 @@ namespace
     void set_minutes_label_text(lv_obj_t *label, uint32_t minutes)
     {
         lv_label_set_text_fmt(label, "%lu мин", (unsigned long)minutes);
+    }
+
+    /**
+     * @brief Применяет к карточке зоны оформление одного из состояний программы.
+     * @param zone Номер зоны (0-indexed).
+     * @param state Новое состояние карточки.
+     */
+    void apply_zone_card_state(int zone, ZoneCardState state)
+    {
+        if (zone < 0 || zone >= PUMP_AMOUNT || zone_cards[zone] == nullptr)
+            return;
+
+        zone_card_states[zone] = state;
+        uint32_t bg = ZONE_CARD_BG;
+        uint32_t border = ZONE_CARD_BORDER;
+        uint32_t title_color = ZONE_CARD_TITLE;
+        uint32_t time_color = ZONE_CARD_TEXT_MUTED;
+        bool show_check = false;
+
+        switch (state)
+        {
+        case ZoneCardState::Queued:
+            bg = ZONE_CARD_QUEUED_BG;
+            border = ZONE_CARD_QUEUED_BORDER;
+            title_color = ZONE_CARD_QUEUED_TITLE;
+            time_color = ZONE_CARD_QUEUED_TIME;
+            break;
+        case ZoneCardState::Active:
+            bg = ZONE_CARD_ACTIVE_BG;
+            border = ZONE_CARD_ACTIVE_BORDER;
+            title_color = ZONE_CARD_TITLE;
+            time_color = ZONE_CARD_ACTIVE_TIME;
+            break;
+        case ZoneCardState::Finished:
+            bg = ZONE_CARD_DONE_BG;
+            border = ZONE_CARD_DONE_BORDER;
+            title_color = ZONE_CARD_DONE_TITLE;
+            time_color = ZONE_CARD_DONE_TIME;
+            show_check = true;
+            break;
+        case ZoneCardState::Idle:
+        default:
+            break;
+        }
+
+        lv_obj_set_style_bg_color(zone_cards[zone], lv_color_hex(bg), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_border_color(zone_cards[zone], lv_color_hex(border), LV_PART_MAIN | LV_STATE_DEFAULT);
+
+        if (zone_titles[zone] != nullptr)
+            lv_obj_set_style_text_color(zone_titles[zone], lv_color_hex(title_color), LV_PART_MAIN | LV_STATE_DEFAULT);
+
+        if (zone_time_labels[zone] != nullptr)
+        {
+            lv_obj_set_style_text_color(zone_time_labels[zone], lv_color_hex(time_color), LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_align(zone_time_labels[zone], LV_ALIGN_TOP_RIGHT, show_check ? -26 : -8, 1);
+            if (state == ZoneCardState::Active)
+            {
+                zone_active_remaining[zone] = UINT32_MAX;
+                lv_label_set_text_static(zone_time_labels[zone], "—");
+            }
+            else
+            {
+                set_minutes_label_text(zone_time_labels[zone], dw_time[zone]);
+            }
+        }
+
+        if (zone_check_icons[zone] != nullptr)
+            lv_obj_set_hidden(zone_check_icons[zone], !show_check);
+    }
+
+    /**
+     * @brief Возвращает все карточки зон в обычное состояние вне программы.
+     */
+    void reset_zone_card_states()
+    {
+        active_zone_card = -1;
+        for (int i = 0; i < PUMP_AMOUNT; ++i)
+            apply_zone_card_state(i, ZoneCardState::Idle);
     }
 
     /**
@@ -115,12 +216,12 @@ namespace
         switch (state)
         {
         case ZoneProgramState::Paused:
-            return "Пауза";
+            return "Пауза:";
         case ZoneProgramState::WaitingForWater:
-            return "Ждём воду";
+            return "Ждём воду:";
         case ZoneProgramState::Running:
         default:
-            return "В работе";
+            return "В работе:";
         }
     }
 
@@ -136,7 +237,7 @@ namespace
                  (unsigned long)zone_progress_total);
         lv_label_set_text(objects.zone_summary_count, position_buf);
 
-        lv_label_set_text_static(objects.zone_summary_time_caption, "Осталось");
+        lv_label_set_text_static(objects.zone_summary_time_caption, "Осталось:");
         char remaining_buf[32];
         format_duration_minutes(zone_progress_remaining_minutes, remaining_buf, sizeof(remaining_buf));
         lv_label_set_text(objects.zone_summary_time, remaining_buf);
@@ -147,12 +248,12 @@ namespace
      */
     void render_idle_program_header()
     {
-        lv_label_set_text_static(objects.zone_summary_count_caption, "Настроено");
+        lv_label_set_text_static(objects.zone_summary_count_caption, "Настроено:");
         char count_buf[24];
         format_zone_count(zone_summary_cache.configured, count_buf, sizeof(count_buf));
         lv_label_set_text(objects.zone_summary_count, count_buf);
 
-        lv_label_set_text_static(objects.zone_summary_time_caption, "Общее время");
+        lv_label_set_text_static(objects.zone_summary_time_caption, "Общее время:");
         char time_buf[32];
         format_duration_minutes(zone_summary_cache.total_minutes, time_buf, sizeof(time_buf));
         lv_label_set_text(objects.zone_summary_time, time_buf);
@@ -199,9 +300,10 @@ namespace
 
         // Метка с названием зоны (например, "Зона 1")
         lv_obj_t *title = lv_label_create(card);
+        zone_titles[index] = title;
         lv_obj_set_pos(title, 10, 1);
         lv_obj_set_size(title, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-        lv_obj_set_style_text_color(title, lv_color_hex(0xeceff1), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_text_color(title, lv_color_hex(ZONE_CARD_TITLE), LV_PART_MAIN | LV_STATE_DEFAULT);
         lv_label_set_text_fmt(title, "Зона %d", index + 1);
         lv_obj_set_clickable(title, false);
         lv_obj_set_scrollable(title, false);
@@ -215,6 +317,21 @@ namespace
         zone_time_labels[index] = time_label;
         lv_obj_set_clickable(time_label, false);
         lv_obj_set_scrollable(time_label, false);
+
+        // Галочка завершённой зоны; показывается только во время программы.
+        lv_obj_t *check = lv_label_create(card);
+        zone_check_icons[index] = check;
+        lv_obj_set_size(check, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+        lv_obj_align(check, LV_ALIGN_TOP_RIGHT, -8, 4);
+        lv_obj_set_style_text_font(check, &lv_font_montserrat_14, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_text_color(check, lv_color_hex(ZONE_CARD_DONE_ICON), LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_label_set_text_static(check, LV_SYMBOL_OK);
+        lv_obj_set_hidden(check, true);
+        lv_obj_set_clickable(check, false);
+        lv_obj_set_scrollable(check, false);
+
+        zone_card_states[index] = ZoneCardState::Idle;
+        zone_active_remaining[index] = UINT32_MAX;
 
         // Полоса прогресса (индикатор выполнения полива)
         lv_obj_t *bar = lv_bar_create(card);
@@ -279,15 +396,11 @@ void set_active_zone_card(int zone)
     if (zone == active_zone_card)
         return;
 
-    // Снимаем выделение с предыдущей активной карточки
-    if (active_zone_card >= 0 && active_zone_card < PUMP_AMOUNT)
+    // Предыдущая активная зона возвращается в очередь, если не была завершена.
+    if (active_zone_card >= 0 && active_zone_card < PUMP_AMOUNT &&
+        zone_card_states[active_zone_card] == ZoneCardState::Active)
     {
-        lv_obj_t *previous = zone_cards[active_zone_card];
-        if (previous != nullptr)
-        {
-            lv_obj_set_style_bg_color(previous, lv_color_hex(ZONE_CARD_BG), LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_border_color(previous, lv_color_hex(ZONE_CARD_BORDER), LV_PART_MAIN | LV_STATE_DEFAULT);
-        }
+        apply_zone_card_state(active_zone_card, zone_program_running ? ZoneCardState::Queued : ZoneCardState::Idle);
     }
 
     active_zone_card = (zone >= 0 && zone < PUMP_AMOUNT) ? zone : -1;
@@ -295,11 +408,64 @@ void set_active_zone_card(int zone)
     // Выделяем новую активную карточку и прокручиваем к ней
     if (active_zone_card >= 0 && zone_cards[active_zone_card] != nullptr)
     {
-        lv_obj_t *current = zone_cards[active_zone_card];
-        lv_obj_set_style_bg_color(current, lv_color_hex(ZONE_CARD_ACTIVE_BG), LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_border_color(current, lv_color_hex(ZONE_CARD_ACTIVE_BORDER), LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_scroll_to_view(current, LV_ANIM_OFF);
+        apply_zone_card_state(active_zone_card, ZoneCardState::Active);
+        lv_obj_scroll_to_view(zone_cards[active_zone_card], LV_ANIM_OFF);
     }
+}
+
+/**
+ * @brief Отмечает карточку зоны как завершённую в текущей программе.
+ * @param zone Номер зоны (0-indexed).
+ */
+void set_zone_card_finished(int zone)
+{
+    if (zone < 0 || zone >= PUMP_AMOUNT)
+        return;
+    apply_zone_card_state(zone, ZoneCardState::Finished);
+    if (active_zone_card == zone)
+        active_zone_card = -1;
+}
+
+/**
+ * @brief Возвращает карточку зоны в состояние ожидания в очереди программы.
+ * @param zone Номер зоны (0-indexed).
+ */
+void set_zone_card_queued(int zone)
+{
+    if (zone < 0 || zone >= PUMP_AMOUNT)
+        return;
+    apply_zone_card_state(zone, ZoneCardState::Queued);
+    if (active_zone_card == zone)
+        active_zone_card = -1;
+}
+
+/**
+ * @brief Обновляет оставшееся время на карточке активной зоны.
+ * @param zone Номер зоны (0-indexed).
+ * @param remaining_ms Оставшееся время зоны в миллисекундах.
+ */
+void update_zone_card_remaining(int zone, uint32_t remaining_ms)
+{
+    if (zone < 0 || zone >= PUMP_AMOUNT || zone_time_labels[zone] == nullptr)
+        return;
+    if (zone_card_states[zone] != ZoneCardState::Active)
+        return;
+
+    // Последнюю минуту показываем в секундах, чтобы короткие интервалы
+    // (в том числе в отладочном режиме) не отображались как «1 мин».
+    const bool show_seconds = remaining_ms < 60000u;
+    const uint32_t value = show_seconds
+                               ? (remaining_ms + 999u) / 1000u
+                               : (remaining_ms + 59999u) / 60000u;
+    const uint32_t cache_key = show_seconds ? (value | 0x80000000u) : value;
+    if (zone_active_remaining[zone] == cache_key)
+        return;
+    zone_active_remaining[zone] = cache_key;
+
+    if (show_seconds)
+        lv_label_set_text_fmt(zone_time_labels[zone], "%lu с", (unsigned long)value);
+    else
+        set_minutes_label_text(zone_time_labels[zone], value);
 }
 
 /**
@@ -324,6 +490,15 @@ void set_zone_program_running(bool running)
     if (zone_program_running == running)
         return;
     zone_program_running = running;
+    reset_zone_card_states();
+    if (running)
+    {
+        for (int i = 0; i < PUMP_AMOUNT; ++i)
+        {
+            if (dw_time[i] > 0)
+                apply_zone_card_state(i, ZoneCardState::Queued);
+        }
+    }
     render_zone_program_header();
 }
 

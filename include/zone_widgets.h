@@ -17,6 +17,11 @@ void update_zone_card_time(int zone, uint32_t minutes);
 
 // Подсвечивает карточку активной зоны; -1 сбрасывает подсветку.
 void set_active_zone_card(int zone);
+// Отмечает карточку зоны как завершённую и возвращает её в очередь ожидания.
+void set_zone_card_finished(int zone);
+void set_zone_card_queued(int zone);
+// Обновляет оставшееся время на карточке активной зоны.
+void update_zone_card_remaining(int zone, uint32_t remaining_ms);
 
 // Сводка по настроенным зонам в заголовке панели.
 void set_zone_program_summary(const ZoneSummary &summary);

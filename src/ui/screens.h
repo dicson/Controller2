@@ -59,13 +59,6 @@ typedef struct _objects_t {
     lv_obj_t *zone_summary_time_caption;
     lv_obj_t *zone_summary_time;
     lv_obj_t *zone_program_spacer;
-    lv_obj_t *zone_program_legend;
-    lv_obj_t *zone_program_legend_watering;
-    lv_obj_t *zone_program_legend_watering_swatch;
-    lv_obj_t *zone_program_legend_watering_label;
-    lv_obj_t *zone_program_legend_feed;
-    lv_obj_t *zone_program_legend_feed_swatch;
-    lv_obj_t *zone_program_legend_feed_label;
     lv_obj_t *zone_empty_hint;
     lv_obj_t *k_panel;
     lv_obj_t *obj0;

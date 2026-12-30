@@ -280,6 +280,7 @@ void flowTick()
             zoneTimer = millis(); // фиксируем момент окончания зоны
             pump_finished[i] = true;
             program_progress_finish_zone();
+            set_zone_card_finished(i);
             update_zone_summary();
             log_addf(LOG_INFO, "Зона %d: финиш", i + 1);
 
@@ -554,6 +555,19 @@ static ProgramProgressSnapshot build_program_progress_snapshot()
 }
 
 /**
+ * @brief Возвращает оставшееся время активной зоны с учётом паузы.
+ */
+static uint32_t get_active_zone_remaining_ms()
+{
+    if (!now_pumping || current_zone < 0 || current_zone >= PUMP_AMOUNT || pump_finished[current_zone])
+        return 0;
+    const uint32_t zone_total = getDirtyWaterDurationMs(current_zone);
+    const uint32_t now_ms = is_paused ? program_pause_timer : millis();
+    const uint32_t elapsed = now_ms - pump_timers[current_zone];
+    return elapsed >= zone_total ? 0 : zone_total - elapsed;
+}
+
+/**
  * @brief Формирует и обновляет явный статус выполнения программы.
  */
 void update_progress_status(bool force)
@@ -575,6 +589,8 @@ void update_progress_status(bool force)
                                  snapshot.active_position,
                                  snapshot.total,
                                  snapshot.remaining_minutes);
+    if (now_pumping && current_zone >= 0 && current_zone < PUMP_AMOUNT && !pump_finished[current_zone])
+        update_zone_card_remaining(current_zone, get_active_zone_remaining_ms());
 
     // Текст метки меняем только при изменении, чтобы не вызывать лишнюю перерисовку.
     if (strcmp(snapshot.status, last_status) == 0)
@@ -607,7 +623,10 @@ void update_bars(bool resetFlag)
     last_ui_update = millis();
 
     // Нет активной зоны или программа остановлена: обновляем только статус на пульте.
-    if (current_zone >= PUMP_AMOUNT || lv_obj_is_hidden(objects.stop))
+    // После завершения зоны current_zone ещё указывает на неё до запуска следующей,
+    // поэтому завершённую карточку нельзя снова переводить в активное состояние.
+    if (current_zone >= PUMP_AMOUNT || lv_obj_is_hidden(objects.stop) ||
+        !now_pumping || pump_finished[current_zone])
     {
         send_status_to_pult();
         return;
@@ -627,6 +646,8 @@ void update_bars(bool resetFlag)
     // 2. Обновление UI Баров
     lv_obj_t *bar = get_zone_bar(current_zone);
     set_active_zone_card(current_zone);
+    const uint32_t zone_remaining_ms = time > time_pass ? time - time_pass : 0;
+    update_zone_card_remaining(current_zone, zone_remaining_ms);
 
     // Градиент подкормки применяем один раз при смене активной зоны.
     if (current_zone != last_zone_styled && plant_food)

@@ -601,6 +601,7 @@ void action_zone_selected(lv_event_t *e)
     {
         pump_finished[zone_num] = false;
         program_progress_add_zone((uint8_t)zone_num);
+        set_zone_card_queued(zone_num);
     }
     set_zone_button_in_program(zone_button, true);
 
@@ -625,7 +626,9 @@ void action_zone_selected(lv_event_t *e)
     for (byte i = 0; i < PUMP_AMOUNT; i++)
     {
         lv_obj_t *card = get_zone_card(i);
-        const bool zone_in_program = dw_time[i] > 0 && !pump_finished[i];
+        // В быстром запуске показываем все зоны программы, включая уже
+        // завершённые, чтобы их отметка не пропадала при добавлении новой зоны.
+        const bool zone_in_program = program_progress_zone_included(i);
         lv_obj_set_hidden(card, !zone_in_program);
     }
 
