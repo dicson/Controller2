@@ -5,7 +5,7 @@
 #include <cstring>
 #include <ctime>
 
-#include "instruction_text.h"
+#include "instruction.h"
 #include "zone_summary.h"
 #include "zone_widgets.h"
 #include "ui/actions.h"
@@ -143,7 +143,7 @@ void prepare_main_screen(bool demo_zones)
     lv_label_set_text_fmt(objects.pump_pct, "%d%%", DEFAULT_PUMP_ACTIVE_PCT);
     lv_label_set_text(objects.version, VERSION);
 
-    lv_label_set_text_static(objects.instruction_text, instruction_text);
+    create_instruction_widgets();
     create_zones_widgets();
 
     const ZoneSummary summary = calculate_zone_summary(dw_time, pump_finished, DEFAULT_K_DW_TIME);

@@ -7617,62 +7617,7 @@
                               "topUnit": "px",
                               "widthUnit": "px",
                               "heightUnit": "px",
-                              "children": [
-                                {
-                                  "objID": "7fcd2056-ab37-44f3-8843-ba582bc11f74",
-                                  "type": "LVGLLabelWidget",
-                                  "left": 16,
-                                  "top": 14,
-                                  "width": 580,
-                                  "height": 22,
-                                  "customInputs": [],
-                                  "customOutputs": [],
-                                  "style": {
-                                    "isStateStyle": false,
-                                    "objID": "c2028940-18ec-4312-aadf-73d3424aae6a",
-                                    "useStyle": "default",
-                                    "conditionalStyles": [],
-                                    "childStyles": []
-                                  },
-                                  "timeline": [],
-                                  "eventHandlers": [],
-                                  "identifier": "instruction_text",
-                                  "leftUnit": "px",
-                                  "topUnit": "px",
-                                  "widthUnit": "px",
-                                  "heightUnit": "content",
-                                  "children": [],
-                                  "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
-                                  "hiddenFlagType": "literal",
-                                  "clickableFlagType": "literal",
-                                  "flagScrollbarMode": "",
-                                  "flagScrollDirection": "",
-                                  "scrollSnapX": "",
-                                  "scrollSnapY": "",
-                                  "checkedStateType": "literal",
-                                  "disabledStateType": "literal",
-                                  "states": "",
-                                  "localStyles": {
-                                    "objID": "e5700d7b-49a7-4833-bef2-883d0b78c1ed",
-                                    "definition": {
-                                      "MAIN": {
-                                        "DEFAULT": {
-                                          "text_color": "#ECEFF0",
-                                          "text_line_space": 4,
-                                          "text_font": "Roboto 20"
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "group": "",
-                                  "groupIndex": 0,
-                                  "text": "Инструкция",
-                                  "textType": "literal",
-                                  "longMode": "WRAP",
-                                  "recolor": false,
-                                  "useStaticText": true
-                                }
-                              ],
+                              "children": [],
                               "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
                               "hiddenFlagType": "literal",
                               "clickableFlag": true,
@@ -7696,18 +7641,24 @@
                                       "border_opa": 255,
                                       "border_side": "FULL",
                                       "radius": 12,
-                                      "pad_top": 0,
-                                      "pad_bottom": 0,
-                                      "pad_left": 0,
-                                      "pad_right": 0,
-                                      "pad_row": 0,
-                                      "pad_column": 0
+                                      "pad_top": 12,
+                                      "pad_bottom": 12,
+                                      "pad_left": 12,
+                                      "pad_right": 12,
+                                      "pad_row": 8,
+                                      "pad_column": 0,
+                                      "layout": "FLEX",
+                                      "flex_flow": "COLUMN",
+                                      "flex_main_place": "START",
+                                      "flex_cross_place": "START",
+                                      "flex_track_place": "START"
                                     }
                                   }
                                 }
                               },
                               "group": "",
-                              "groupIndex": 0
+                              "groupIndex": 0,
+                              "identifier": "instruction_list"
                             }
                           ],
                           "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",

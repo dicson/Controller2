@@ -2,7 +2,7 @@
 #include <Preferences.h>
 #include "auto_pumps.h"
 #include "constants.h"
-#include "instruction_text.h"
+#include "instruction.h"
 #include "ui/zones.h"
 #include "ui/screens.h"
 
@@ -119,5 +119,5 @@ void fill_widgets()
     lv_label_set_text(objects.version, VERSION);
     lv_label_set_text_fmt(objects.pump_pct, "%lu%%", pump_active_pct);
     update_pump_pct_buttons();
-    lv_label_set_text_static(objects.instruction_text, instruction_text);
+    create_instruction_widgets();
 }

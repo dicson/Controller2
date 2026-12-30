@@ -46,6 +46,7 @@ add_executable(render_ui
     ../src/ui/ui_image_revers.c
     ../src/ui/ui_image_warning.c
     ../src/ui/zones.cpp
+    ../src/instruction.cpp
 )
 
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
