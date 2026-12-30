@@ -42,13 +42,13 @@ void update_zone_program_progress(ZoneProgramState state,
 // Карточка ошибки связи с блоком реле; сама карточка создаётся в EEZ Studio.
 void show_comm_error_card(const char *relay_name);
 
-// Итог завершённой или остановленной программы в панели зон.
+// Строка итога завершённой или остановленной программы на месте шкалы прогресса.
 // zones_done — число политых зон, zones_total — всего настроено зон,
 // minutes_done — расчётное время политых зон в минутах.
-void show_zone_program_result(bool completed,
+void show_zone_program_status(bool completed,
                               uint32_t zones_done,
                               uint32_t zones_total,
                               uint32_t minutes_done);
-void hide_zone_program_result();
+void hide_zone_program_status();
 
 #endif // ZONE_WIDGETS_H

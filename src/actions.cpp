@@ -297,7 +297,7 @@ void action_start(lv_event_t *e)
     if (programm_time <= 0)
         return;
 
-    hide_zone_program_result();
+    hide_zone_program_status();
 
     program_progress_reset();
     for (byte i = 0; i < PUMP_AMOUNT; i++)
@@ -371,7 +371,7 @@ void action_stop(lv_event_t *e)
     log_add(LOG_INFO, "Программа остановлена");
 
     if (was_running)
-        show_zone_program_result(completed,
+        show_zone_program_status(completed,
                                  finished_zones,
                                  program_zones_total,
                                  scale_summary_minutes(finished_minutes, k_dw_time));
@@ -594,7 +594,7 @@ void action_zone_selected(lv_event_t *e)
     const bool starting_program = lv_obj_is_hidden(objects.stop);
     if (starting_program)
     {
-        hide_zone_program_result();
+        hide_zone_program_status();
         program_progress_reset();
     }
     if (pump_finished[zone_num])
@@ -736,7 +736,7 @@ void action_input_done(lv_event_t *e)
     time_input_zone = -1;
 
     lv_obj_set_hidden(objects.time_input_overlay, true);
-    hide_zone_program_result();
+    hide_zone_program_status();
 
     const uint32_t minutes = (uint32_t)strtoul(time_input_text, nullptr, 10);
 

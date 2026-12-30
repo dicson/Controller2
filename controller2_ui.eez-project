@@ -699,6 +699,128 @@
                       "enableAnimation": false
                     },
                     {
+                      "objID": "be6306d4-49ba-408f-8c4f-707b08d90521",
+                      "type": "LVGLContainerWidget",
+                      "left": -20,
+                      "top": 381,
+                      "width": 590,
+                      "height": 27,
+                      "customInputs": [],
+                      "customOutputs": [],
+                      "style": {
+                        "isStateStyle": false,
+                        "objID": "e2183ba2-c719-4444-87fb-53ae8c011d8a",
+                        "useStyle": "default",
+                        "conditionalStyles": [],
+                        "childStyles": []
+                      },
+                      "hiddenInEditor": false,
+                      "timeline": [],
+                      "eventHandlers": [],
+                      "identifier": "zone_program_status",
+                      "leftUnit": "px",
+                      "topUnit": "px",
+                      "widthUnit": "px",
+                      "heightUnit": "px",
+                      "children": [
+                        {
+                          "objID": "c8f6ff7a-52bb-4d69-b604-fa6e450a2e63",
+                          "type": "LVGLLabelWidget",
+                          "left": 0,
+                          "top": 0,
+                          "width": 0,
+                          "height": 24,
+                          "customInputs": [],
+                          "customOutputs": [],
+                          "style": {
+                            "isStateStyle": false,
+                            "objID": "eb7c1562-3942-424a-b750-ac9c57cb4c49",
+                            "useStyle": "default",
+                            "conditionalStyles": [],
+                            "childStyles": []
+                          },
+                          "timeline": [],
+                          "eventHandlers": [],
+                          "identifier": "zone_program_status_label",
+                          "leftUnit": "px",
+                          "topUnit": "px",
+                          "widthUnit": "content",
+                          "heightUnit": "content",
+                          "children": [],
+                          "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                          "hiddenFlagType": "literal",
+                          "clickableFlagType": "literal",
+                          "flagScrollbarMode": "",
+                          "flagScrollDirection": "",
+                          "scrollSnapX": "",
+                          "scrollSnapY": "",
+                          "checkedStateType": "literal",
+                          "disabledStateType": "literal",
+                          "states": "",
+                          "localStyles": {
+                            "objID": "6a94ccc4-6d21-44ac-a776-627fd4affa2e",
+                            "definition": {
+                              "MAIN": {
+                                "DEFAULT": {
+                                  "text_color": "#A5D6A7",
+                                  "text_font": "Roboto Medium 20"
+                                }
+                              }
+                            }
+                          },
+                          "group": "",
+                          "groupIndex": 0,
+                          "text": "Программа завершена — Полито: 6 зон | 1 ч 10 мин",
+                          "textType": "literal",
+                          "longMode": "WRAP",
+                          "recolor": false,
+                          "useStaticText": true
+                        }
+                      ],
+                      "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
+                      "hiddenFlag": true,
+                      "hiddenFlagType": "literal",
+                      "clickableFlag": false,
+                      "clickableFlagType": "literal",
+                      "flagScrollbarMode": "",
+                      "flagScrollDirection": "",
+                      "scrollSnapX": "",
+                      "scrollSnapY": "",
+                      "checkedStateType": "literal",
+                      "disabledStateType": "literal",
+                      "states": "",
+                      "localStyles": {
+                        "objID": "2ba5a266-9a0c-4c2f-9e0a-b3f8644d5366",
+                        "definition": {
+                          "MAIN": {
+                            "DEFAULT": {
+                              "bg_color": "#0E1F17",
+                              "bg_opa": 255,
+                              "border_color": "#2E7D32",
+                              "border_width": 1,
+                              "border_opa": 255,
+                              "border_side": "FULL",
+                              "radius": 10,
+                              "shadow_width": 0,
+                              "pad_top": 0,
+                              "pad_bottom": 0,
+                              "pad_left": 12,
+                              "pad_right": 12,
+                              "pad_row": 0,
+                              "pad_column": 0,
+                              "layout": "FLEX",
+                              "flex_flow": "ROW",
+                              "flex_main_place": "CENTER",
+                              "flex_cross_place": "CENTER",
+                              "flex_track_place": "CENTER"
+                            }
+                          }
+                        }
+                      },
+                      "group": "",
+                      "groupIndex": 0
+                    },
+                    {
                       "objID": "a0fcdd7e-7b4c-41e2-8714-38d987b9dbf6",
                       "type": "LVGLContainerWidget",
                       "left": 586,
@@ -1831,360 +1953,7 @@
                           "topUnit": "px",
                           "widthUnit": "%",
                           "heightUnit": "px",
-                          "children": [
-                            {
-                              "objID": "be6306d4-49ba-408f-8c4f-707b08d90521",
-                              "type": "LVGLContainerWidget",
-                              "left": 0,
-                              "top": 0,
-                              "width": 100,
-                              "height": 112,
-                              "customInputs": [],
-                              "customOutputs": [],
-                              "style": {
-                                "isStateStyle": false,
-                                "objID": "e2183ba2-c719-4444-87fb-53ae8c011d8a",
-                                "useStyle": "default",
-                                "conditionalStyles": [],
-                                "childStyles": []
-                              },
-                              "hiddenInEditor": false,
-                              "timeline": [],
-                              "eventHandlers": [],
-                              "identifier": "zone_program_result",
-                              "leftUnit": "px",
-                              "topUnit": "px",
-                              "widthUnit": "%",
-                              "heightUnit": "px",
-                              "children": [
-                                {
-                                  "objID": "00191be0-6656-4e06-886e-77bbac5a91d6",
-                                  "type": "LVGLContainerWidget",
-                                  "left": 0,
-                                  "top": 0,
-                                  "width": 100,
-                                  "height": 30,
-                                  "customInputs": [],
-                                  "customOutputs": [],
-                                  "style": {
-                                    "isStateStyle": false,
-                                    "objID": "454c5ccd-01ce-4c9a-b282-323e5a335624",
-                                    "useStyle": "default",
-                                    "conditionalStyles": [],
-                                    "childStyles": []
-                                  },
-                                  "hiddenInEditor": false,
-                                  "timeline": [],
-                                  "eventHandlers": [],
-                                  "identifier": "zone_program_result_title_row",
-                                  "leftUnit": "px",
-                                  "topUnit": "px",
-                                  "widthUnit": "%",
-                                  "heightUnit": "px",
-                                  "children": [
-                                    {
-                                      "objID": "59ca4d89-0328-4a0f-891d-e54d07fd3f59",
-                                      "type": "LVGLContainerWidget",
-                                      "left": 0,
-                                      "top": 0,
-                                      "width": 10,
-                                      "height": 10,
-                                      "customInputs": [],
-                                      "customOutputs": [],
-                                      "style": {
-                                        "isStateStyle": false,
-                                        "objID": "87112191-c4b9-4849-bb5a-f4005a119c0b",
-                                        "useStyle": "default",
-                                        "conditionalStyles": [],
-                                        "childStyles": []
-                                      },
-                                      "hiddenInEditor": false,
-                                      "timeline": [],
-                                      "eventHandlers": [],
-                                      "identifier": "zone_program_result_dot",
-                                      "leftUnit": "px",
-                                      "topUnit": "px",
-                                      "widthUnit": "px",
-                                      "heightUnit": "px",
-                                      "children": [],
-                                      "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
-                                      "hiddenFlagType": "literal",
-                                      "clickableFlag": false,
-                                      "clickableFlagType": "literal",
-                                      "flagScrollbarMode": "",
-                                      "flagScrollDirection": "",
-                                      "scrollSnapX": "",
-                                      "scrollSnapY": "",
-                                      "checkedStateType": "literal",
-                                      "disabledStateType": "literal",
-                                      "states": "",
-                                      "localStyles": {
-                                        "objID": "2a8f4c74-685e-4bdd-8d9a-f42a6d2f5c99",
-                                        "definition": {
-                                          "MAIN": {
-                                            "DEFAULT": {
-                                              "bg_color": "#4CAF50",
-                                              "bg_opa": 255,
-                                              "border_width": 0,
-                                              "border_opa": 0,
-                                              "radius": 5,
-                                              "shadow_width": 0,
-                                              "pad_top": 0,
-                                              "pad_bottom": 0,
-                                              "pad_left": 0,
-                                              "pad_right": 0,
-                                              "pad_row": 0,
-                                              "pad_column": 0
-                                            }
-                                          }
-                                        }
-                                      },
-                                      "group": "",
-                                      "groupIndex": 0
-                                    },
-                                    {
-                                      "objID": "faa1d682-1f8e-4e42-bb13-9b9e4cfcf971",
-                                      "type": "LVGLLabelWidget",
-                                      "left": 0,
-                                      "top": 0,
-                                      "width": 263,
-                                      "height": 28,
-                                      "customInputs": [],
-                                      "customOutputs": [],
-                                      "style": {
-                                        "isStateStyle": false,
-                                        "objID": "641d9198-cfd3-42d7-823d-4b5f763582c5",
-                                        "useStyle": "default",
-                                        "conditionalStyles": [],
-                                        "childStyles": []
-                                      },
-                                      "timeline": [],
-                                      "eventHandlers": [],
-                                      "identifier": "zone_program_result_title",
-                                      "leftUnit": "px",
-                                      "topUnit": "px",
-                                      "widthUnit": "content",
-                                      "heightUnit": "content",
-                                      "children": [],
-                                      "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
-                                      "hiddenFlagType": "literal",
-                                      "clickableFlagType": "literal",
-                                      "flagScrollbarMode": "",
-                                      "flagScrollDirection": "",
-                                      "scrollSnapX": "",
-                                      "scrollSnapY": "",
-                                      "checkedStateType": "literal",
-                                      "disabledStateType": "literal",
-                                      "states": "",
-                                      "localStyles": {
-                                        "objID": "ed3013f7-c20e-47a3-befe-2bec21251fb4",
-                                        "definition": {
-                                          "MAIN": {
-                                            "DEFAULT": {
-                                              "text_color": "#A5D6A7",
-                                              "text_font": "Roboto Bold 24"
-                                            }
-                                          }
-                                        }
-                                      },
-                                      "group": "",
-                                      "groupIndex": 0,
-                                      "text": "Программа завершена",
-                                      "textType": "literal",
-                                      "longMode": "WRAP",
-                                      "recolor": false,
-                                      "useStaticText": true
-                                    }
-                                  ],
-                                  "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
-                                  "hiddenFlagType": "literal",
-                                  "clickableFlag": false,
-                                  "clickableFlagType": "literal",
-                                  "flagScrollbarMode": "",
-                                  "flagScrollDirection": "",
-                                  "scrollSnapX": "",
-                                  "scrollSnapY": "",
-                                  "checkedStateType": "literal",
-                                  "disabledStateType": "literal",
-                                  "states": "",
-                                  "localStyles": {
-                                    "objID": "a4d2df7a-757a-4477-b7fc-2c6a2e41991a",
-                                    "definition": {
-                                      "MAIN": {
-                                        "DEFAULT": {
-                                          "bg_opa": 0,
-                                          "border_width": 0,
-                                          "radius": 0,
-                                          "shadow_width": 0,
-                                          "pad_top": 0,
-                                          "pad_bottom": 0,
-                                          "pad_left": 0,
-                                          "pad_right": 0,
-                                          "pad_row": 0,
-                                          "pad_column": 8,
-                                          "layout": "FLEX",
-                                          "flex_flow": "ROW",
-                                          "flex_main_place": "START",
-                                          "flex_cross_place": "CENTER",
-                                          "flex_track_place": "START"
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "group": "",
-                                  "groupIndex": 0
-                                },
-                                {
-                                  "objID": "c8f6ff7a-52bb-4d69-b604-fa6e450a2e63",
-                                  "type": "LVGLLabelWidget",
-                                  "left": 0,
-                                  "top": 0,
-                                  "width": 100,
-                                  "height": 24,
-                                  "customInputs": [],
-                                  "customOutputs": [],
-                                  "style": {
-                                    "isStateStyle": false,
-                                    "objID": "eb7c1562-3942-424a-b750-ac9c57cb4c49",
-                                    "useStyle": "default",
-                                    "conditionalStyles": [],
-                                    "childStyles": []
-                                  },
-                                  "timeline": [],
-                                  "eventHandlers": [],
-                                  "identifier": "zone_program_result_details",
-                                  "leftUnit": "px",
-                                  "topUnit": "px",
-                                  "widthUnit": "%",
-                                  "heightUnit": "content",
-                                  "children": [],
-                                  "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
-                                  "hiddenFlagType": "literal",
-                                  "clickableFlagType": "literal",
-                                  "flagScrollbarMode": "",
-                                  "flagScrollDirection": "",
-                                  "scrollSnapX": "",
-                                  "scrollSnapY": "",
-                                  "checkedStateType": "literal",
-                                  "disabledStateType": "literal",
-                                  "states": "",
-                                  "localStyles": {
-                                    "objID": "6a94ccc4-6d21-44ac-a776-627fd4affa2e",
-                                    "definition": {
-                                      "MAIN": {
-                                        "DEFAULT": {
-                                          "text_color": "#D6DEE3",
-                                          "text_font": "Roboto 20"
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "group": "",
-                                  "groupIndex": 0,
-                                  "text": "Полито: 6 зон | 1 ч 10 мин",
-                                  "textType": "literal",
-                                  "longMode": "WRAP",
-                                  "recolor": false,
-                                  "useStaticText": true
-                                },
-                                {
-                                  "objID": "1e44e2c1-eb32-4c0f-a4dd-0e94711f8d5a",
-                                  "type": "LVGLLabelWidget",
-                                  "left": 0,
-                                  "top": 0,
-                                  "width": 100,
-                                  "height": 19,
-                                  "customInputs": [],
-                                  "customOutputs": [],
-                                  "style": {
-                                    "isStateStyle": false,
-                                    "objID": "94bb9adb-205b-4bb8-815e-57be972d833a",
-                                    "useStyle": "default",
-                                    "conditionalStyles": [],
-                                    "childStyles": []
-                                  },
-                                  "timeline": [],
-                                  "eventHandlers": [],
-                                  "identifier": "zone_program_result_hint",
-                                  "leftUnit": "px",
-                                  "topUnit": "px",
-                                  "widthUnit": "%",
-                                  "heightUnit": "content",
-                                  "children": [],
-                                  "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
-                                  "hiddenFlagType": "literal",
-                                  "clickableFlagType": "literal",
-                                  "flagScrollbarMode": "",
-                                  "flagScrollDirection": "",
-                                  "scrollSnapX": "",
-                                  "scrollSnapY": "",
-                                  "checkedStateType": "literal",
-                                  "disabledStateType": "literal",
-                                  "states": "",
-                                  "localStyles": {
-                                    "objID": "622113dd-3cdf-4f65-8f66-22c6b7bf2c06",
-                                    "definition": {
-                                      "MAIN": {
-                                        "DEFAULT": {
-                                          "text_color": "#9FB3BD",
-                                          "text_font": "Roboto 16"
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "group": "",
-                                  "groupIndex": 0,
-                                  "text": "Нажмите «Старт», чтобы запустить снова",
-                                  "textType": "literal",
-                                  "longMode": "WRAP",
-                                  "recolor": false,
-                                  "useStaticText": true
-                                }
-                              ],
-                              "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
-                              "hiddenFlag": true,
-                              "hiddenFlagType": "literal",
-                              "clickableFlag": false,
-                              "clickableFlagType": "literal",
-                              "flagScrollbarMode": "",
-                              "flagScrollDirection": "",
-                              "scrollSnapX": "",
-                              "scrollSnapY": "",
-                              "checkedStateType": "literal",
-                              "disabledStateType": "literal",
-                              "states": "",
-                              "localStyles": {
-                                "objID": "2ba5a266-9a0c-4c2f-9e0a-b3f8644d5366",
-                                "definition": {
-                                  "MAIN": {
-                                    "DEFAULT": {
-                                      "bg_color": "#0E1F17",
-                                      "bg_opa": 255,
-                                      "border_color": "#2E7D32",
-                                      "border_width": 1,
-                                      "border_opa": 255,
-                                      "border_side": "FULL",
-                                      "radius": 12,
-                                      "shadow_width": 0,
-                                      "pad_top": 14,
-                                      "pad_bottom": 12,
-                                      "pad_left": 16,
-                                      "pad_right": 16,
-                                      "pad_row": 4,
-                                      "pad_column": 0,
-                                      "layout": "FLEX",
-                                      "flex_flow": "COLUMN",
-                                      "flex_main_place": "CENTER",
-                                      "flex_cross_place": "START",
-                                      "flex_track_place": "START"
-                                    }
-                                  }
-                                }
-                              },
-                              "group": "",
-                              "groupIndex": 0
-                            }
-                          ],
+                          "children": [],
                           "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SCROLLABLE|SCROLL_CHAIN_HOR|SCROLL_CHAIN_VER|SCROLL_ELASTIC|SCROLL_MOMENTUM|SCROLL_WITH_ARROW|SNAPPABLE",
                           "hiddenFlag": false,
                           "hiddenFlagType": "literal",

@@ -39,17 +39,13 @@ namespace
     constexpr uint32_t ZONE_CARD_DONE_ICON = 0x4CAF50;     // Цвет галочки завершённой зоны
     constexpr uint32_t ZONE_BAR_TRACK = 0x263238;          // Цвет трека полосы прогресса
 
-    // Оформление карточки итога программы: успешное завершение и остановка.
-    constexpr uint32_t RESULT_DONE_BG = 0x0E1F17;
-    constexpr uint32_t RESULT_DONE_BORDER = 0x2E7D32;
-    constexpr uint32_t RESULT_DONE_DOT = 0x4CAF50;
-    constexpr uint32_t RESULT_DONE_TITLE = 0xA5D6A7;
-    constexpr uint32_t RESULT_STOPPED_BG = 0x101B21;
-    constexpr uint32_t RESULT_STOPPED_BORDER = 0x33454F;
-    constexpr uint32_t RESULT_STOPPED_DOT = 0xFFB74D;
-    constexpr uint32_t RESULT_STOPPED_TITLE = 0xECEFF0;
-    constexpr uint32_t RESULT_DETAILS_COLOR = 0xD6DEE3;
-    constexpr uint32_t RESULT_HINT_COLOR = 0x9FB3BD;
+    // Оформление строки итога программы на месте шкалы прогресса.
+    constexpr uint32_t STATUS_DONE_BG = 0x0E1F17;
+    constexpr uint32_t STATUS_DONE_BORDER = 0x2E7D32;
+    constexpr uint32_t STATUS_DONE_TEXT = 0xA5D6A7;
+    constexpr uint32_t STATUS_STOPPED_BG = 0x101B21;
+    constexpr uint32_t STATUS_STOPPED_BORDER = 0x33454F;
+    constexpr uint32_t STATUS_STOPPED_TEXT = 0xECEFF0;
 
     // Размеры карточек зон
     constexpr int ZONE_CARD_WIDTH = 182;
@@ -523,77 +519,62 @@ void update_zone_program_progress(ZoneProgramState state,
 }
 
 /**
- * @brief Показывает итог завершённой или остановленной программы в панели зон.
+ * @brief Показывает однострочный итог завершённой или остановленной программы
+ * на месте шкалы общего прогресса.
  * @param completed True для успешного завершения, false для ручной остановки.
  * @param zones_done Число политых зон.
  * @param zones_total Всего настроено зон.
  * @param minutes_done Расчётное время политых зон в минутах.
  */
-void show_zone_program_result(bool completed,
+void show_zone_program_status(bool completed,
                               uint32_t zones_done,
                               uint32_t zones_total,
                               uint32_t minutes_done)
 {
-    if (objects.zone_program_result == nullptr)
+    if (objects.zone_program_status == nullptr || objects.zone_program_status_label == nullptr)
         return;
 
-    lv_obj_set_style_bg_color(objects.zone_program_result,
-                              lv_color_hex(completed ? RESULT_DONE_BG : RESULT_STOPPED_BG),
+    lv_obj_set_style_bg_color(objects.zone_program_status,
+                              lv_color_hex(completed ? STATUS_DONE_BG : STATUS_STOPPED_BG),
                               LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_color(objects.zone_program_result,
-                                  lv_color_hex(completed ? RESULT_DONE_BORDER : RESULT_STOPPED_BORDER),
+    lv_obj_set_style_border_color(objects.zone_program_status,
+                                  lv_color_hex(completed ? STATUS_DONE_BORDER : STATUS_STOPPED_BORDER),
                                   LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_color(objects.zone_program_result_dot,
-                              lv_color_hex(completed ? RESULT_DONE_DOT : RESULT_STOPPED_DOT),
-                              LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_text_color(objects.zone_program_result_title,
-                                lv_color_hex(completed ? RESULT_DONE_TITLE : RESULT_STOPPED_TITLE),
+    lv_obj_set_style_text_color(objects.zone_program_status_label,
+                                lv_color_hex(completed ? STATUS_DONE_TEXT : STATUS_STOPPED_TEXT),
                                 LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_text_color(objects.zone_program_result_details,
-                                lv_color_hex(RESULT_DETAILS_COLOR),
-                                LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_text_color(objects.zone_program_result_hint,
-                                lv_color_hex(RESULT_HINT_COLOR),
-                                LV_PART_MAIN | LV_STATE_DEFAULT);
-
-    lv_label_set_text_static(objects.zone_program_result_title,
-                             completed ? "Программа завершена" : "Программа остановлена");
 
     char duration[32];
-    char details[96];
+    char zones[24];
+    char status[128];
     format_duration_minutes(minutes_done, duration, sizeof(duration));
     if (completed)
     {
-        char zones[24];
         format_zone_count(zones_done, zones, sizeof(zones));
-        snprintf(details, sizeof(details), "Полито: %s | %s", zones, duration);
+        snprintf(status, sizeof(status), "Программа завершена — Полито: %s | %s", zones, duration);
     }
     else if (minutes_done > 0)
     {
-        snprintf(details, sizeof(details), "Полито: %lu из %lu | %s",
+        snprintf(status, sizeof(status), "Программа остановлена — Полито: %lu из %lu | %s",
                  (unsigned long)zones_done, (unsigned long)zones_total, duration);
     }
     else
     {
-        snprintf(details, sizeof(details), "Полито: 0 из %lu", (unsigned long)zones_total);
+        snprintf(status, sizeof(status), "Программа остановлена — Полито: 0 из %lu",
+                 (unsigned long)zones_total);
     }
-    lv_label_set_text(objects.zone_program_result_details, details);
-    lv_label_set_text_static(objects.zone_program_result_hint,
-                             "Нажмите «Старт», чтобы запустить снова");
-
-    lv_obj_set_hidden(objects.zone_program_result, false);
-    lv_obj_update_layout(objects.zone_bars_grid);
-    lv_obj_scroll_to_view(objects.zone_program_result, LV_ANIM_OFF);
+    lv_label_set_text(objects.zone_program_status_label, status);
+    lv_obj_set_hidden(objects.zone_program_status, false);
 }
 
 /**
- * @brief Скрывает карточку итога программы.
+ * @brief Скрывает строку итога программы.
  */
-void hide_zone_program_result()
+void hide_zone_program_status()
 {
-    if (objects.zone_program_result == nullptr)
+    if (objects.zone_program_status == nullptr)
         return;
-    lv_obj_set_hidden(objects.zone_program_result, true);
+    lv_obj_set_hidden(objects.zone_program_status, true);
 }
 
 /**
@@ -635,9 +616,6 @@ namespace
         lv_obj_t *grid = objects.zone_bars_grid;
         for (int i = 0; i < PUMP_AMOUNT; i++)
             create_zone_card(grid, i);
-        // Карточка итога описана в EEZ Studio и должна идти после всех карточек зон.
-        if (objects.zone_program_result != nullptr)
-            lv_obj_move_to_index(objects.zone_program_result, -1);
     }
 
     /**

@@ -343,13 +343,13 @@ void prepare_time_input_scene()
     lv_obj_set_hidden(objects.time_input_overlay, false);
 }
 
-void prepare_program_result_scene(bool completed)
+void prepare_program_status_scene(bool completed)
 {
     lv_tabview_set_active(objects.tabview, 0, LV_ANIM_OFF);
     if (completed)
-        show_zone_program_result(true, 6, 6, 70);
+        show_zone_program_status(true, 6, 6, 70);
     else
-        show_zone_program_result(false, 2, 6, 25);
+        show_zone_program_status(false, 2, 6, 25);
 }
 
 lv_obj_t *screen_object(enum ScreensEnum screen)
@@ -512,9 +512,9 @@ int main(int argc, char **argv)
         if (time_input_open)
             prepare_time_input_scene();
         if (program_finished)
-            prepare_program_result_scene(true);
+            prepare_program_status_scene(true);
         if (program_stopped)
-            prepare_program_result_scene(false);
+            prepare_program_status_scene(false);
     }
     if (screen == SCREEN_ID_LOG && clear_confirm)
         lv_obj_set_hidden(objects.log_clear_confirm, false);
